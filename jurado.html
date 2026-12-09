@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temario oficial y preguntas estilo jurado · DIMA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: una sola columna de lectura (máx. 46rem), pensada para celular; las tarjetas de día son la pieza principal. */
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --surface2:#e3e8ee; --line:#cbd3dc;
+  --ink:#16202b; --muted:#566473;
+  --accent:#0b5d6b; --accent-ink:#ffffff; --accent-soft:#d9ecef;
+  --warn:#8a5200; --warn-soft:#fbecd0;
+  --ok:#1f6b3f; --ok-soft:#dcefe2;
+  --code-bg:#14202b; --code-ink:#dbe5ee; --code-dim:#8ea2b4;
+  --font-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans','Segoe UI',system-ui,-apple-system,sans-serif;
+  --font-mono:'IBM Plex Mono',Consolas,'Courier New',monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f161d; --surface:#17212b; --surface2:#1f2c38; --line:#2d3c4a;
+    --ink:#e4ebf1; --muted:#9aabba;
+    --accent:#6cc5d2; --accent-ink:#082026; --accent-soft:#173940;
+    --warn:#f0bd6a; --warn-soft:#3a2c12;
+    --ok:#7fcf9c; --ok-soft:#173424;
+    --code-bg:#0a1117; --code-ink:#d3dee8; --code-dim:#7f93a5;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f161d; --surface:#17212b; --surface2:#1f2c38; --line:#2d3c4a;
+  --ink:#e4ebf1; --muted:#9aabba;
+  --accent:#6cc5d2; --accent-ink:#082026; --accent-soft:#173940;
+  --warn:#f0bd6a; --warn-soft:#3a2c12;
+  --ok:#7fcf9c; --ok-soft:#173424;
+  --code-bg:#0a1117; --code-ink:#d3dee8; --code-dim:#7f93a5;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+.wrap{max-width:46rem;margin:0 auto;padding:0 16px 64px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.15}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.45rem;font-weight:800;margin:44px 0 12px;padding-top:12px;border-top:3px solid var(--ink)}
+h3{font-size:1.08rem;font-weight:600;margin:22px 0 8px}
+p,ul,ol{margin-bottom:12px}
+ul,ol{padding-left:1.3rem}
+li{margin-bottom:5px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+code{font-family:var(--font-mono);font-size:.9em;background:var(--surface2);padding:1px 5px;border-radius:4px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+header.top{padding:28px 0 8px}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.lede{font-size:1.05rem;color:var(--muted);margin-top:10px;max-width:38rem}
+
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+nav.jump a{font-size:.88rem;font-weight:500;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:10px;margin:18px 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.fact b{display:block;font-family:var(--font-display);font-size:1.5rem;font-weight:800;line-height:1.1}
+.fact span{font-size:.85rem;color:var(--muted)}
+
+.note{border-left:4px solid var(--warn);background:var(--warn-soft);padding:12px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+
+/* Días */
+.days{display:flex;flex-direction:column;gap:12px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.day.today{border:2px solid var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.day.past{opacity:.72}
+.dayhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:8px}
+.dayhead .date{font-family:var(--font-display);font-weight:800;font-size:1.12rem}
+.dayhead .theme{color:var(--muted);font-size:.95rem}
+.pill{font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 9px;background:var(--surface2);color:var(--muted)}
+.day.today .pill.hoy{background:var(--accent);color:var(--accent-ink)}
+.pill.hoy{display:none}
+.day.today .pill.hoy{display:inline-block}
+.pill.exam{background:var(--warn-soft);color:var(--warn)}
+.block{font-size:.76rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.task input{flex:none;width:20px;height:20px;margin-top:3px;accent-color:var(--accent)}
+.task label{flex:1;min-width:0}
+.task.done label{color:var(--muted);text-decoration:line-through}
+
+/* Preguntas */
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style-position:outside}
+details[open] summary{border-bottom:1px solid var(--line)}
+.dbody{padding:12px 14px}
+.dbody>*:last-child{margin-bottom:0}
+.qn{font-family:var(--font-mono);color:var(--accent);margin-right:6px}
+
+.scroll{overflow-x:auto;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;white-space:nowrap}
+th{background:var(--surface2);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+pre{background:var(--code-bg);color:var(--code-ink);font-family:var(--font-mono);font-size:.82rem;line-height:1.55;padding:14px;border-radius:10px;overflow-x:auto;margin-bottom:12px;tab-size:4}
+pre code{background:none;padding:0;font-size:inherit;color:inherit}
+pre .c{color:var(--code-dim)}
+.filetag{display:inline-block;font-family:var(--font-mono);font-size:.8rem;font-weight:600;background:var(--accent);color:var(--accent-ink);border-radius:6px 6px 0 0;padding:3px 10px;margin-bottom:-2px}
+.filetag+pre{border-top-left-radius:0}
+
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.2rem;margin-bottom:9px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:1.55rem;height:1.55rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:.82rem;display:grid;place-items:center}
+
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+/* En celular el texto largo de las tablas se parte en renglones en vez de obligar a deslizar. */
+td{white-space:normal}
+td.n{white-space:nowrap}
+tbody th{vertical-align:top}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">Convocatoria 22340 · Técnico Académico DIMA</p>
+  <h1>Temario oficial y preguntas al estilo del jurado</h1>
+  <p class="lede">Las unidades oficiales de las cinco materias del examen escrito, tomadas del plan de estudios de la carrera, y 15 preguntas con respuesta modelo redactadas como las de septiembre.</p>
+  <nav class="jump" aria-label="Secciones">
+    <a href="#temario">Temario oficial</a>
+    <a href="#fp">Fundamentos</a>
+    <a href="#poo">POO</a>
+    <a href="#bd">Bases de Datos</a>
+    <a href="#mn">Métodos Numéricos</a>
+    <a href="#so">Sist. Operativos</a>
+    <a href="ruta.html">Las 7 preguntas reales</a>
+    <a href="./">Guía grande</a>
+  </nav>
+</header>
+
+<div class="note ok">
+  <p><b>Orden para estudiar con un solo día.</b> Primero las <a href="ruta.html#reales">7 preguntas reales de septiembre</a>. Después esta página, materia por materia: lee la respuesta, ciérrala y escríbela a mano. Al final, el filtro «Solo ★★★» del <a href="./#banco">banco de la guía grande</a>, si queda tiempo.</p>
+</div>
+
+<h2 id="temario">Temario oficial de las cinco materias</h2>
+<p>La SPPE de Chapingo publicó el <a href="https://drive.google.com/file/d/1urueg-Iu-_aIbe6VCXqeibdpQdFGtNss/view">Plan de Estudio de Ingeniería en Inteligencia Artificial en Agricultura</a> en su página <a href="https://sppe.chapingo.mx/24943-2/">Nuevos documentos</a>. El capítulo XVII trae la sinopsis de cada asignatura. Según el reglamento (RIIPA, art. 43), el jurado arma el examen con base en estos programas.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Materia</th><th>Unidades oficiales</th><th>Lo que ya salió de ahí</th></tr></thead>
+<tbody>
+<tr><td><b>Fundamentos de Programación</b></td><td>I. Elementos de la ingeniería de datos<br>II. Manejo de datos<br>III. Funciones, clases y objetos<br>IV. Manejo de errores y procesamiento de datos</td><td>for y do-while · ciclos anidados · partes del hardware, del software y de un sistema</td></tr>
+<tr><td><b>Programación Orientada a Objetos</b></td><td>I. Introducción a la POO<br>II. Fundamento de la POO<br>III. Flujo de datos, estructuras y excepciones<br>IV. Interfaz gráfica de usuario y lectura de puertos</td><td>vtable · formalización del polimorfismo</td></tr>
+<tr><td><b>Bases de Datos</b></td><td>I. Diseño de bases de datos relacionales<br>II. SQL<br>III. SQL avanzado<br>IV. Conexión a base de datos mediante lenguaje de alto nivel</td><td>ON DELETE CASCADE / SET NULL</td></tr>
+<tr><td><b>Métodos Numéricos</b></td><td>I. Introducción: raíces de ecuaciones<br>II. Sistemas de ecuaciones lineales y no lineales<br>III. Ajuste de curvas, derivación e integración<br>IV. Ecuaciones diferenciales ordinarias<br>V. Ecuaciones diferenciales parciales</td><td>Newton-Raphson</td></tr>
+<tr><td><b>Sistemas Operativos</b></td><td>I. Fundamentos de los sistemas operativos<br>II. Procesos<br>III. Administración de memoria<br>IV. Sistemas de archivos<br>V. Sistemas de entrada/salida<br>VI. Protección y seguridad</td><td>Algoritmo del banquero</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note">
+  <p><b>Límite de esta fuente.</b> El plan publicado solo trae el nombre de las unidades. Los programas completos, con subtemas y bibliografía, se entregaron aparte «en carpetas» y no están en línea. Las preguntas de abajo son mi estimación a partir de esos nombres de unidad y de cómo preguntó el jurado en septiembre; no son preguntas filtradas.</p>
+  <p><b>Dos sorpresas del temario oficial.</b> POO tiene una unidad de <i>interfaz gráfica y lectura de puertos</i>, y Sistemas Operativos tiene unidades de <i>archivos, entrada/salida y seguridad</i>. Son fáciles de pasar por alto, así que aquí van con respuesta corta.</p>
+</div>
+
+<p class="muted">El examen práctico («Web Service con CRUD y conexión a base de datos mediante MVC y Python cliente-servidor») sale de la unidad IV de Bases de Datos y de la materia Programación Web, cuyas unidades son: I. Introducción a las aplicaciones web · II. Programación del lado del cliente · III. Programación del lado del servidor · IV. Cómputo en la nube y servicios.</p>
+
+
+<!-- ===================================================== FUNDAMENTOS -->
+<h2 id="fp">Fundamentos de Programación</h2>
+
+<details>
+<summary><span class="qn">F1</span>Prueba de escritorio: ¿qué valor escribe y cuántas veces se ejecuta la suma?</summary>
+<div class="dbody">
+<pre><code>c &lt;- 0
+Para i &lt;- 1 Hasta 3 Hacer
+    Para j &lt;- i Hasta 3 Hacer
+        c &lt;- c + j
+    FinPara
+FinPara
+Escribir(c)</code></pre>
+<p>El ciclo de adentro empieza en <code>i</code>, no en 1. Por eso sus vueltas cambian y no se puede multiplicar: se hace la tabla.</p>
+<div class="scroll"><table>
+<thead><tr><th class="n">i</th><th>Valores de j</th><th class="n">Vueltas</th><th>c al terminar</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td>1, 2, 3</td><td class="n">3</td><td>0 + 1 + 2 + 3 = 6</td></tr>
+<tr><td class="n">2</td><td>2, 3</td><td class="n">2</td><td>6 + 2 + 3 = 11</td></tr>
+<tr><td class="n">3</td><td>3</td><td class="n">1</td><td>11 + 3 = 14</td></tr>
+</tbody></table></div>
+<p><b>Respuesta:</b> la suma se ejecuta 3 + 2 + 1 = <b>6 veces</b> y el programa escribe <b>14</b>, una sola vez, porque <code>Escribir</code> está fuera de los dos ciclos.</p>
+<p class="muted">Vocabulario que suma puntos: <code>c</code> es un <b>acumulador</b> (suma cantidades variables). Si sumara siempre 1 sería un <b>contador</b>.</p>
+</div>
+</details>
+
+<details>
+<summary><span class="qn">F2</span>Paso de parámetros por valor y por referencia. ¿Qué imprime este programa?</summary>
+<div class="dbody">
+<pre><code>def duplicar(n):
+    n = n * 2
+
+def agregar(lista):
+    lista.append(99)
+
+x = 5
+duplicar(x)
+print(x)
+
+datos = [1, 2]
+agregar(datos)
+print(datos)</code></pre>
+<p><b>Imprime <code>5</code> y después <code>[1, 2, 99]</code>.</b></p>
+<ul>
+<li><b>Por valor:</b> la función recibe una <i>copia</i> del dato. Lo que cambie adentro no afecta a la variable original.</li>
+<li><b>Por referencia:</b> la función recibe la <i>dirección</i> del dato original. Lo que cambie adentro sí se ve afuera.</li>
+</ul>
+<p>En Python se pasa siempre una referencia al objeto, y el resultado depende del tipo:</p>
+<div class="scroll"><table>
+<thead><tr><th>Tipo</th><th>Ejemplos</th><th>Se comporta como</th></tr></thead>
+<tbody>
+<tr><td>Inmutable</td><td>int, float, str, tuple</td><td>Paso por valor: <code>x</code> sigue valiendo 5</td></tr>
+<tr><td>Mutable</td><td>list, dict, set</td><td>Paso por referencia: <code>datos</code> cambia</td></tr>
+</tbody></table></div>
+<p>En <code>duplicar</code>, la línea <code>n = n * 2</code> crea un número nuevo y lo guarda en la variable local <code>n</code>; la <code>x</code> de afuera no se entera.</p>
+</div>
+</details>
+
+<details>
+<summary><span class="qn">F3</span>Manejo de errores: ¿qué hacen try, except, else y finally? ¿Qué imprime este código?</summary>
+<div class="dbody">
+<pre><code>def dividir(a, b):
+    try:
+        r = a / b
+    except ZeroDivisionError:
+        print("error")
+        return None
+    else:
+        print("ok")
+        return r
+    finally:
+        print("fin")
+
+print(dividir(6, 3))
+print(dividir(1, 0))</code></pre>
+<div class="scroll"><table>
+<thead><tr><th>Bloque</th><th>Cuándo se ejecuta</th></tr></thead>
+<tbody>
+<tr><td><code>try</code></td><td>Siempre. Contiene el código que puede fallar.</td></tr>
+<tr><td><code>except</code></td><td>Solo si ocurrió el error indicado.</td></tr>
+<tr><td><code>else</code></td><td>Solo si <b>no</b> hubo error.</td></tr>
+<tr><td><code>finally</code></td><td><b>Siempre</b>, haya error o no, incluso si antes hubo un <code>return</code>. Se usa para cerrar archivos o conexiones.</td></tr>
+</tbody></table></div>
+<p><b>Salida, línea por línea:</b></p>
+<pre><code>ok
+fin
+2.0
+error
+fin
+None</code></pre>
+<p>Una <b>excepción</b> es un error que ocurre mientras el programa corre (dividir entre cero, archivo que no existe, texto donde se esperaba un número). Manejarla evita que el programa se detenga.</p>
+</div>
+</details>
+
+<details>
+<summary><span class="qn">F4</span>Ya salió en agosto: partes del hardware, del software y de un sistema</summary>
+<div class="dbody">
+<p><b>Hardware</b> es la parte física de la computadora, lo que se puede tocar.</p>
+<div class="scroll"><table>
+<thead><tr><th>Parte</th><th>Función</th><th>Ejemplos</th></tr></thead>
+<tbody>
+<tr><td>CPU o procesador</td><td>Ejecuta las instrucciones. Tiene unidad de control, unidad aritmético-lógica (ALU) y registros.</td><td>Intel Core, Ryzen</td></tr>
+<tr><td>Memoria principal</td><td>Guarda lo que se está usando. RAM es volátil; ROM es permanente.</td><td>RAM, ROM</td></tr>
+<tr><td>Almacenamiento secundario</td><td>Guarda datos aunque se apague el equipo.</td><td>Disco duro, SSD, USB</td></tr>
+<tr><td>Dispositivos de entrada</td><td>Meten datos.</td><td>Teclado, ratón, sensor</td></tr>
+<tr><td>Dispositivos de salida</td><td>Muestran resultados.</td><td>Monitor, impresora</td></tr>
+<tr><td>Tarjeta madre y buses</td><td>Conectan todo y transportan datos, direcciones y señales de control.</td><td>Placa base</td></tr>
+</tbody></table></div>
+<p><b>Software</b> es la parte lógica: los programas y sus datos.</p>
+<ul>
+<li><b>De sistema:</b> administra el hardware. Sistema operativo, controladores (drivers), utilerías.</li>
+<li><b>De programación:</b> sirve para crear otros programas. Editores, compiladores, intérpretes, depuradores.</li>
+<li><b>De aplicación:</b> resuelve tareas del usuario. Hoja de cálculo, navegador, sistema de riego.</li>
+</ul>
+<p><b>Sistema</b> es un conjunto de elementos relacionados que trabajan juntos para lograr un objetivo.</p>
+<pre><code>Entradas  --&gt;  [ Proceso ]  --&gt;  Salidas
+    ^                               |
+    +------ Retroalimentación ------+
+       (todo dentro de un ambiente o entorno)</code></pre>
+<p>Un <b>sistema informático</b> tiene cinco partes: hardware, software, datos, personas y procedimientos.</p>
+</div>
+</details>
+
+<h3>Definiciones de una línea</h3>
+<div class="scroll"><table>
+<tbody>
+<tr><th>Algoritmo</th><td>Secuencia finita, ordenada y sin ambigüedad de pasos que resuelve un problema.</td></tr>
+<tr><th>Variable</th><td>Espacio de memoria con nombre cuyo valor puede cambiar. Una constante no cambia.</td></tr>
+<tr><th>Tipo de dato</th><td>Clase de valor que guarda una variable: entero, real, cadena, booleano.</td></tr>
+<tr><th>Lista</th><td>Colección ordenada y modificable: <code>[1, 2, 3]</code>.</td></tr>
+<tr><th>Tupla</th><td>Colección ordenada que no se puede modificar: <code>(1, 2, 3)</code>.</td></tr>
+<tr><th>Diccionario</th><td>Pares clave-valor: <code>{"cultivo": "maíz"}</code>.</td></tr>
+<tr><th>Función</th><td>Bloque de código con nombre que recibe parámetros y devuelve un resultado. Se escribe una vez y se usa muchas.</td></tr>
+<tr><th>Compilador</th><td>Traduce todo el programa antes de ejecutarlo (C, C++).</td></tr>
+<tr><th>Intérprete</th><td>Traduce y ejecuta línea por línea (Python).</td></tr>
+<tr><th>Archivo CSV</th><td>Archivo de texto con una fila por renglón y valores separados por comas.</td></tr>
+</tbody></table></div>
+
+
+<!-- ===================================================== POO -->
+<h2 id="poo">Programación Orientada a Objetos</h2>
+
+<details>
+<summary><span class="qn">P1</span>Diferencia entre sobrecarga y sobrescritura de métodos</summary>
+<div class="dbody">
+<div class="scroll"><table>
+<thead><tr><th></th><th>Sobrecarga (overloading)</th><th>Sobrescritura (overriding)</th></tr></thead>
+<tbody>
+<tr><th>Qué es</th><td>Varios métodos con el mismo nombre y distintos parámetros</td><td>Una subclase vuelve a definir un método heredado</td></tr>
+<tr><th>Dónde</th><td>En la misma clase</td><td>Entre clase padre y clase hija</td></tr>
+<tr><th>Firma</th><td>Distinta</td><td>Igual</td></tr>
+<tr><th>Cuándo se decide</th><td>Al compilar: enlace estático</td><td>Al ejecutar: enlace dinámico (con la vtable)</td></tr>
+<tr><th>Tipo de polimorfismo</th><td>Estático</td><td>Dinámico</td></tr>
+</tbody></table></div>
+<pre><code><span class="c">// Sobrecarga (Java): mismo nombre, distintos parámetros</span>
+double area(double lado)              { return lado * lado; }
+double area(double base, double alto) { return base * alto; }
+
+<span class="c"># Sobrescritura (Python): la hija redefine el método del padre</span>
+class Cultivo:
+    def riego(self): return "riego general"
+class Maiz(Cultivo):
+    def riego(self): return "riego por surcos"</code></pre>
+<p>Python no tiene sobrecarga por parámetros: si defines dos métodos con el mismo nombre, el segundo reemplaza al primero. Se imita con valores por omisión, por ejemplo <code>def area(self, base, alto=None)</code>.</p>
+</div>
+</details>
+
+<details>
+<summary><span class="qn">P2</span>Diferencia entre clase abstracta e interfaz</summary>
+<div class="dbody">
+<p>Las dos definen lo que las subclases están <b>obligadas</b> a implementar, y ninguna se puede instanciar.</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Clase abstracta</th><th>Interfaz</th></tr></thead>
+<tbody>
+<tr><th>Contiene</th><td>Atributos, métodos ya programados y métodos abstractos</td><td>Solo la lista de métodos, sin código: un contrato</td></tr>
+<tr><th>Relación</th><td>«es un»: un sensor de humedad es un sensor</td><td>«puede hacer»: se puede guardar, se puede imprimir</td></tr>
+<tr><th>Cuántas</th><td>En Java se hereda de una sola</td><td>Una clase puede implementar varias</td></tr>
+</tbody></table></div>
+<pre><code>from abc import ABC, abstractmethod
+
+class Sensor(ABC):                  <span class="c"># clase abstracta</span>
+    def __init__(self, nombre):
+        self.nombre = nombre        <span class="c"># sí puede tener atributos</span>
+
+    @abstractmethod
+    def leer(self):                 <span class="c"># método abstracto: sin código</span>
+        pass
+
+class SensorHumedad(Sensor):
+    def leer(self):                 <span class="c"># obligada a implementarlo</span>
+        return 42
+
+s = SensorHumedad("H1")             <span class="c"># correcto</span>
+<span class="c"># Sensor("x")  -&gt;  TypeError: no se puede instanciar una clase abstracta</span></code></pre>
+<p>Python no tiene la palabra <code>interface</code>: una interfaz se escribe como una clase abstracta que solo tiene métodos abstractos.</p>
+</div>
+</details>
+
+<details>
+<summary><span class="qn">P3</span>Interfaz gráfica: ¿qué es la programación dirigida por eventos? ¿Cómo se lee un puerto serie?</summary>
+<div class="dbody">
+<p class="muted">Viene de la unidad IV oficial de POO: «Interfaz gráfica de usuario y lectura de puertos».</p>
+<p>En un programa de consola las instrucciones corren de arriba hacia abajo. En una <b>interfaz gráfica (GUI)</b> el programa se queda esperando y reacciona a lo que haga el usuario. A eso se le llama <b>programación dirigida por eventos</b>.</p>
+<ul>
+<li><b>Widget o componente:</b> cada elemento de la ventana (botón, etiqueta, caja de texto). Cada uno es un objeto.</li>
+<li><b>Evento:</b> algo que ocurre, como un clic o una tecla.</li>
+<li><b>Manejador (callback):</b> la función que se ejecuta cuando ocurre el evento.</li>
+<li><b>Bucle de eventos:</b> el ciclo que mantiene abierta la ventana y reparte los eventos.</li>
+</ul>
+<pre><code>import tkinter as tk
+
+def leer():                                   <span class="c"># manejador del evento</span>
+    etiqueta.config(text="Humedad: 42 %")
+
+ventana = tk.Tk()                             <span class="c"># ventana principal</span>
+etiqueta = tk.Label(ventana, text="Sin lectura")
+etiqueta.pack()
+tk.Button(ventana, text="Leer sensor", command=leer).pack()
+ventana.mainloop()                            <span class="c"># bucle de eventos</span></code></pre>
+<p><b>Lectura de un puerto serie.</b> Un puerto serie manda los datos bit por bit por un solo cable. Así se comunica una computadora con un Arduino o un sensor. Los dos lados deben usar la misma configuración.</p>
+<div class="scroll"><table>
+<thead><tr><th>Parámetro</th><th>Qué es</th><th>Valor típico</th></tr></thead>
+<tbody>
+<tr><td>Puerto</td><td>Nombre de la conexión</td><td><code>COM3</code> en Windows, <code>/dev/ttyUSB0</code> en Linux</td></tr>
+<tr><td>Velocidad (baudios)</td><td>Bits por segundo</td><td>9600</td></tr>
+<tr><td>Bits de datos, paridad, parada</td><td>Formato de cada carácter</td><td>8, ninguna, 1 («8N1»)</td></tr>
+</tbody></table></div>
+<pre><code>import serial                                  <span class="c"># biblioteca pyserial</span>
+
+puerto = serial.Serial("COM3", 9600, timeout=1)   <span class="c"># 1. abrir</span>
+linea = puerto.readline().decode().strip()        <span class="c"># 2. leer una línea y pasarla a texto</span>
+humedad = float(linea)                            <span class="c"># 3. convertir a número</span>
+puerto.close()                                    <span class="c"># 4. cerrar</span></code></pre>
+</div>
+</details>
+
+<h3>Definiciones de una línea</h3>
+<div class="scroll"><table>
+<tbody>
+<tr><th>Clase</th><td>Molde o plantilla que define atributos y métodos.</td></tr>
+<tr><th>Objeto</th><td>Instancia concreta de una clase, con sus propios valores.</td></tr>
+<tr><th>Atributo / método</th><td>Dato del objeto / función que pertenece al objeto.</td></tr>
+<tr><th>Constructor</th><td>Método que se ejecuta al crear el objeto. En Python es <code>__init__</code>.</td></tr>
+<tr><th>self</th><td>Referencia al propio objeto dentro de sus métodos.</td></tr>
+<tr><th>Abstracción</th><td>Quedarse con lo esencial del objeto y ocultar el detalle.</td></tr>
+<tr><th>Encapsulamiento</th><td>Proteger los datos y permitir el acceso solo mediante métodos.</td></tr>
+<tr><th>Herencia</th><td>Una clase hija recibe atributos y métodos de la clase padre. Relación «es un».</td></tr>
+<tr><th>Polimorfismo</th><td>La misma llamada produce comportamientos distintos según la clase real del objeto.</td></tr>
+<tr><th>Composición</th><td>Un objeto contiene a otros. Relación «tiene un»: una parcela tiene sensores.</td></tr>
+</tbody></table></div>
+
+
+<!-- ===================================================== BD -->
+<h2 id="bd">Bases de Datos</h2>
+
+<details>
+<summary><span class="qn">B1</span>Normalice esta tabla hasta la tercera forma normal</summary>
+<div class="dbody">
+<p><code>LECTURA(id_lectura, fecha, id_parcela, nombre_parcela, id_tecnico, nombre_tecnico, sensores)</code>, donde <code>sensores</code> guarda textos como «humedad=30, pH=6.5».</p>
+<p><b>Normalizar</b> es dividir las tablas para eliminar datos repetidos y evitar errores al insertar, actualizar o borrar.</p>
+<div class="scroll"><table>
+<thead><tr><th>Forma</th><th>Regla</th><th>Problema en la tabla</th><th>Solución</th></tr></thead>
+<tbody>
+<tr><td><b>1FN</b></td><td>Cada celda guarda un solo valor</td><td><code>sensores</code> guarda varios</td><td>Una fila por cada sensor</td></tr>
+<tr><td><b>2FN</b></td><td>1FN y todo depende de la llave <i>completa</i></td><td>Con la llave (id_lectura, sensor), <code>fecha</code> depende solo de id_lectura</td><td>Separar los datos de la lectura</td></tr>
+<tr><td><b>3FN</b></td><td>2FN y ningún dato depende de otro que no sea llave</td><td><code>nombre_parcela</code> depende de id_parcela; <code>nombre_tecnico</code> de id_tecnico</td><td>Tablas PARCELA y TECNICO</td></tr>
+</tbody></table></div>
+<p><b>Resultado en 3FN</b> (PK = llave primaria, FK = llave foránea):</p>
+<pre><code>TECNICO(<u>id_tecnico</u> PK, nombre_tecnico)
+PARCELA(<u>id_parcela</u> PK, nombre_parcela)
+LECTURA(<u>id_lectura</u> PK, fecha, id_parcela FK, id_tecnico FK)
+LECTURA_SENSOR(<u>id_lectura</u> FK, <u>sensor</u>, valor)     <span class="c">-- PK compuesta</span></code></pre>
+<p>Frase para recordar: cada dato depende de la llave (1FN), de toda la llave (2FN) y de nada más que la llave (3FN).</p>
+</div>
+</details>
+
+<details>
+<summary><span class="qn">B2</span>¿Qué devuelven INNER JOIN y LEFT JOIN con estas tablas? ¿Para qué sirven GROUP BY y HAVING?</summary>
+<div class="dbody">
+<div class="scroll"><table>
+<thead><tr><th colspan="2">parcela</th><th></th><th colspan="3">lectura</th></tr>
+<tr><th class="n">id</th><th>nombre</th><th></th><th class="n">id</th><th class="n">parcela_id</th><th class="n">humedad</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td>Norte</td><td></td><td class="n">1</td><td class="n">1</td><td class="n">30</td></tr>
+<tr><td class="n">2</td><td>Sur</td><td></td><td class="n">2</td><td class="n">1</td><td class="n">35</td></tr>
+<tr><td class="n">3</td><td>Este</td><td></td><td class="n">3</td><td class="n">2</td><td class="n">40</td></tr>
+</tbody></table></div>
+<pre><code>SELECT p.nombre, l.humedad
+FROM parcela p
+INNER JOIN lectura l ON l.parcela_id = p.id;</code></pre>
+<p><b>INNER JOIN</b> devuelve solo las filas que tienen pareja en las dos tablas: <b>3 filas</b> (Norte 30, Norte 35, Sur 40). «Este» no aparece porque no tiene lecturas.</p>
+<p><b>LEFT JOIN</b> devuelve todas las filas de la tabla izquierda aunque no tengan pareja: <b>4 filas</b>, las tres anteriores más «Este, NULL».</p>
+<pre><code>SELECT p.nombre, COUNT(l.id) AS lecturas
+FROM parcela p
+LEFT JOIN lectura l ON l.parcela_id = p.id
+GROUP BY p.nombre
+HAVING COUNT(l.id) &gt;= 2;</code></pre>
+<ul>
+<li><b>GROUP BY</b> junta las filas en grupos para aplicar funciones como COUNT, SUM, AVG, MAX y MIN. Sin el HAVING daría: Norte 2, Sur 1, Este 0.</li>
+<li><b>HAVING</b> filtra los grupos ya formados. La consulta completa devuelve solo <b>Norte, 2</b>.</li>
+<li><b>WHERE</b> filtra filas antes de agrupar; <b>HAVING</b> filtra grupos después de agrupar.</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary><span class="qn">B3</span>Pasos para conectar un programa a una base de datos. ¿Qué es una consulta parametrizada?</summary>
+<div class="dbody">
+<p class="muted">Viene de la unidad IV oficial: «Conexión a base de datos mediante lenguaje de programación de alto nivel». Es también la base del examen práctico.</p>
+<ol class="steps">
+<li><b>Importar el conector</b> de la base de datos (sqlite3, mysql.connector).</li>
+<li><b>Abrir la conexión</b> con los datos de acceso.</li>
+<li><b>Ejecutar</b> la instrucción SQL.</li>
+<li><b>Confirmar</b> con <code>commit()</code> si se modificaron datos, o <b>leer</b> el resultado con <code>fetchall()</code>.</li>
+<li><b>Cerrar</b> la conexión.</li>
+</ol>
+<pre><code>import sqlite3
+
+con = sqlite3.connect("agro.db")                       <span class="c"># 2. conectar</span>
+con.execute("INSERT INTO cultivo (nombre, hectareas) VALUES (?, ?)",
+            ("maíz", 12.5))                            <span class="c"># 3. ejecutar</span>
+con.commit()                                           <span class="c"># 4. confirmar</span>
+filas = con.execute("SELECT * FROM cultivo").fetchall()
+con.close()                                            <span class="c"># 5. cerrar</span></code></pre>
+<p>Una <b>consulta parametrizada</b> lleva marcadores (<code>?</code>) en lugar de los valores, y los valores se mandan aparte. Así el dato del usuario nunca se interpreta como código SQL, lo que evita la <b>inyección de SQL</b>.</p>
+<pre><code><span class="c"># MAL: si nombre vale  x'; DROP TABLE cultivo; --  se borra la tabla</span>
+con.execute("SELECT * FROM cultivo WHERE nombre = '" + nombre + "'")
+
+<span class="c"># BIEN</span>
+con.execute("SELECT * FROM cultivo WHERE nombre = ?", (nombre,))</code></pre>
+</div>
+</details>
+
+<h3>Definiciones de una línea</h3>
+<div class="scroll"><table>
+<tbody>
+<tr><th>Base de datos</th><td>Conjunto organizado de datos relacionados. El programa que la administra es el SGBD (MySQL, PostgreSQL, SQLite).</td></tr>
+<tr><th>Llave primaria</th><td>Columna que identifica cada fila: única y nunca nula.</td></tr>
+<tr><th>Llave foránea</th><td>Columna que apunta a la llave primaria de otra tabla.</td></tr>
+<tr><th>Cardinalidad</th><td>Cuántos se relacionan con cuántos: 1:1, 1:N o N:M. La N:M necesita una tabla intermedia.</td></tr>
+<tr><th>Integridad referencial</th><td>Toda llave foránea apunta a una fila que sí existe.</td></tr>
+<tr><th>DDL / DML</th><td>DDL define la estructura (CREATE, ALTER, DROP). DML maneja los datos (INSERT, SELECT, UPDATE, DELETE).</td></tr>
+<tr><th>Transacción</th><td>Grupo de operaciones que se ejecutan todas o ninguna (COMMIT o ROLLBACK).</td></tr>
+<tr><th>ACID</th><td>Atomicidad (todo o nada), Consistencia (respeta las reglas), Aislamiento (no se estorban entre sí), Durabilidad (lo confirmado no se pierde).</td></tr>
+<tr><th>Índice</th><td>Estructura que acelera las búsquedas, a costa de espacio y de inserciones más lentas.</td></tr>
+<tr><th>Vista</th><td>Consulta guardada que se usa como si fuera una tabla.</td></tr>
+</tbody></table></div>
+
+
+<!-- ===================================================== MN -->
+<h2 id="mn">Métodos Numéricos</h2>
+
+<details>
+<summary><span class="qn">M1</span>Bisección: tres iteraciones para f(x) = x³ − 4x − 1 en el intervalo [2, 3]</summary>
+<div class="dbody">
+<p>Es la misma función que salió con Newton-Raphson, ahora con un método cerrado.</p>
+<p>La <b>bisección</b> parte de un intervalo [a, b] donde la función cambia de signo, es decir, f(a)·f(b) &lt; 0. Calcula el punto medio y se queda con la mitad donde sigue el cambio de signo.</p>
+<p>Fórmula: <b>c = (a + b) / 2</b>. Si f(a) y f(c) tienen signos distintos, la raíz está en [a, c]; si no, en [c, b].</p>
+<p>Comprobación inicial: f(2) = 8 − 8 − 1 = −1 y f(3) = 27 − 12 − 1 = 14. Hay cambio de signo, así que hay raíz.</p>
+<div class="scroll"><table>
+<thead><tr><th class="n">n</th><th class="n">a</th><th class="n">b</th><th class="n">c</th><th class="n">f(c)</th><th>Nuevo intervalo</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td class="n">2</td><td class="n">3</td><td class="n">2.5</td><td class="n">+4.625</td><td>[2, 2.5]</td></tr>
+<tr><td class="n">2</td><td class="n">2</td><td class="n">2.5</td><td class="n">2.25</td><td class="n">+1.3906</td><td>[2, 2.25]</td></tr>
+<tr><td class="n">3</td><td class="n">2</td><td class="n">2.25</td><td class="n">2.125</td><td class="n">+0.0957</td><td>[2, 2.125]</td></tr>
+</tbody></table></div>
+<p>Como f(a) = f(2) es negativo y f(c) salió positivo las tres veces, la raíz siempre quedó en la mitad izquierda. Aproximación tras 3 iteraciones: <b>x ≈ 2.125</b> (la raíz real es 2.1149).</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Bisección</th><th>Newton-Raphson</th></tr></thead>
+<tbody>
+<tr><th>Tipo</th><td>Cerrado: necesita un intervalo</td><td>Abierto: necesita un valor inicial</td></tr>
+<tr><th>Convergencia</th><td>Siempre converge, pero lento (lineal)</td><td>Muy rápida (cuadrática), pero puede fallar</td></tr>
+<tr><th>Necesita derivada</th><td>No</td><td>Sí</td></tr>
+</tbody></table></div>
+</div>
+</details>
+
+<details>
+<summary><span class="qn">M2</span>Gauss-Seidel: dos iteraciones para el sistema 4x + y = 9, x + 3y = 5, partiendo de (0, 0)</summary>
+<div class="dbody">
+<p><b>Gauss-Seidel</b> es un método iterativo para sistemas de ecuaciones lineales. Se despeja una incógnita de cada ecuación y se repite el cálculo usando siempre el valor más reciente.</p>
+<p>Despejes: <b>x = (9 − y) / 4</b> y <b>y = (5 − x) / 3</b>.</p>
+<div class="scroll"><table>
+<thead><tr><th class="n">Iteración</th><th>x = (9 − y) / 4</th><th>y = (5 − x) / 3</th></tr></thead>
+<tbody>
+<tr><td class="n">0</td><td>0</td><td>0</td></tr>
+<tr><td class="n">1</td><td>(9 − 0) / 4 = 2.25</td><td>(5 − 2.25) / 3 = 0.9167</td></tr>
+<tr><td class="n">2</td><td>(9 − 0.9167) / 4 = 2.0208</td><td>(5 − 2.0208) / 3 = 0.9931</td></tr>
+</tbody></table></div>
+<p>Se acerca a la solución exacta <b>x = 2, y = 1</b>. Comprobación: 4(2) + 1 = 9 y 2 + 3(1) = 5.</p>
+<ul>
+<li><b>Diferencia con Jacobi:</b> Jacobi calcula todas las incógnitas con los valores de la iteración anterior. Gauss-Seidel usa el valor nuevo en cuanto lo tiene, y por eso converge más rápido.</li>
+<li><b>Cuándo converge:</b> cuando la matriz es diagonalmente dominante, es decir, en cada fila el número de la diagonal es mayor que la suma de los demás (aquí 4 &gt; 1 y 3 &gt; 1).</li>
+<li><b>Criterio de paro:</b> cuando el cambio entre dos iteraciones es menor que la tolerancia.</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary><span class="qn">M3</span>Integre x² de 0 a 2 con la regla del trapecio y con Simpson 1/3, usando n = 2</summary>
+<div class="dbody">
+<p>La <b>integración numérica</b> calcula el área bajo una curva cuando no se puede o no conviene integrar con fórmulas.</p>
+<p>Con n = 2 segmentos: <b>h = (b − a) / n = (2 − 0) / 2 = 1</b>. Puntos: f(0) = 0, f(1) = 1, f(2) = 4.</p>
+<div class="scroll"><table>
+<thead><tr><th>Método</th><th>Fórmula</th><th>Cálculo</th><th class="n">Resultado</th></tr></thead>
+<tbody>
+<tr><td>Trapecio</td><td>(h / 2) · [f₀ + 2f₁ + f₂]</td><td>(1 / 2) · [0 + 2 + 4]</td><td class="n">3</td></tr>
+<tr><td>Simpson 1/3</td><td>(h / 3) · [f₀ + 4f₁ + f₂]</td><td>(1 / 3) · [0 + 4 + 4]</td><td class="n">8/3 = 2.6667</td></tr>
+</tbody></table></div>
+<p>Valor exacto: x³/3 evaluado de 0 a 2 = 8/3 = 2.6667.</p>
+<ul>
+<li>El <b>trapecio</b> une los puntos con rectas. Error absoluto: |2.6667 − 3| = 0.3333, que es un error relativo de 12.5 %.</li>
+<li><b>Simpson 1/3</b> une los puntos con parábolas, y aquí da el valor exacto porque la función es una parábola. Requiere que n sea par.</li>
+</ul>
+</div>
+</details>
+
+<h3>Definiciones de una línea</h3>
+<div class="scroll"><table>
+<tbody>
+<tr><th>Método numérico</th><td>Procedimiento que da una solución aproximada con operaciones aritméticas, cuando no hay solución exacta o es muy difícil.</td></tr>
+<tr><th>Error absoluto</th><td>|valor real − valor aproximado|.</td></tr>
+<tr><th>Error relativo</th><td>Error absoluto entre |valor real|. Por 100 da el porcentaje.</td></tr>
+<tr><th>Redondeo y truncamiento</th><td>Redondeo: por guardar pocas cifras. Truncamiento: por cortar un proceso infinito.</td></tr>
+<tr><th>Secante</th><td>Como Newton, pero sin derivada: usa dos puntos. xₙ₊₁ = xₙ − f(xₙ)(xₙ − xₙ₋₁) / (f(xₙ) − f(xₙ₋₁)).</td></tr>
+<tr><th>Eliminación de Gauss</th><td>Método directo: convierte el sistema en triangular con operaciones de fila y despeja de abajo hacia arriba.</td></tr>
+<tr><th>Mínimos cuadrados</th><td>Ajusta la recta (o curva) que hace mínima la suma de los errores al cuadrado.</td></tr>
+<tr><th>Interpolación</th><td>Estimar un valor entre datos conocidos con un polinomio que pasa por ellos (Lagrange, Newton).</td></tr>
+<tr><th>Euler</th><td>Resuelve y′ = f(x, y) paso a paso: yₙ₊₁ = yₙ + h·f(xₙ, yₙ). Con y′ = y, y(0) = 1, h = 0.5: y₁ = 1.5, y₂ = 2.25.</td></tr>
+<tr><th>Ecuación en derivadas parciales</th><td>Tiene derivadas respecto de dos o más variables (calor, onda). Se resuelve con diferencias finitas sobre una malla.</td></tr>
+</tbody></table></div>
+
+
+<!-- ===================================================== SO -->
+<h2 id="so">Sistemas Operativos</h2>
+
+<details>
+<summary><span class="qn">S1</span>Banquero con una petición: P1 pide (1, 0, 2). ¿Se le concede?</summary>
+<div class="dbody">
+<p>Es el paso siguiente a lo que salió en septiembre. Mismos datos: Disponible = (3, 3, 2).</p>
+<div class="scroll"><table>
+<thead><tr><th>Proceso</th><th>Asignado</th><th>Máximo</th><th>Necesidad</th></tr></thead>
+<tbody>
+<tr><td>P0</td><td>0 1 0</td><td>7 5 3</td><td>7 4 3</td></tr>
+<tr><td>P1</td><td>2 0 0</td><td>3 2 2</td><td>1 2 2</td></tr>
+<tr><td>P2</td><td>3 0 2</td><td>9 0 2</td><td>6 0 0</td></tr>
+<tr><td>P3</td><td>2 1 1</td><td>2 2 2</td><td>0 1 1</td></tr>
+</tbody></table></div>
+<ol class="steps">
+<li><b>¿Petición ≤ Necesidad?</b> (1, 0, 2) ≤ (1, 2, 2): sí. El proceso no pide más de lo que declaró.</li>
+<li><b>¿Petición ≤ Disponible?</b> (1, 0, 2) ≤ (3, 3, 2): sí. Hay recursos.</li>
+<li><b>Simular la entrega.</b> Disponible = (3, 3, 2) − (1, 0, 2) = <b>(2, 3, 0)</b>. Asignado de P1 = (2, 0, 0) + (1, 0, 2) = <b>(3, 0, 2)</b>. Necesidad de P1 = (1, 2, 2) − (1, 0, 2) = <b>(0, 2, 0)</b>.</li>
+<li><b>Buscar una secuencia segura</b> con el estado simulado.</li>
+</ol>
+<div class="scroll"><table>
+<thead><tr><th class="n">Paso</th><th>Disponible</th><th>Proceso que cabe</th><th>Nuevo disponible</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td>2 3 0</td><td>P1 (0 2 0)</td><td>2 3 0 + 3 0 2 = 5 3 2</td></tr>
+<tr><td class="n">2</td><td>5 3 2</td><td>P3 (0 1 1)</td><td>5 3 2 + 2 1 1 = 7 4 3</td></tr>
+<tr><td class="n">3</td><td>7 4 3</td><td>P0 (7 4 3)</td><td>7 4 3 + 0 1 0 = 7 5 3</td></tr>
+<tr><td class="n">4</td><td>7 5 3</td><td>P2 (6 0 0)</td><td>7 5 3 + 3 0 2 = 10 5 5</td></tr>
+</tbody></table></div>
+<p><b>Respuesta:</b> sí se concede, porque el estado resultante es seguro. Secuencia segura: P1, P3, P0, P2.</p>
+<p>Si en el paso 4 no hubiera secuencia, la petición se niega y el proceso espera.</p>
+<p><b>Las cuatro condiciones del interbloqueo</b> (deben darse las cuatro a la vez): exclusión mutua, retención y espera, no apropiación y espera circular.</p>
+</div>
+</details>
+
+<details>
+<summary><span class="qn">S2</span>Planificación: tiempo de espera promedio con FCFS y con SJF</summary>
+<div class="dbody">
+<p>Cuatro procesos llegan al mismo tiempo. Ráfagas de CPU: P1 = 6, P2 = 8, P3 = 7, P4 = 3.</p>
+<p>El <b>planificador</b> decide qué proceso usa la CPU. El <b>tiempo de espera</b> de un proceso es lo que pasa en la cola antes de empezar.</p>
+<p><b>FCFS</b> (primero en llegar, primero en ser atendido): se atienden en orden de llegada.</p>
+<pre><code>|   P1   |     P2     |    P3    | P4 |
+0        6           14         21   24</code></pre>
+<p>Esperas: P1 = 0, P2 = 6, P3 = 14, P4 = 21. Promedio = 41 / 4 = <b>10.25</b>.</p>
+<p><b>SJF</b> (primero el trabajo más corto): se ordenan de menor a mayor ráfaga.</p>
+<pre><code>| P4 |   P1   |    P3    |     P2     |
+0    3        9         16           24</code></pre>
+<p>Esperas: P4 = 0, P1 = 3, P3 = 9, P2 = 16. Promedio = 28 / 4 = <b>7</b>.</p>
+<div class="scroll"><table>
+<thead><tr><th>Algoritmo</th><th>Ventaja</th><th>Desventaja</th></tr></thead>
+<tbody>
+<tr><td>FCFS</td><td>Simple y justo en el orden</td><td>Un proceso largo hace esperar a todos (efecto convoy)</td></tr>
+<tr><td>SJF</td><td>Da el menor tiempo de espera promedio</td><td>Hay que conocer la ráfaga; los procesos largos pueden sufrir inanición</td></tr>
+<tr><td>Round Robin</td><td>Reparte la CPU por turnos de tiempo fijo (quantum); bueno para sistemas interactivos</td><td>Muchos cambios de contexto si el quantum es pequeño</td></tr>
+</tbody></table></div>
+</div>
+</details>
+
+<details>
+<summary><span class="qn">S3</span>Paginación: convierta la dirección lógica 2500 en dirección física</summary>
+<div class="dbody">
+<p>Tamaño de página: 1024 bytes. Tabla de páginas: página 0 → marco 3, página 1 → marco 7, página 2 → marco 5.</p>
+<p>En la <b>paginación</b>, la memoria del proceso se divide en bloques iguales llamados <b>páginas</b>, y la memoria física en bloques del mismo tamaño llamados <b>marcos</b>. La <b>tabla de páginas</b> dice en qué marco está cada página.</p>
+<ol class="steps">
+<li><b>Número de página</b> = parte entera de 2500 / 1024 = <b>2</b> (porque 2 × 1024 = 2048).</li>
+<li><b>Desplazamiento</b> = 2500 − 2048 = <b>452</b>.</li>
+<li><b>Marco</b>: la tabla dice que la página 2 está en el marco <b>5</b>.</li>
+<li><b>Dirección física</b> = marco × tamaño + desplazamiento = 5 × 1024 + 452 = 5120 + 452 = <b>5572</b>.</li>
+</ol>
+<ul>
+<li><b>Memoria virtual:</b> permite ejecutar programas más grandes que la RAM, dejando en disco las páginas que no se están usando.</li>
+<li><b>Fallo de página:</b> ocurre cuando se pide una página que no está en la RAM; el sistema operativo la trae del disco.</li>
+<li><b>Paginación contra segmentación:</b> las páginas son de tamaño fijo y las decide el sistema; los segmentos son de tamaño variable y corresponden a partes lógicas del programa (código, datos, pila).</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary><span class="qn">S4</span>Unidades IV a VI: sistema de archivos, entrada/salida, protección y seguridad</summary>
+<div class="dbody">
+<p class="muted">Tres unidades oficiales fáciles de pasar por alto. Con esto alcanza para no dejar una pregunta en blanco.</p>
+<p><b>Sistema de archivos.</b> Es la parte del sistema operativo que organiza los datos en el disco: dónde está cada archivo, cómo se llama y quién puede usarlo.</p>
+<ul>
+<li><b>Archivo:</b> conjunto de datos con nombre. <b>Directorio:</b> carpeta que agrupa archivos en forma de árbol.</li>
+<li><b>Atributos:</b> nombre, tamaño, fechas, dueño y permisos.</li>
+<li><b>Operaciones:</b> crear, abrir, leer, escribir, cerrar, borrar.</li>
+<li><b>Ejemplos:</b> NTFS y FAT32 en Windows, ext4 en Linux.</li>
+<li><b>Asignación de espacio:</b> contigua, enlazada (FAT) o indexada (i-nodos).</li>
+</ul>
+<p><b>Entrada/salida.</b> El sistema operativo comunica la CPU con los dispositivos.</p>
+<ul>
+<li><b>Controlador (driver):</b> programa que sabe hablar con un dispositivo concreto.</li>
+<li><b>Interrupción:</b> señal con la que el dispositivo avisa a la CPU que terminó, para que la CPU no tenga que estar preguntando.</li>
+<li><b>DMA:</b> el dispositivo pasa los datos directo a la memoria sin ocupar a la CPU.</li>
+<li><b>Buffer:</b> memoria temporal que compensa la diferencia de velocidad. <b>Spooling:</b> cola de trabajos, como la de impresión.</li>
+</ul>
+<p><b>Protección y seguridad.</b></p>
+<ul>
+<li><b>Protección:</b> mecanismos internos que controlan qué puede hacer cada usuario o proceso. Ejemplo: permisos de lectura, escritura y ejecución (rwx).</li>
+<li><b>Seguridad:</b> defensa contra amenazas externas e internas. Busca confidencialidad, integridad y disponibilidad.</li>
+<li><b>Autenticación:</b> comprobar quién eres (contraseña). <b>Autorización:</b> decidir qué puedes hacer.</li>
+<li><b>Amenazas:</b> virus, troyanos, acceso no autorizado. <b>Defensas:</b> cifrado, cortafuegos, respaldos, actualizaciones.</li>
+</ul>
+</div>
+</details>
+
+<h3>Definiciones de una línea</h3>
+<div class="scroll"><table>
+<tbody>
+<tr><th>Sistema operativo</th><td>Software que administra el hardware y sirve de intermediario entre el usuario y la computadora.</td></tr>
+<tr><th>Funciones</th><td>Administrar procesos, memoria, archivos, entrada/salida y seguridad.</td></tr>
+<tr><th>Proceso</th><td>Programa en ejecución, con su propia memoria.</td></tr>
+<tr><th>Hilo</th><td>Línea de ejecución dentro de un proceso; comparte la memoria con los demás hilos del proceso.</td></tr>
+<tr><th>Estados de un proceso</th><td>Nuevo, listo, en ejecución, bloqueado y terminado.</td></tr>
+<tr><th>Cambio de contexto</th><td>Guardar el estado de un proceso y cargar el de otro.</td></tr>
+<tr><th>Sección crítica</th><td>Parte del código que usa un recurso compartido y que solo un proceso debe ejecutar a la vez.</td></tr>
+<tr><th>Semáforo</th><td>Variable entera con dos operaciones, wait y signal, que controla el acceso a la sección crítica.</td></tr>
+<tr><th>Interbloqueo</th><td>Dos o más procesos se quedan esperando recursos que tiene el otro, y ninguno avanza.</td></tr>
+<tr><th>Núcleo (kernel)</th><td>Parte central del sistema operativo, la que trata directamente con el hardware.</td></tr>
+</tbody></table></div>
+
+<footer>
+  <p>Fuente del temario: Plan de Estudio de Ingeniería en Inteligencia Artificial en Agricultura, capítulo XVII, publicado por la Subdirección de Planes y Programas de Estudio de la UACh. Consultado el 9 de diciembre de 2026.</p>
+  <p>Los ejemplos numéricos y de código de esta página se verificaron ejecutándolos, salvo el de lectura del puerto serie, que necesita un dispositivo conectado.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
