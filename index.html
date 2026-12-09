@@ -2,50 +2,38 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#c8102e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Guía DIMA">
 <title>Acordeón Oposición DIMA</title>
 <style>
 /* ============ TOKENS ============ */
+/* Tema claro blanco y rojo por omisión (no sigue al sistema: se estudia mejor en claro).
+   El oscuro solo se activa con el botón del menú. */
 :root{
-  --bg:#f2f4ee; --surface:#ffffff; --surface2:#e9eee2; --line:#d3dcc9;
-  --ink:#1c231d; --muted:#576453;
-  --brand:#1e5631; --brand-strong:#174527; --brand-contrast:#ffffff;
-  --chip:#e0ebde; --accent:#9a6c14; --accent-bg:#f3e8cd;
-  --ok:#2e7d46; --ok-bg:#e1efe3; --err:#b23a2a; --err-bg:#f6e2dd;
-  --code-bg:#182018; --code-ink:#d9e4d4; --code-kw:#9fd6a9; --code-str:#e6c987;
-  --shadow:0 1px 3px rgba(28,35,29,.08),0 4px 14px rgba(28,35,29,.06);
-  --font-display:Georgia,'Times New Roman',serif;
-  --font-body:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',sans-serif;
-  --font-mono:'Cascadia Code',Consolas,'Courier New',monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#11160f; --surface:#191f16; --surface2:#212b1d; --line:#2e3a29;
-    --ink:#e5ebdf; --muted:#a2af9b;
-    --brand:#8cc79b; --brand-strong:#245c36; --brand-contrast:#0e130d;
-    --chip:#24331f; --accent:#d9ac4b; --accent-bg:#33290f;
-    --ok:#7cc38e; --ok-bg:#1c2f20; --err:#e08573; --err-bg:#38201b;
-    --code-bg:#0d120c; --code-ink:#cfdcc8; --code-kw:#8fce9f; --code-str:#dcc07a;
-    --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
-  }
+  --bg:#f6f6f8; --surface:#ffffff; --surface2:#f1f1f4; --line:#e2e2e8;
+  --ink:#17171b; --muted:#5b5d66;
+  --brand:#c8102e; --brand-strong:#a80d26; --brand-contrast:#ffffff;
+  --chip:#fde9ec; --accent:#8a5300; --accent-bg:#fdf1d8;
+  --ok:#1b7a3d; --ok-bg:#e2f4e8; --err:#b3261e; --err-bg:#fbe5e2;
+  --code-bg:#1d1f25; --code-ink:#e7e9ef; --code-kw:#ff9aa8; --code-str:#f1cf8b;
+  --shadow:0 1px 2px rgba(23,23,27,.06),0 4px 14px rgba(23,23,27,.05);
+  --font-display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,'Helvetica Neue',sans-serif;
+  --font-body:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',system-ui,'Helvetica Neue',sans-serif;
+  --font-mono:ui-monospace,'SF Mono',Menlo,'Cascadia Code',Consolas,'Courier New',monospace;
+  --topbar-h:52px;
+  color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#11160f; --surface:#191f16; --surface2:#212b1d; --line:#2e3a29;
-  --ink:#e5ebdf; --muted:#a2af9b;
-  --brand:#8cc79b; --brand-strong:#245c36; --brand-contrast:#0e130d;
-  --chip:#24331f; --accent:#d9ac4b; --accent-bg:#33290f;
-  --ok:#7cc38e; --ok-bg:#1c2f20; --err:#e08573; --err-bg:#38201b;
-  --code-bg:#0d120c; --code-ink:#cfdcc8; --code-kw:#8fce9f; --code-str:#dcc07a;
+  --bg:#121215; --surface:#1b1b20; --surface2:#25252b; --line:#34343c;
+  --ink:#ececf1; --muted:#a4a6af;
+  --brand:#ff7183; --brand-strong:#a80d26; --brand-contrast:#1a0508;
+  --chip:#3a1a21; --accent:#e5b65c; --accent-bg:#33290f;
+  --ok:#7cc991; --ok-bg:#1b2f21; --err:#f08d7f; --err-bg:#3a1f1b;
+  --code-bg:#0c0c0f; --code-ink:#dfe1e8; --code-kw:#ff9aa8; --code-str:#e9c77f;
   --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
-}
-:root[data-theme="light"]{
-  --bg:#f2f4ee; --surface:#ffffff; --surface2:#e9eee2; --line:#d3dcc9;
-  --ink:#1c231d; --muted:#576453;
-  --brand:#1e5631; --brand-strong:#174527; --brand-contrast:#ffffff;
-  --chip:#e0ebde; --accent:#9a6c14; --accent-bg:#f3e8cd;
-  --ok:#2e7d46; --ok-bg:#e1efe3; --err:#b23a2a; --err-bg:#f6e2dd;
-  --code-bg:#182018; --code-ink:#d9e4d4; --code-kw:#9fd6a9; --code-str:#e6c987;
-  --shadow:0 1px 3px rgba(28,35,29,.08),0 4px 14px rgba(28,35,29,.06);
+  color-scheme:dark;
 }
 
 /* ============ BASE ============ */
@@ -238,6 +226,103 @@ details.oq .dbody p b:first-child{color:var(--brand)}
   .main{margin-left:0;padding:1.2rem 1rem 3rem}
   .grid2,.grid3{grid-template-columns:1fr}
 }
+
+/* ============ RETOQUES BLANCO Y ROJO ============ */
+h1,h2,h3,h4{letter-spacing:-.01em}
+h1{font-weight:800} h2{font-weight:800} h3{font-weight:700}
+.logo h1{font-weight:800}
+.count{background:var(--brand);border-radius:12px}
+.card,.stat,.bq,.qz,.daycard,figure.diag,details{border-radius:14px}
+.def,.callout,.simq{border-radius:0 12px 12px 0}
+.stat b{font-weight:800}
+.eyebrow{color:var(--brand)}
+.devblock{border-top-color:var(--brand)}
+.nav a{border-radius:9px}
+.extnav a{display:block;padding:.5rem .7rem;border-radius:9px;background:var(--chip);color:var(--brand);font-weight:700;text-decoration:none;font-size:.9rem;margin-bottom:5px}
+.extnav a:hover{outline:2px solid var(--brand)}
+[id]{scroll-margin-top:calc(var(--topbar-h) + 14px)}
+.topbar,.scrim{display:none}
+/* Sección → siguiente */
+.nextnav{display:flex;gap:.6rem;margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.nextnav a{flex:1;display:block;text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:.7rem .9rem;color:var(--ink);font-weight:600;font-size:.92rem;line-height:1.3}
+.nextnav a small{display:block;color:var(--muted);font-weight:500;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
+.nextnav a.nx{text-align:right;border-color:var(--brand);color:var(--brand)}
+
+/* ============ CELULAR (pensado para iPhone Pro Max, 440 px de ancho) ============ */
+@media (max-width: 920px){
+  html{-webkit-text-size-adjust:100%}
+  body{font-size:17px;line-height:1.6;overflow-x:hidden}
+  /* Barra fija arriba con el botón de menú */
+  .topbar{display:flex;align-items:center;gap:.6rem;position:fixed;top:0;left:0;right:0;z-index:30;
+    height:calc(var(--topbar-h) + env(safe-area-inset-top));
+    padding:env(safe-area-inset-top) calc(.7rem + env(safe-area-inset-right)) 0 calc(.7rem + env(safe-area-inset-left));
+    background:var(--brand);color:#fff;box-shadow:0 1px 8px rgba(0,0,0,.18)}
+  .topbar button{flex:none;display:flex;align-items:center;gap:.4rem;height:38px;padding:0 .8rem;border:0;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font:700 .95rem var(--font-body);cursor:pointer}
+  .topbar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .topbar .tb-title{flex:1;min-width:0;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .tb-days{flex:none;font-size:.78rem;font-weight:700;background:#fff;color:#c8102e;border-radius:99px;padding:.22rem .6rem;font-variant-numeric:tabular-nums}
+  /* El menú se vuelve un cajón lateral */
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:min(86vw,350px);z-index:50;transform:translateX(-104%);transition:transform .22s ease;
+    border-right:1px solid var(--line);border-bottom:none;box-shadow:0 0 40px rgba(0,0,0,.25);overscroll-behavior:contain;
+    padding:calc(1rem + env(safe-area-inset-top)) 1rem calc(1.5rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left))}
+  body.menu-open .sidebar{transform:none}
+  body.menu-open{overflow:hidden}
+  .scrim{display:block;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+  body.menu-open .scrim{opacity:1;pointer-events:auto}
+  .nav a{padding:.72rem .75rem;font-size:1rem}
+  .extnav a{padding:.72rem .75rem;font-size:1rem}
+  .navgroup{font-size:.74rem;margin-top:1.1rem}
+  .themebtn{padding:.75rem;font-size:.95rem;border-radius:10px}
+  .main{margin-left:0;max-width:none;
+    padding:calc(var(--topbar-h) + env(safe-area-inset-top) + 1.1rem) calc(1rem + env(safe-area-inset-right)) calc(3.5rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left))}
+  h1{font-size:1.65rem;line-height:1.18} h2{font-size:1.32rem} h3{font-size:1.12rem} h4{font-size:1.02rem}
+  .lede{font-size:1.02rem;margin-bottom:1.1rem}
+  .eyebrow{font-size:.7rem;letter-spacing:.1em}
+  .card{padding:1rem 1rem}
+  .grid3{grid-template-columns:repeat(3,1fr);gap:.5rem}
+  .stat{padding:.7rem .3rem}
+  .stat b{font-size:1.15rem}
+  .stat span{font-size:.72rem;line-height:1.25;display:block}
+  /* Tablas: el texto se parte; si aun así no cabe, se desliza de lado */
+  table{font-size:.9rem}
+  th,td{padding:.5rem .55rem}
+  th{white-space:normal}
+  td{overflow-wrap:anywhere;min-width:5.5rem}
+  .tablewrap{-webkit-overflow-scrolling:touch}
+  pre{font-size:.78rem;padding:.85rem .9rem;border-radius:10px;-webkit-overflow-scrolling:touch}
+  code{overflow-wrap:anywhere}
+  pre code{overflow-wrap:normal}
+  details summary{padding:.85rem .9rem;align-items:flex-start;line-height:1.4}
+  details .dbody{padding:.2rem .9rem .9rem}
+  details.oq summary::after{display:none}
+  .task{font-size:1rem;padding:.45rem 0}
+  .task input{width:22px;height:22px;margin-top:.15rem}
+  .qz .opt{padding:.75rem .85rem;font-size:1rem}
+  .def{padding:.8rem .85rem}
+  .bq{padding:.85rem .9rem .5rem}
+  .bq-q{font-size:1.03rem}
+  .bq details.bq-a summary{font-size:.95rem;padding:.7rem .8rem}
+  .bq details.bq-a .dbody{font-size:1rem}
+  figure.diag{padding:.6rem}
+  figure.diag svg{min-width:520px}
+  /* Filtros del banco: no se quedan pegados tapando media pantalla */
+  .toolbar{position:static;padding:.2rem 0 .8rem}
+  .toolbar .tb-group{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:.3rem;-webkit-overflow-scrolling:touch}
+  .tbtn{flex:none;padding:.55rem .9rem;font-size:.92rem}
+  /* 16 px en campos evita que iOS haga zoom al tocarlos */
+  .toolbar select{font-size:16px;padding:.6rem .7rem;flex:1 1 calc(50% - .5rem);min-width:0}
+  .toolbar input[type=search]{font-size:16px;padding:.6rem .7rem;flex:1 1 100%;min-width:0}
+  .sim-head>div{min-width:0;width:100%}
+  .sim-head .tb-group{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:.3rem;padding-bottom:.3rem}
+  .tb-count{margin-left:0;width:100%}
+  .jump{display:block;width:100%;padding:.75rem .9rem;font-size:.95rem;text-align:left}
+  .sim-head{gap:.6rem}
+  .timer{font-size:1.5rem}
+  .nextnav{flex-direction:column}
+  .nextnav a.nx{text-align:left}
+}
+@media (prefers-reduced-motion: reduce){ .sidebar,.scrim{transition:none} }
+@media print{ .topbar,.scrim,.nextnav,.extnav{display:none !important} }
 </style>
 </head>
 <body>
@@ -249,12 +334,22 @@ details.oq .dbody p b:first-child{color:var(--brand)}
   </defs>
 </svg>
 
-<nav class="sidebar">
+<header class="topbar">
+  <button type="button" id="menubtn" aria-controls="sidebar" aria-expanded="false"><span aria-hidden="true">☰</span> Temas</button>
+  <span class="tb-title" id="tb-title">Panel general</span>
+  <span class="tb-days" id="tb-days"></span>
+</header>
+<div class="scrim" id="scrim"></div>
+<nav class="sidebar" id="sidebar" aria-label="Temas de la guía">
   <div class="logo">
     <h1>Examen de Oposición</h1>
     <p>Técnico Académico · DIMA<br>Universidad Autónoma Chapingo</p>
   </div>
-  <div class="count"><b id="countdown">—</b><span>días para el examen (29 sep 2026)</span></div>
+  <div class="count"><b id="countdown">—</b><span id="countlabel">días para el examen escrito (10 dic 2026)</span></div>
+  <div class="extnav">
+    <a href="ruta.html">Las 7 preguntas que ya salieron</a>
+    <a href="jurado.html">Temario oficial y preguntas estilo jurado</a>
+  </div>
   <div class="nav">
     <p class="navgroup">Empieza aquí</p>
     <a href="#inicio" data-s="inicio" class="active">Panel general</a>
@@ -284,14 +379,14 @@ details.oq .dbody p b:first-child{color:var(--brand)}
 <main class="main">
 
 <section class="section active" id="s-inicio">
-  <p class="eyebrow">Convocatoria 15638 · 7 de septiembre de 2026 · Depto. de Ingeniería Mecánica Agrícola</p>
+  <p class="eyebrow">Convocatoria 22340 · Depto. de Ingeniería Mecánica Agrícola</p>
   <h1>Examen de oposición: Técnico Académico DIMA</h1>
-  <p class="lede">Guía reestructurada para el examen del <strong>29 y 30 de septiembre de 2026</strong>. El examen teórico es <strong>de desarrollo</strong>. El reglamento vigente (RIIPA, art. 43) marca <strong>de 5 a 10 preguntas y/o problemas</strong>; en tu intento anterior fueron entre 10 y 15 en unas 3 horas. Calcula entre 12 y 18 minutos por pregunta. Piden definir, describir componentes, explicar pasos, dar ejemplos y dibujar diagramas.</p>
+  <p class="lede">Guía para el examen del <strong>10 y 11 de diciembre de 2026</strong> (escrito el 10, práctico el 11). Se armó para la convocatoria 15638, que tiene los mismos temas. El examen teórico es <strong>de desarrollo</strong>. El reglamento vigente (RIIPA, art. 43) marca <strong>de 5 a 10 preguntas y/o problemas</strong>; en tu intento anterior fueron entre 10 y 15 en unas 3 horas. Calcula entre 12 y 18 minutos por pregunta. Piden definir, describir componentes, explicar pasos, dar ejemplos y dibujar diagramas.</p>
 
   <div class="grid3">
     <div class="stat"><b>5–15</b><span>preguntas o problemas</span></div>
     <div class="stat"><b>80/100</b><span>mínimo en escrito y práctico</span></div>
-    <div class="stat"><b>29–30 sep</b><span>examen teórico y práctico</span></div>
+    <div class="stat"><b>10–11 dic</b><span>examen teórico y práctico</span></div>
   </div>
   <br>
 
@@ -308,7 +403,7 @@ details.oq .dbody p b:first-child{color:var(--brand)}
   </div>
 
   <div class="card">
-    <h3>Lo que dice la convocatoria 15638</h3>
+    <h3>Lo que dice la convocatoria 15638 (mismos temas que la 22340)</h3>
     <div class="tablewrap"><table>
       <tr><th>Rubro</th><th>Texto de la convocatoria</th></tr>
       <tr><td>Plaza</td><td>Técnico Académico de Tiempo Completo, por obra y tiempo determinado, para actividades técnicas de apoyo a la docencia, investigación, servicio y difusión de la cultura.</td></tr>
@@ -316,7 +411,7 @@ details.oq .dbody p b:first-child{color:var(--brand)}
       <tr><td>Proceso del examen</td><td>Evaluación del currículum vitae; aprobar el examen teórico y el práctico.</td></tr>
       <tr><td><strong>Examen escrito</strong></td><td>Tópicos de Fundamentos de Programación, Base de Datos, Métodos Numéricos, Programación Orientada a Objetos y Sistemas Operativos.</td></tr>
       <tr><td><strong>Examen práctico</strong></td><td>Programación Web Service y su programación con CRUD y conexión a base de datos mediante MVC y Python cliente-servidor.</td></tr>
-      <tr><td>Fechas</td><td>Entrega de documentos: 9 al 25 de septiembre de 2026 · <strong>Examen: 29 y 30 de septiembre de 2026</strong> · Término de labores: 31 de diciembre de 2026.</td></tr>
+      <tr><td>Fechas</td><td>Entrega de documentos: 9 al 25 de septiembre de 2026 · <strong>Examen de la 15638: 29 y 30 de septiembre de 2026 · Examen de la 22340: 10 y 11 de diciembre de 2026</strong> · Término de labores: 31 de diciembre de 2026.</td></tr>
       <tr><td>Sueldo mensual</td><td>$10,907.75 (TA "A" de TC) a $14,363.30 (TA "C" de TC), según nivel académico.</td></tr>
       <tr><td>Informes</td><td>Subdirección Académica del DIMA · (595) 95 2 15 00 ext. 1680 y 6691 · <a href="mailto:dima.academica@chapingo.mx">dima.academica@chapingo.mx</a></td></tr>
     </table></div>
@@ -29389,11 +29484,20 @@ print(accuracy_score(y_test, pred), f1_score(y_test, pred))</code></pre>
 /* ===== Navegación entre secciones ===== */
 const links=document.querySelectorAll('.nav a');
 function show(id){
+  let sec=document.getElementById('s-'+id), target=null;
+  if(!sec){
+    /* El enlace apunta a algo dentro de una sección (una pregunta, un bloque): se abre esa sección y se baja hasta ahí. */
+    target=id?document.getElementById(id):null;
+    sec=target?target.closest('.section'):null;
+    if(!sec)return;
+  }
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-  const sec=document.getElementById('s-'+id);
-  if(sec){sec.classList.add('active');}
-  links.forEach(a=>a.classList.toggle('active',a.dataset.s===id));
-  window.scrollTo({top:0});
+  sec.classList.add('active');
+  const sid=sec.id.slice(2);
+  links.forEach(a=>a.classList.toggle('active',a.dataset.s===sid));
+  if(target){ if(target.tagName==='DETAILS')target.open=true; target.scrollIntoView({block:'start'}); }
+  else window.scrollTo({top:0});
+  document.dispatchEvent(new CustomEvent('dima-section',{detail:sid}));
 }
 links.forEach(a=>a.addEventListener('click',e=>{show(a.dataset.s);}));
 if(location.hash){show(location.hash.slice(1));}
@@ -29516,22 +29620,26 @@ function timerReset(){clearInterval(tInt);tInt=null;tLeft=3*3600;tShow();const b
 
 /* ===== Cuenta regresiva ===== */
 (function(){
-  const exam=new Date(2026,8,29); // 29 de septiembre 2026
-  const days=Math.max(0,Math.ceil((exam-new Date())/86400000));
+  const escrito=new Date(2026,11,10), practico=new Date(2026,11,11); // 10 y 11 de diciembre 2026
+  const hoy=new Date(); hoy.setHours(0,0,0,0);
+  const exam=hoy>escrito?practico:escrito;
+  const days=Math.max(0,Math.round((exam-hoy)/86400000));
   document.getElementById('countdown').textContent=days;
+  document.getElementById('countlabel').textContent=(days===1?'día':'días')+' para el examen '+(exam===escrito?'escrito (10 dic 2026)':'práctico (11 dic 2026)');
+  document.getElementById('tb-days').textContent=days===0?'Hoy':(days===1?'Falta 1 día':'Faltan '+days+' días');
 })();
 
 /* ===== Tema claro/oscuro ===== */
 (function(){
   const btn=document.getElementById('themebtn');
-  const saved=localStorage.getItem('dima-theme');
-  if(saved){document.documentElement.dataset.theme=saved;}
+  /* Clave nueva: el tema guardado de la versión verde ya no aplica; se parte de claro. */
+  const KEY='dima-theme-v2';
+  const meta=document.querySelector('meta[name=theme-color]');
+  function apply(th){document.documentElement.dataset.theme=th; if(meta)meta.content=th==='dark'?'#1b1b20':'#c8102e';}
+  apply(localStorage.getItem(KEY)==='dark'?'dark':'light');
   btn.addEventListener('click',()=>{
-    const cur=document.documentElement.dataset.theme||
-      (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-    const next=cur==='dark'?'light':'dark';
-    document.documentElement.dataset.theme=next;
-    localStorage.setItem('dima-theme',next);
+    const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+    apply(next); localStorage.setItem(KEY,next);
   });
 })();
 
@@ -29567,6 +29675,30 @@ document.querySelectorAll('.qz').forEach(qz=>{
     });
   });
 });
+
+/* ===== Celular: cajón de temas, título de la barra y botones anterior / siguiente ===== */
+(function(){
+  const body=document.body, btn=document.getElementById('menubtn'), scrim=document.getElementById('scrim');
+  const title=document.getElementById('tb-title');
+  const navLinks=[...document.querySelectorAll('.nav a')];
+  function setMenu(open){body.classList.toggle('menu-open',open);btn.setAttribute('aria-expanded',open?'true':'false');}
+  btn.addEventListener('click',()=>setMenu(!body.classList.contains('menu-open')));
+  scrim.addEventListener('click',()=>setMenu(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+  navLinks.forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  function label(a){const c=a.cloneNode(true);c.querySelectorAll('.tag').forEach(x=>x.remove());return c.textContent.trim();}
+  function sync(){const a=document.querySelector('.nav a.active'); if(a)title.textContent=label(a);}
+  document.addEventListener('dima-section',sync); sync();
+  /* Al final de cada sección: ir al tema anterior o al siguiente sin abrir el menú. */
+  navLinks.forEach((a,i)=>{
+    const sec=document.getElementById('s-'+a.dataset.s); if(!sec)return;
+    const box=document.createElement('nav'); box.className='nextnav'; box.setAttribute('aria-label','Tema anterior y siguiente');
+    const prev=navLinks[i-1], next=navLinks[i+1];
+    if(prev){const p=document.createElement('a');p.href=prev.getAttribute('href');p.innerHTML='<small>Anterior</small>';p.append(label(prev));box.append(p);}
+    if(next){const n=document.createElement('a');n.className='nx';n.href=next.getAttribute('href');n.innerHTML='<small>Siguiente</small>';n.append(label(next));box.append(n);}
+    sec.append(box);
+  });
+})();
 </script>
 </body>
 </html>
