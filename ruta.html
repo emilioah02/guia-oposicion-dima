@@ -121,6 +121,62 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-si
   pre{font-size:.78rem}
 }
 header.top{border-top:6px solid var(--accent);margin:0 -16px;padding:22px 16px 8px}
+
+/* ============ PANTALLA DE APUNTES ============ */
+/* Dos pantallas en la misma página: la ruta y los apuntes. Se cambia con los dos botones grandes. */
+.views{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 6px}
+.views a{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:1rem;padding:13px 8px;border-radius:12px;border:2px solid var(--accent);color:var(--accent);background:var(--surface)}
+.views a.on{background:var(--accent);color:var(--accent-ink)}
+body:not(.v-apuntes) #apuntes{display:none}
+body.v-apuntes .wrap>*:not(header):not(.views):not(#apuntes):not(footer){display:none}
+body.v-apuntes header.top .lede,body.v-apuntes header.top nav.jump{display:none}
+.ap-title{margin-top:18px}
+.ap-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;color:var(--muted);margin-bottom:10px}
+.st{font-size:.8rem;letter-spacing:.05em;white-space:nowrap;color:var(--muted)}
+.st.s3,.nt.p3 .st{color:var(--accent)}
+.st.s2,.nt.p2 .st{color:var(--warn)}
+.ap-bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin:0 -16px 6px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
+.ap-unit,.ap-mat{scroll-margin-top:64px}
+.ap-chips{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ap-chips a{flex:none;text-decoration:none;font-weight:600;font-size:.93rem;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.ap-chips a.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#ap-only{flex:none;margin-right:4px;font:600 .88rem var(--font-body);padding:8px 14px;border-radius:999px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+#ap-only[aria-pressed="true"]{background:var(--accent-soft)}
+.ap-mat{display:none}
+.ap-mat.on{display:block}
+.ap-h{border-top:none;margin-top:14px;padding-top:0}
+.ap-idx{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.ap-idx a{text-decoration:none;font-weight:600;font-size:.95rem;padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.ap-u{font-size:1.2rem;font-weight:800;margin:30px 0 10px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg)}
+.ap-u span{display:block;font:600 .7rem var(--font-body);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.nt{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:14px 14px 6px;margin-bottom:12px}
+.nt.p3{border-left-color:var(--accent)}
+.nt.p2{border-left-color:var(--warn)}
+.nt h4{font-family:var(--font-display);font-size:1.08rem;font-weight:800;line-height:1.25;margin-bottom:8px}
+.nt h4 .st{display:block;margin-bottom:2px}
+.nt .salio{background:var(--accent-soft);border-radius:8px;padding:6px 10px;font-size:.92rem}
+.nt .wk{font-size:.86rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.nt td,.nt th{white-space:normal;vertical-align:top}
+.nt table{font-size:.9rem}
+.nt th{font-size:.84rem}
+body.ap-only3 .nt:not(.p3),body.ap-only3 .ap-unit.no3{display:none}
+figure.dg{background:var(--surface2);border-radius:10px;padding:8px;margin-bottom:12px;overflow-x:auto}
+figure.dg svg{display:block;width:100%;min-width:540px;max-width:640px;height:auto;margin:0 auto}
+figure.dg.narrow svg{min-width:0;max-width:440px}
+@media (max-width:600px){figure.dg:not(.narrow)::after{content:'Desliza el diagrama hacia la izquierda →';display:block;font-size:.78rem;color:var(--muted);padding-top:4px}}
+.dg-box{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}
+.dg-hi{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+.dg-line{stroke:var(--ink);stroke-width:1.5;fill:none}
+.dg-thin{stroke:var(--line);stroke-width:1}
+.dg-dash{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5}
+.dg-dashl{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4}
+.dg-curve{stroke:var(--accent);stroke-width:2.6;fill:none}
+.dg-tan{stroke:var(--ink);stroke-width:1.5}
+.dg-dot{fill:var(--ink)} .dg-dot2{fill:var(--accent)}
+.dg-ah{fill:var(--ink)}
+.dg-t{fill:var(--ink);font:13px var(--font-body)} .dg-b{font-weight:700}
+.dg-s{fill:var(--muted);font:12px var(--font-body)}
+.ap-end{text-align:center;margin-top:24px}
 </style>
 </head>
 <body>
@@ -131,6 +187,7 @@ header.top{border-top:6px solid var(--accent);margin:0 -16px;padding:22px 16px 8
   <h1>Ruta de 7 días para el examen de oposición</h1>
   <p class="lede">Qué estudiar cada día del 3 al 9 de diciembre, las siete preguntas que ya te salieron con su respuesta, y el examen práctico en su versión más corta para que lo teclees de memoria.</p>
   <nav class="jump" aria-label="Secciones">
+    <a href="#apuntes">Apuntes por materia</a>
     <a href="#plan">Plan por día</a>
     <a href="#metodo">Cómo responder</a>
     <a href="#reales">Lo que ya salió</a>
@@ -140,6 +197,11 @@ header.top{border-top:6px solid var(--accent);margin:0 -16px;padding:22px 16px 8
     <a href="./">Guía grande</a>
   </nav>
 </header>
+
+<div class="views" role="navigation" aria-label="Pantallas">
+  <a href="#plan" data-v="ruta">Ruta y preguntas</a>
+  <a href="#apuntes" data-v="apuntes">Apuntes por materia</a>
+</div>
 
 <div class="facts">
   <div class="fact"><b class="num">10 dic</b><span>Examen escrito, de desarrollo</span></div>
@@ -696,6 +758,858 @@ cliente.close()</code></pre>
 <div class="task"><input type="checkbox" id="t-d4" data-k="d4"><label for="t-d4">Constancia de situación fiscal y CURP recientes; fotografía infantil.</label></div>
 <div class="task"><input type="checkbox" id="t-d5" data-k="d5"><label for="t-d5">Carta de experiencia laboral firmada y sellada.</label></div>
 
+
+<section id="apuntes" class="apuntes">
+<h2 class="ap-title">Apuntes por materia</h2>
+<p>Todo el semestre de las cinco materias del examen escrito, en el orden de las unidades del plan de estudios oficial de la carrera. Los subtemas de cada unidad son los habituales para ese nombre de unidad, porque el programa detallado no está publicado.</p>
+<div class="ap-leg">
+  <span><b class="st s3">★★★</b> Muy probable o ya salió</span>
+  <span><b class="st s2">★★</b> Probable</span>
+  <span><b class="st s1">★</b> Por si acaso</span>
+</div>
+<div class="ap-bar">
+  <nav class="ap-chips" aria-label="Materias"><button type="button" id="ap-only" aria-pressed="false">Ver solo ★★★</button><a href="#ap-fp" data-m="fp">Fundamentos</a><a href="#ap-poo" data-m="poo">POO</a><a href="#ap-bd" data-m="bd">Bases de Datos</a><a href="#ap-mn" data-m="mn">Métodos Numéricos</a><a href="#ap-so" data-m="so">Sist. Operativos</a></nav>
+</div>
+<div class="ap-mat" id="ap-fp" data-m="fp">
+<h2 class="ap-h">Fundamentos de Programación</h2>
+<nav class="ap-idx" aria-label="Unidades de Fundamentos de Programación"><a href="#ap-fp-u1">I. Elementos de la ingeniería de datos</a><a href="#ap-fp-u2">II. Manejo de datos</a><a href="#ap-fp-u3">III. Funciones, clases y objetos</a><a href="#ap-fp-u4">IV. Manejo de errores y procesamiento de datos</a></nav>
+<section class="ap-unit" id="ap-fp-u1"><h3 class="ap-u"><span>Unidad</span> I. Elementos de la ingeniería de datos</h3>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Hardware, software y sistema</h4>
+<p class="salio"><b>Ya salió.</b> Salió en agosto de 2026.</p>
+<p><b>Hardware:</b> la parte física de la computadora, lo que se puede tocar.</p>
+<div class="scroll"><table><thead><tr><th>Parte</th><th>Función</th><th>Ejemplos</th></tr></thead><tbody><tr><td>CPU (procesador)</td><td>Ejecuta las instrucciones. Tiene unidad de control, unidad aritmético-lógica (ALU) y registros</td><td>Intel Core, Ryzen</td></tr><tr><td>Memoria principal</td><td>Guarda lo que se está usando. RAM: volátil. ROM: permanente</td><td>RAM, ROM</td></tr><tr><td>Almacenamiento secundario</td><td>Guarda datos aunque se apague</td><td>Disco duro, SSD, USB</td></tr><tr><td>Entrada</td><td>Mete datos</td><td>Teclado, ratón, sensor</td></tr><tr><td>Salida</td><td>Muestra resultados</td><td>Monitor, impresora</td></tr><tr><td>Tarjeta madre y buses</td><td>Conectan todo; llevan datos, direcciones y control</td><td>Placa base</td></tr></tbody></table></div>
+<p><b>Software:</b> la parte lógica, los programas.</p>
+<ul><li><b>De sistema:</b> administra el hardware (sistema operativo, controladores, utilerías).</li><li><b>De programación:</b> sirve para crear programas (editor, compilador, intérprete, depurador).</li><li><b>De aplicación:</b> resuelve tareas del usuario (hoja de cálculo, navegador).</li></ul>
+<p><b>Sistema:</b> conjunto de elementos relacionados que trabajan juntos para lograr un objetivo. Sus partes: entradas, proceso, salidas, retroalimentación y ambiente.</p>
+<figure class="dg narrow"><svg viewBox="0 0 400 190" role="img" aria-label="Partes de un sistema: entradas, proceso, salidas, retroalimentación y ambiente"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs><rect x="6" y="6" width="388" height="178" rx="10" class="dg-dash"/><text x="200" y="24" text-anchor="middle" class="dg-s">Ambiente (entorno)</text><rect x="22" y="56" width="100" height="50" rx="6" class="dg-box"/><text x="72" y="86" text-anchor="middle" class="dg-t dg-b">Entradas</text><rect x="150" y="56" width="100" height="50" rx="6" class="dg-hi"/><text x="200" y="86" text-anchor="middle" class="dg-t dg-b">Proceso</text><rect x="278" y="56" width="100" height="50" rx="6" class="dg-box"/><text x="328" y="86" text-anchor="middle" class="dg-t dg-b">Salidas</text><line x1="122" y1="81" x2="150" y2="81" class="dg-line" marker-end="url(#ah)"/><line x1="250" y1="81" x2="278" y2="81" class="dg-line" marker-end="url(#ah)"/><path d="M328 106 V150 H72 V108" class="dg-line" marker-end="url(#ah)"/><text x="200" y="168" text-anchor="middle" class="dg-s">Retroalimentación</text></svg></figure>
+<p>Un <b>sistema informático</b> tiene 5 partes: hardware, software, datos, personas y procedimientos.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Hardware" target="_blank" rel="noopener">Hardware</a> · <a href="https://es.wikipedia.org/wiki/Software" target="_blank" rel="noopener">Software</a> · <a href="https://es.wikipedia.org/wiki/Sistema_inform%C3%A1tico" target="_blank" rel="noopener">Sistema informático</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Dato, información y sistema binario</h4>
+<ul><li><b>Dato:</b> hecho aislado sin significado (<code>28</code>). <b>Información:</b> dato procesado con significado («la parcela está a 28 °C»).</li><li>La computadora solo maneja dos estados: 0 y 1. Cada uno es un <b>bit</b>. 8 bits = 1 <b>byte</b>. 1024 bytes = 1 KB; 1024 KB = 1 MB; 1024 MB = 1 GB.</li></ul>
+<p><b>Decimal a binario:</b> divide entre 2 varias veces y lee los residuos de abajo hacia arriba.</p>
+<pre><code>13 / 2 = 6  residuo 1
+ 6 / 2 = 3  residuo 0
+ 3 / 2 = 1  residuo 1
+ 1 / 2 = 0  residuo 1      -&gt;  13 = 1101</code></pre>
+<p><b>Binario a decimal:</b> suma las potencias de 2 donde hay un 1. <code>1101</code> = 8 + 4 + 0 + 1 = 13.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Sistema_binario" target="_blank" rel="noopener">Sistema binario</a> · <a href="https://es.wikipedia.org/wiki/Byte" target="_blank" rel="noopener">Byte</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Algoritmo: definición, características y representación</h4>
+<p><b>Algoritmo:</b> secuencia finita, ordenada y sin ambigüedad de pasos que resuelve un problema.</p>
+<p><b>Características:</b> finito (termina), preciso (cada paso es claro), definido (mismos datos dan mismo resultado), tiene entradas y produce salidas.</p>
+<p><b>Partes:</b> entrada → proceso → salida.</p>
+<p><b>Formas de representarlo:</b></p>
+<ul><li><b>Pseudocódigo:</b> en español estructurado (<code>Leer</code>, <code>Escribir</code>, <code>Si</code>, <code>Para</code>, <code>Mientras</code>).</li><li><b>Diagrama de flujo:</b> con símbolos.</li></ul>
+<div class="scroll"><table><thead><tr><th>Símbolo</th><th>Significado</th></tr></thead><tbody><tr><td>Óvalo</td><td>Inicio o fin</td></tr><tr><td>Paralelogramo</td><td>Entrada o salida de datos</td></tr><tr><td>Rectángulo</td><td>Proceso o cálculo</td></tr><tr><td>Rombo</td><td>Decisión (sí / no)</td></tr><tr><td>Flecha</td><td>Dirección del flujo</td></tr></tbody></table></div>
+<pre><code>Algoritmo AreaParcela
+    Leer(largo, ancho)
+    area &lt;- largo * ancho
+    Escribir(area)
+FinAlgoritmo</code></pre>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Algoritmo" target="_blank" rel="noopener">Algoritmo</a> · <a href="https://es.wikipedia.org/wiki/Pseudoc%C3%B3digo" target="_blank" rel="noopener">Pseudocódigo</a> · <a href="https://es.wikipedia.org/wiki/Diagrama_de_flujo" target="_blank" rel="noopener">Diagrama de flujo</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Lenguajes de programación, compilador e intérprete</h4>
+<div class="scroll"><table><thead><tr><th>Nivel</th><th>Qué es</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Lenguaje máquina</td><td>Ceros y unos; lo único que entiende la CPU</td><td><code>10110000</code></td></tr><tr><td>Ensamblador</td><td>Abreviaturas de las instrucciones de máquina</td><td><code>MOV AL, 5</code></td></tr><tr><td>Alto nivel</td><td>Parecido al lenguaje humano</td><td>Python, C, Java</td></tr></tbody></table></div>
+<ul><li><b>Compilador:</b> traduce todo el programa antes de ejecutarlo y genera un ejecutable (C, C++). Más rápido al correr.</li><li><b>Intérprete:</b> traduce y ejecuta línea por línea (Python). Más fácil de probar.</li></ul>
+<p><b>Etapas para hacer un programa:</b> análisis del problema, diseño del algoritmo, codificación, prueba y depuración, documentación y mantenimiento.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Lenguaje_de_programaci%C3%B3n" target="_blank" rel="noopener">Lenguaje de programación</a> · <a href="https://es.wikipedia.org/wiki/Compilador" target="_blank" rel="noopener">Compilador</a> · <a href="https://es.wikipedia.org/wiki/Int%C3%A9rprete_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Intérprete (informática)</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Variables, tipos de datos y operadores</h4>
+<ul><li><b>Variable:</b> espacio de memoria con nombre cuyo valor puede cambiar. <b>Constante:</b> no cambia.</li><li><b>Asignación:</b> <code>x &lt;- 5</code> en pseudocódigo, <code>x = 5</code> en Python.</li></ul>
+<div class="scroll"><table><thead><tr><th>Tipo</th><th>Guarda</th><th>Ejemplo en Python</th></tr></thead><tbody><tr><td>Entero (int)</td><td>Números sin decimales</td><td><code>hectareas = 12</code></td></tr><tr><td>Real (float)</td><td>Números con decimales</td><td><code>ph = 6.5</code></td></tr><tr><td>Cadena (str)</td><td>Texto</td><td><code>cultivo = "maíz"</code></td></tr><tr><td>Booleano (bool)</td><td>Verdadero o falso</td><td><code>regado = True</code></td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Operadores</th><th>Símbolos</th></tr></thead><tbody><tr><td>Aritméticos</td><td><code>+  -  *  /</code>, <code>//</code> división entera, <code>%</code> residuo, <code>**</code> potencia</td></tr><tr><td>Relacionales</td><td><code>==  !=  &lt;  &gt;  &lt;=  &gt;=</code> (dan verdadero o falso)</td></tr><tr><td>Lógicos</td><td><code>and</code>, <code>or</code>, <code>not</code></td></tr></tbody></table></div>
+<p><b>Jerarquía:</b> paréntesis, potencia, multiplicación y división, suma y resta. Ejemplo: <code>2 + 3 * 4</code> = 14; <code>(2 + 3) * 4</code> = 20. <code>7 // 2</code> = 3 y <code>7 % 2</code> = 1.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Variable_%28programaci%C3%B3n%29" target="_blank" rel="noopener">Variable (programación)</a> · <a href="https://es.wikipedia.org/wiki/Tipo_de_dato" target="_blank" rel="noopener">Tipo de dato</a> (Wikipedia)</p></article>
+</section>
+<section class="ap-unit" id="ap-fp-u2"><h3 class="ap-u"><span>Unidad</span> II. Manejo de datos</h3>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Estructuras de control: secuencia, selección y repetición</h4>
+<p class="salio"><b>Ya salió.</b> En septiembre preguntaron qué hacen for y do-while.</p>
+<p>Todo programa se arma con tres estructuras (teorema de Böhm y Jacopini):</p>
+<ol><li><b>Secuencia:</b> una instrucción tras otra.</li><li><b>Selección:</b> elige un camino según una condición (<code>if</code>, <code>elif</code>, <code>else</code>).</li><li><b>Repetición:</b> repite un bloque (<code>for</code>, <code>while</code>, <code>do-while</code>).</li></ol>
+<pre><code>if humedad &lt; 30:
+    print("regar")
+elif humedad &lt; 60:
+    print("revisar mañana")
+else:
+    print("no regar")</code></pre>
+<div class="scroll"><table><thead><tr><th>Ciclo</th><th>Revisa la condición</th><th>Vueltas mínimas</th><th>Se usa cuando</th></tr></thead><tbody><tr><td><code>for</code> (Para)</td><td>Antes de cada vuelta</td><td>0</td><td>Sabes cuántas veces</td></tr><tr><td><code>while</code> (Mientras)</td><td>Antes de cada vuelta</td><td>0</td><td>No sabes cuántas veces</td></tr><tr><td><code>do-while</code> (Repetir)</td><td>Después de cada vuelta</td><td>1</td><td>Debe ejecutarse al menos una vez</td></tr></tbody></table></div>
+<pre><code>for i in range(1, 6):      # i vale 1, 2, 3, 4, 5
+    print(i)
+
+n = 0
+while n &lt;= 0:              # repite mientras el dato sea inválido
+    n = int(input())</code></pre>
+<p>Python no tiene do-while; se imita con <code>while True:</code> y un <code>break</code> al final. <code>break</code> sale del ciclo; <code>continue</code> salta a la siguiente vuelta.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Estructuras_de_control" target="_blank" rel="noopener">Estructuras de control</a> · <a href="https://es.wikipedia.org/wiki/Bucle_%28programaci%C3%B3n%29" target="_blank" rel="noopener">Bucle (programación)</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Ciclos anidados y prueba de escritorio</h4>
+<p class="salio"><b>Ya salió.</b> En septiembre preguntaron cuántas veces se escribe x.</p>
+<ul><li>Un ciclo <code>Para i &lt;- a Hasta b</code> da <b>b − a + 1</b> vueltas.</li><li><b>Uno dentro de otro:</b> se multiplican. <b>Uno después de otro:</b> se suman.</li><li>Si el ciclo de adentro depende del de afuera (<code>Para j &lt;- 1 Hasta i</code>), se suma vuelta por vuelta.</li></ul>
+<pre><code>Para i &lt;- 1 Hasta 2 Hacer
+    Para j &lt;- 1 Hasta 4 Hacer
+        Escribir(x)             -&gt; 2 x 4 = 8 veces</code></pre>
+<p><b>Prueba de escritorio:</b> tabla con una columna por variable y una fila por vuelta. Sirve para seguir el programa a mano.</p>
+<div class="scroll"><table><thead><tr><th>i</th><th>j</th><th>Escrituras acumuladas</th></tr></thead><tbody><tr><td>1</td><td>1, 2, 3, 4</td><td>4</td></tr><tr><td>2</td><td>1, 2, 3, 4</td><td>8</td></tr></tbody></table></div>
+</article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Contador, acumulador y bandera</h4>
+<ul><li><b>Contador:</b> variable que sube de uno en uno: <code>c = c + 1</code>. Cuenta cuántas veces pasó algo.</li><li><b>Acumulador:</b> variable que suma cantidades distintas: <code>suma = suma + dato</code>.</li><li><b>Bandera:</b> variable booleana que recuerda si algo ocurrió: <code>encontrado = True</code>.</li></ul>
+<pre><code>suma = 0
+for i in range(1, 5):      # 1, 2, 3, 4
+    suma = suma + i
+print(suma)                # 10</code></pre>
+<p>Promedio = acumulador / contador.</p>
+</article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Estructuras de datos: lista, tupla, diccionario y conjunto</h4>
+<div class="scroll"><table><thead><tr><th>Estructura</th><th>Características</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Lista</td><td>Ordenada, se puede modificar</td><td><code>[30, 45, 28]</code></td></tr><tr><td>Tupla</td><td>Ordenada, no se puede modificar</td><td><code>(19.5, -98.9)</code></td></tr><tr><td>Diccionario</td><td>Pares clave: valor</td><td><code>{"cultivo": "maíz", "ha": 12}</code></td></tr><tr><td>Conjunto</td><td>Sin orden y sin repetidos</td><td><code>{"maíz", "frijol"}</code></td></tr></tbody></table></div>
+<ul><li><b>Arreglo (vector):</b> datos del mismo tipo en posiciones numeradas. <b>Matriz:</b> arreglo de dos dimensiones (filas y columnas).</li><li>El <b>índice</b> empieza en 0: en <code>h = [30, 45, 28]</code>, <code>h[0]</code> es 30 y <code>h[2]</code> es 28.</li><li>Operaciones de lista: <code>h.append(50)</code> agrega, <code>len(h)</code> cuenta, <code>h[1] = 40</code> cambia, <code>sum(h)</code>, <code>max(h)</code>, <code>min(h)</code>.</li></ul>
+<pre><code>for valor in h:            # recorrer una lista
+    print(valor)</code></pre>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Lista_enlazada" target="_blank" rel="noopener">Lista enlazada</a> · <a href="https://es.wikipedia.org/wiki/Vector_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Vector (informática)</a> (Wikipedia)</p></article>
+<article class="nt p1"><h4><span class="st" title="Por si acaso">★</span> Cadenas de texto</h4>
+<ul><li>Una cadena es una secuencia de caracteres; también usa índices desde 0.</li><li><code>s = "Chapingo"</code> → <code>s[0]</code> es <code>"C"</code>, <code>len(s)</code> es 8, <code>s[0:4]</code> es <code>"Chap"</code>.</li><li>Métodos: <code>s.upper()</code>, <code>s.lower()</code>, <code>s.replace("a", "o")</code>, <code>"a,b".split(",")</code> da <code>["a", "b"]</code>.</li><li><b>Concatenar</b> es unir: <code>"Hola " + nombre</code>.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Cadena_de_caracteres" target="_blank" rel="noopener">Cadena de caracteres</a> (Wikipedia)</p></article>
+<article class="nt p1"><h4><span class="st" title="Por si acaso">★</span> Búsqueda y ordenamiento</h4>
+<ul><li><b>Búsqueda lineal:</b> revisa uno por uno. Sirve con cualquier lista.</li><li><b>Búsqueda binaria:</b> parte la lista a la mitad cada vez. Mucho más rápida, pero la lista debe estar ordenada.</li><li><b>Ordenamiento burbuja:</b> compara vecinos y los intercambia si están al revés; repite hasta que no haya cambios. Es simple pero lento.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/B%C3%BAsqueda_binaria" target="_blank" rel="noopener">Búsqueda binaria</a> · <a href="https://es.wikipedia.org/wiki/Ordenamiento_de_burbuja" target="_blank" rel="noopener">Ordenamiento de burbuja</a> (Wikipedia)</p></article>
+</section>
+<section class="ap-unit" id="ap-fp-u3"><h3 class="ap-u"><span>Unidad</span> III. Funciones, clases y objetos</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Funciones: definición, parámetros y retorno</h4>
+<p><b>Función:</b> bloque de código con nombre que recibe datos (parámetros), hace una tarea y devuelve un resultado. Se escribe una vez y se usa muchas.</p>
+<pre><code>def area_rectangulo(largo, ancho):     # largo y ancho son parámetros
+    return largo * ancho               # return devuelve el resultado
+
+a = area_rectangulo(10, 5)             # 10 y 5 son argumentos; a vale 50</code></pre>
+<ul><li><b>Ventajas:</b> no repetir código, dividir el problema en partes, facilitar pruebas y mantenimiento.</li><li><b>Variable local:</b> existe solo dentro de la función. <b>Variable global:</b> existe en todo el programa.</li><li>Una función sin <code>return</code> devuelve <code>None</code> (a eso se le llama procedimiento).</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Subrutina" target="_blank" rel="noopener">Subrutina</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Paso de parámetros por valor y por referencia</h4>
+<ul><li><b>Por valor:</b> la función recibe una copia. Lo que cambie adentro no afecta afuera.</li><li><b>Por referencia:</b> la función recibe la dirección del dato original. Lo que cambie adentro sí se ve afuera.</li></ul>
+<p>En Python depende del tipo: los <b>inmutables</b> (int, float, str, tuple) se comportan como paso por valor; los <b>mutables</b> (list, dict) como paso por referencia.</p>
+<pre><code>def agregar(lista):
+    lista.append(99)
+
+datos = [1, 2]
+agregar(datos)
+print(datos)          # [1, 2, 99]  la lista original cambió</code></pre>
+</article>
+<article class="nt p1"><h4><span class="st" title="Por si acaso">★</span> Recursividad</h4>
+<p>Una función es <b>recursiva</b> cuando se llama a sí misma. Necesita dos cosas: un <b>caso base</b> que la detiene y un <b>caso recursivo</b> que se acerca al caso base.</p>
+<pre><code>def factorial(n):
+    if n &lt;= 1:                     # caso base
+        return 1
+    return n * factorial(n - 1)    # caso recursivo
+
+factorial(4)    # 4 * 3 * 2 * 1 = 24</code></pre>
+<p>Sin caso base la función nunca termina (desbordamiento de pila).</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Recursi%C3%B3n_%28ciencias_de_computaci%C3%B3n%29" target="_blank" rel="noopener">Recursión (ciencias de computación)</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Módulos y bibliotecas</h4>
+<ul><li><b>Módulo:</b> archivo <code>.py</code> con funciones que otro programa puede usar con <code>import</code>.</li><li><b>Biblioteca:</b> conjunto de módulos ya hechos.</li></ul>
+<div class="scroll"><table><thead><tr><th>Biblioteca</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><code>math</code></td><td>Funciones matemáticas: <code>math.sqrt(16)</code>, <code>math.pi</code></td></tr><tr><td>NumPy</td><td>Arreglos y matrices numéricas rápidas</td></tr><tr><td>Pandas</td><td>Tablas de datos (DataFrame); leer CSV y Excel</td></tr><tr><td>Matplotlib</td><td>Gráficas</td></tr></tbody></table></div>
+<pre><code>import math
+print(math.sqrt(16))      # 4.0</code></pre>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Biblioteca_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Biblioteca (informática)</a> · <a href="https://es.wikipedia.org/wiki/NumPy" target="_blank" rel="noopener">NumPy</a> · <a href="https://es.wikipedia.org/wiki/Pandas_%28software%29" target="_blank" rel="noopener">Pandas (software)</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Clases y objetos (introducción)</h4>
+<ul><li><b>Clase:</b> molde que define qué datos (atributos) y qué acciones (métodos) tendrán sus objetos.</li><li><b>Objeto:</b> un ejemplar concreto de la clase, con sus propios valores.</li></ul>
+<pre><code>class Parcela:
+    def __init__(self, nombre, hectareas):   # constructor
+        self.nombre = nombre                 # atributos
+        self.hectareas = hectareas
+
+    def describir(self):                     # método
+        return self.nombre + ": " + str(self.hectareas) + " ha"
+
+p = Parcela("Norte", 12)      # p es un objeto
+print(p.describir())          # Norte: 12 ha</code></pre>
+<p>El detalle está en la materia de POO.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Programaci%C3%B3n_orientada_a_objetos" target="_blank" rel="noopener">Programación orientada a objetos</a> (Wikipedia)</p></article>
+</section>
+<section class="ap-unit" id="ap-fp-u4"><h3 class="ap-u"><span>Unidad</span> IV. Manejo de errores y procesamiento de datos</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Tipos de errores</h4>
+<div class="scroll"><table><thead><tr><th>Tipo</th><th>Cuándo aparece</th><th>Ejemplo</th></tr></thead><tbody><tr><td>De sintaxis</td><td>Antes de ejecutar: el código está mal escrito</td><td>Falta <code>:</code> o un paréntesis</td></tr><tr><td>De ejecución (excepción)</td><td>Mientras corre</td><td>Dividir entre cero, archivo que no existe</td></tr><tr><td>De lógica</td><td>Corre pero da un resultado incorrecto</td><td>Usar <code>+</code> donde iba <code>*</code></td></tr></tbody></table></div>
+<p><b>Depurar</b> es encontrar y corregir errores. Los de lógica son los más difíciles porque el programa no avisa; se encuentran con pruebas de escritorio.</p>
+</article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Manejo de excepciones: try, except, else, finally</h4>
+<div class="scroll"><table><thead><tr><th>Bloque</th><th>Se ejecuta</th></tr></thead><tbody><tr><td><code>try</code></td><td>Siempre: es el código que puede fallar</td></tr><tr><td><code>except</code></td><td>Solo si ocurrió el error</td></tr><tr><td><code>else</code></td><td>Solo si no hubo error</td></tr><tr><td><code>finally</code></td><td>Siempre, haya error o no (para cerrar archivos o conexiones)</td></tr></tbody></table></div>
+<pre><code>try:
+    n = int(input("Hectáreas: "))
+    r = 100 / n
+except ValueError:
+    print("Eso no es un número")
+except ZeroDivisionError:
+    print("No se puede dividir entre cero")
+else:
+    print(r)
+finally:
+    print("fin")</code></pre>
+<p>Excepciones comunes: <code>ValueError</code> (valor inválido), <code>ZeroDivisionError</code>, <code>FileNotFoundError</code>, <code>IndexError</code> (índice fuera de la lista), <code>KeyError</code> (clave que no existe), <code>TypeError</code> (tipo incorrecto).</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Manejo_de_excepciones" target="_blank" rel="noopener">Manejo de excepciones</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Archivos: abrir, leer y escribir</h4>
+<p>Un <b>archivo</b> guarda datos de forma permanente en el disco. Pasos: abrir, leer o escribir, cerrar.</p>
+<div class="scroll"><table><thead><tr><th>Modo</th><th>Significado</th></tr></thead><tbody><tr><td><code>"r"</code></td><td>Leer (el archivo debe existir)</td></tr><tr><td><code>"w"</code></td><td>Escribir desde cero (borra lo que había)</td></tr><tr><td><code>"a"</code></td><td>Agregar al final</td></tr></tbody></table></div>
+<pre><code>with open("lecturas.txt", "w") as f:     # with cierra el archivo solo
+    f.write("Norte,30\n")
+
+with open("lecturas.txt", "r") as f:
+    for linea in f:
+        parcela, humedad = linea.strip().split(",")</code></pre>
+<p><b>CSV:</b> archivo de texto con una fila por renglón y valores separados por comas. Es el formato más común para intercambiar datos.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Archivo_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Archivo (informática)</a> · <a href="https://es.wikipedia.org/wiki/Valores_separados_por_comas" target="_blank" rel="noopener">Valores separados por comas</a> (Wikipedia)</p></article>
+<article class="nt p1"><h4><span class="st" title="Por si acaso">★</span> Procesamiento de datos</h4>
+<p><b>Etapas:</b> obtener los datos, limpiarlos (quitar vacíos y errores), transformarlos, analizarlos y presentarlos (tabla o gráfica).</p>
+<pre><code>import pandas as pd
+df = pd.read_csv("lecturas.csv")     # carga la tabla
+print(df.describe())                 # promedio, mínimo, máximo...
+print(df["humedad"].mean())          # promedio de una columna</code></pre>
+<p>Medidas básicas: <b>promedio</b> (suma entre cantidad), <b>mediana</b> (valor de en medio), <b>moda</b> (el más repetido), máximo y mínimo.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Ciencia_de_datos" target="_blank" rel="noopener">Ciencia de datos</a> (Wikipedia)</p></article>
+</section>
+</div>
+<div class="ap-mat" id="ap-poo" data-m="poo">
+<h2 class="ap-h">Programación Orientada a Objetos</h2>
+<nav class="ap-idx" aria-label="Unidades de Programación Orientada a Objetos"><a href="#ap-poo-u1">I. Introducción a la programación orientada a objetos</a><a href="#ap-poo-u2">II. Fundamento de la programación orientada a objetos</a><a href="#ap-poo-u3">III. Flujo de datos, estructuras y excepciones</a><a href="#ap-poo-u4">IV. Interfaz gráfica de usuario y lectura de puertos</a></nav>
+<section class="ap-unit" id="ap-poo-u1"><h3 class="ap-u"><span>Unidad</span> I. Introducción a la programación orientada a objetos</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Paradigmas: programación estructurada y orientada a objetos</h4>
+<p>Un <b>paradigma</b> es una forma de organizar un programa.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Estructurada</th><th>Orientada a objetos</th></tr></thead><tbody><tr><td>Se organiza en</td><td>Funciones</td><td>Clases y objetos</td></tr><tr><td>Datos y funciones</td><td>Separados</td><td>Juntos dentro del objeto</td></tr><tr><td>Conviene para</td><td>Programas pequeños</td><td>Programas grandes y reutilizables</td></tr></tbody></table></div>
+<p><b>Ventajas de la POO:</b> reutilizar código (herencia), proteger los datos (encapsulamiento), facilitar el mantenimiento y modelar el problema como objetos del mundo real (parcela, sensor, cultivo).</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Paradigma_de_programaci%C3%B3n" target="_blank" rel="noopener">Paradigma de programación</a> · <a href="https://es.wikipedia.org/wiki/Programaci%C3%B3n_orientada_a_objetos" target="_blank" rel="noopener">Programación orientada a objetos</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Clase, objeto, atributo y método</h4>
+<div class="scroll"><table><thead><tr><th>Concepto</th><th>Qué es</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Clase</td><td>Molde o plantilla</td><td><code>Sensor</code></td></tr><tr><td>Objeto (instancia)</td><td>Ejemplar concreto creado con la clase</td><td>El sensor H1 de la parcela Norte</td></tr><tr><td>Atributo</td><td>Dato del objeto</td><td><code>nombre</code>, <code>lectura</code></td></tr><tr><td>Método</td><td>Función que pertenece al objeto</td><td><code>leer()</code></td></tr><tr><td>Instanciar</td><td>Crear un objeto</td><td><code>s = Sensor("H1")</code></td></tr></tbody></table></div>
+<pre><code>class Sensor:
+    def __init__(self, nombre):      # constructor
+        self.nombre = nombre         # atributo
+        self.lectura = 0
+
+    def leer(self, valor):           # método
+        self.lectura = valor
+
+s1 = Sensor("H1")      # dos objetos de la misma clase,
+s2 = Sensor("H2")      # cada uno con sus propios datos
+s1.leer(42)</code></pre>
+<p>Todo objeto tiene <b>estado</b> (sus atributos), <b>comportamiento</b> (sus métodos) e <b>identidad</b> (es distinto de los demás).</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Clase_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Clase (informática)</a> · <a href="https://es.wikipedia.org/wiki/Objeto_%28programaci%C3%B3n%29" target="_blank" rel="noopener">Objeto (programación)</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Constructor, self y destructor</h4>
+<ul><li><b>Constructor:</b> método que se ejecuta solo al crear el objeto y da valor inicial a los atributos. En Python es <code>__init__</code>; en Java y C++ se llama igual que la clase.</li><li><b>self:</b> referencia al objeto que está ejecutando el método (en Java y C++ es <code>this</code>). Con <code>self.nombre</code> cada objeto usa su propio dato.</li><li><b>Destructor:</b> se ejecuta cuando el objeto se elimina (<code>__del__</code> en Python, <code>~Clase()</code> en C++).</li><li><b>Atributo de instancia:</b> cada objeto tiene el suyo. <b>Atributo de clase:</b> uno solo compartido por todos los objetos.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Constructor_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Constructor (informática)</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Diagrama de clases UML</h4>
+<p>Cada clase se dibuja como una caja con tres partes: nombre, atributos y métodos.</p>
+<pre><code>+---------------------+
+|       Sensor        |   nombre de la clase
++---------------------+
+| - nombre: str       |   atributos
+| - lectura: float    |
++---------------------+
+| + leer(): float     |   métodos
++---------------------+</code></pre>
+<div class="scroll"><table><thead><tr><th>Símbolo</th><th>Visibilidad</th></tr></thead><tbody><tr><td><code>+</code></td><td>Público</td></tr><tr><td><code>-</code></td><td>Privado</td></tr><tr><td><code>#</code></td><td>Protegido</td></tr></tbody></table></div>
+<p>La <b>herencia</b> se dibuja con una flecha de punta triangular hueca que va de la clase hija a la clase padre.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Diagrama_de_clases" target="_blank" rel="noopener">Diagrama de clases</a> · <a href="https://es.wikipedia.org/wiki/Lenguaje_unificado_de_modelado" target="_blank" rel="noopener">Lenguaje unificado de modelado</a> (Wikipedia)</p></article>
+</section>
+<section class="ap-unit" id="ap-poo-u2"><h3 class="ap-u"><span>Unidad</span> II. Fundamento de la programación orientada a objetos</h3>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Los cuatro pilares</h4>
+<div class="scroll"><table><thead><tr><th>Pilar</th><th>Definición</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Abstracción</td><td>Quedarse con lo esencial y ocultar el detalle</td><td>De un sensor solo importa <code>leer()</code>, no su electrónica</td></tr><tr><td>Encapsulamiento</td><td>Proteger los datos y dar acceso solo mediante métodos</td><td>La lectura se cambia solo con <code>leer()</code></td></tr><tr><td>Herencia</td><td>Una clase hija recibe atributos y métodos de la clase padre</td><td><code>SensorHumedad</code> hereda de <code>Sensor</code></td></tr><tr><td>Polimorfismo</td><td>La misma llamada se comporta distinto según el objeto</td><td><code>leer()</code> responde distinto en cada tipo de sensor</td></tr></tbody></table></div>
+<p>Para recordar el orden: <b>A-E-H-P</b>.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Abstracci%C3%B3n_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Abstracción (informática)</a> · <a href="https://es.wikipedia.org/wiki/Encapsulamiento_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Encapsulamiento (informática)</a> · <a href="https://es.wikipedia.org/wiki/Herencia_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Herencia (informática)</a> · <a href="https://es.wikipedia.org/wiki/Polimorfismo_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Polimorfismo (informática)</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Encapsulamiento y visibilidad</h4>
+<div class="scroll"><table><thead><tr><th>Nivel</th><th>Quién puede usarlo</th><th>En Python</th></tr></thead><tbody><tr><td>Público</td><td>Cualquiera</td><td><code>nombre</code></td></tr><tr><td>Protegido</td><td>La clase y sus hijas</td><td><code>_nombre</code> (por convención)</td></tr><tr><td>Privado</td><td>Solo la clase</td><td><code>__nombre</code></td></tr></tbody></table></div>
+<p>Los datos privados se leen y se cambian con métodos <b>get</b> (obtener) y <b>set</b> (asignar), que pueden validar.</p>
+<pre><code>class Parcela:
+    def __init__(self):
+        self.__hectareas = 0
+
+    def get_hectareas(self):
+        return self.__hectareas
+
+    def set_hectareas(self, valor):
+        if valor &gt; 0:                  # valida antes de guardar
+            self.__hectareas = valor</code></pre>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Encapsulamiento_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Encapsulamiento (informática)</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Herencia</h4>
+<p>Una clase <b>hija</b> (subclase, derivada) recibe todo lo de la clase <b>padre</b> (superclase, base) y puede agregar o cambiar cosas. Es la relación <b>«es un»</b>: un sensor de humedad es un sensor.</p>
+<pre><code>class Sensor:                          # clase padre
+    def __init__(self, nombre):
+        self.nombre = nombre
+    def describir(self):
+        return "Sensor " + self.nombre
+
+class SensorHumedad(Sensor):           # clase hija
+    def __init__(self, nombre, unidad):
+        super().__init__(nombre)       # llama al constructor del padre
+        self.unidad = unidad</code></pre>
+<ul><li><b>Herencia simple:</b> un solo padre. <b>Múltiple:</b> varios padres (Python y C++ sí; Java no).</li><li><b>super()</b> da acceso a los métodos del padre.</li><li><b>Ventaja:</b> no repetir código.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Herencia_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Herencia (informática)</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Polimorfismo: sobrescritura y sobrecarga</h4>
+<p class="salio"><b>Ya salió.</b> En septiembre preguntaron la formalización del polimorfismo.</p>
+<p><b>Polimorfismo:</b> una misma llamada produce comportamientos distintos según la clase real del objeto.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Sobrecarga</th><th>Sobrescritura</th></tr></thead><tbody><tr><td>Qué es</td><td>Mismo nombre, distintos parámetros</td><td>La hija redefine un método heredado</td></tr><tr><td>Dónde</td><td>En la misma clase</td><td>Entre padre e hija</td></tr><tr><td>Se decide</td><td>Al compilar: <b>enlace estático</b></td><td>Al ejecutar: <b>enlace dinámico</b></td></tr><tr><td>Polimorfismo</td><td>Estático</td><td>Dinámico</td></tr></tbody></table></div>
+<pre><code>class Cultivo:
+    def riego(self): return "riego general"
+class Maiz(Cultivo):
+    def riego(self): return "riego por surcos"     # sobrescribe
+class Jitomate(Cultivo):
+    def riego(self): return "riego por goteo"      # sobrescribe
+
+for c in [Maiz(), Jitomate(), Cultivo()]:
+    print(c.riego())          # misma llamada, tres resultados</code></pre>
+<p><b>Formalmente:</b> si B es subclase de A, un objeto de B puede usarse donde se espera uno de A (principio de sustitución de Liskov). La llamada <code>x.m()</code> se resuelve buscando <code>m</code> en la tabla de la <b>clase real</b> de <code>x</code>, no en la de su tipo declarado.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Polimorfismo_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Polimorfismo (informática)</a> · <a href="https://es.wikipedia.org/wiki/Sobrecarga_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Sobrecarga (informática)</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> vtable: tabla de métodos virtuales</h4>
+<p class="salio"><b>Ya salió.</b> Salió en septiembre de 2026.</p>
+<p>La <b>vtable</b> es la estructura con la que lenguajes como C++ hacen el polimorfismo dinámico.</p>
+<ol><li>Hay <b>una tabla por clase</b>, con las direcciones de sus métodos virtuales.</li><li>Cada objeto guarda un puntero oculto, el <b>vptr</b>, que apunta a la tabla de su clase.</li><li>Al llamar <code>obj-&gt;metodo()</code>, el programa sigue el vptr, busca el método en la tabla y salta a esa dirección.</li><li>Si la hija sobrescribe un método, su tabla apunta a su propia versión; si no, apunta a la del padre.</li></ol>
+<figure class="dg"><svg viewBox="0 0 610 170" role="img" aria-label="El objeto guarda un puntero vptr a la vtable de su clase; la tabla apunta a la versión de cada método"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs><rect x="15" y="52" width="130" height="60" rx="6" class="dg-box"/><text x="80" y="80" text-anchor="middle" class="dg-t dg-b">objeto Perro</text><text x="80" y="96" text-anchor="middle" class="dg-s">vptr</text><rect x="215" y="28" width="160" height="110" rx="6" class="dg-box"/><text x="295" y="46" text-anchor="middle" class="dg-t dg-b">vtable de Perro</text><line x1="215" y1="56" x2="375" y2="56" class="dg-thin"/><line x1="215" y1="97" x2="375" y2="97" class="dg-thin"/><text x="295" y="82" text-anchor="middle" class="dg-t">hablar</text><text x="295" y="122" text-anchor="middle" class="dg-t">mover</text><rect x="445" y="58" width="155" height="36" rx="6" class="dg-hi"/><text x="522" y="81" text-anchor="middle" class="dg-t dg-b">Perro::hablar()</text><rect x="445" y="104" width="155" height="36" rx="6" class="dg-box"/><text x="522" y="127" text-anchor="middle" class="dg-t dg-b">Animal::mover()</text><line x1="145" y1="82" x2="215" y2="82" class="dg-line" marker-end="url(#ah)"/><line x1="375" y1="76" x2="445" y2="76" class="dg-line" marker-end="url(#ah)"/><line x1="375" y1="118" x2="445" y2="122" class="dg-line" marker-end="url(#ah)"/><text x="180" y="74" text-anchor="middle" class="dg-s">apunta</text><text x="522" y="48" text-anchor="middle" class="dg-s">sobrescrito por Perro</text><text x="522" y="158" text-anchor="middle" class="dg-s">heredado de Animal</text></svg></figure>
+<ul><li><b>Costo:</b> un puntero más por objeto y un salto extra por llamada.</li><li><b>Método virtual:</b> el que se puede sobrescribir (en C++ se marca con <code>virtual</code>).</li><li>En Python no hay vtable: el método se busca por nombre en la clase y en sus padres (orden MRO), con el mismo efecto.</li></ul>
+</article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Clase abstracta e interfaz</h4>
+<div class="scroll"><table><thead><tr><th></th><th>Clase abstracta</th><th>Interfaz</th></tr></thead><tbody><tr><td>Contiene</td><td>Atributos, métodos hechos y métodos abstractos</td><td>Solo la lista de métodos: un contrato</td></tr><tr><td>Se instancia</td><td>No</td><td>No</td></tr><tr><td>Relación</td><td>«es un»</td><td>«puede hacer»</td></tr><tr><td>Cuántas</td><td>Se hereda de una (Java)</td><td>Se implementan varias</td></tr></tbody></table></div>
+<p><b>Método abstracto:</b> se declara sin código; las hijas están obligadas a programarlo.</p>
+<pre><code>from abc import ABC, abstractmethod
+
+class Sensor(ABC):
+    @abstractmethod
+    def leer(self):
+        pass
+
+class SensorHumedad(Sensor):
+    def leer(self):
+        return 42</code></pre>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Tipo_abstracto" target="_blank" rel="noopener">Tipo abstracto</a> · <a href="https://es.wikipedia.org/wiki/Interfaz_%28programaci%C3%B3n%29" target="_blank" rel="noopener">Interfaz (programación)</a> (Wikipedia)</p></article>
+<article class="nt p1"><h4><span class="st" title="Por si acaso">★</span> Relaciones entre clases: asociación, agregación y composición</h4>
+<div class="scroll"><table><thead><tr><th>Relación</th><th>Significa</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Asociación</td><td>Una clase usa a otra</td><td>Un técnico revisa parcelas</td></tr><tr><td>Agregación</td><td>«Tiene un», pero la parte puede existir sola</td><td>Una parcela tiene sensores (el sensor sobrevive si se borra la parcela)</td></tr><tr><td>Composición</td><td>«Tiene un», y la parte no existe sin el todo</td><td>Una parcela tiene surcos</td></tr><tr><td>Herencia</td><td>«Es un»</td><td>Un maíz es un cultivo</td></tr></tbody></table></div>
+</article>
+</section>
+<section class="ap-unit" id="ap-poo-u3"><h3 class="ap-u"><span>Unidad</span> III. Flujo de datos, estructuras y excepciones</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Flujos de datos: entrada, salida y archivos</h4>
+<p>Un <b>flujo</b> (stream) es una secuencia de datos que va de un origen a un destino.</p>
+<ul><li><b>Entrada estándar:</b> el teclado (<code>input()</code>).</li><li><b>Salida estándar:</b> la pantalla (<code>print()</code>).</li><li><b>Archivos:</b> flujos hacia el disco. De texto (legibles) o binarios.</li></ul>
+<pre><code>class Bitacora:
+    def __init__(self, ruta):
+        self.ruta = ruta
+    def guardar(self, texto):
+        with open(self.ruta, "a") as f:      # agrega al final
+            f.write(texto + "\n")</code></pre>
+<p><b>Serializar</b> es convertir un objeto a un formato que se pueda guardar o enviar (JSON, por ejemplo). <b>Persistencia</b> es que los datos sobrevivan al cerrar el programa.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Perif%C3%A9rico_de_entrada/salida" target="_blank" rel="noopener">Periférico de entrada/salida</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Estructuras de datos con objetos: lista, pila y cola</h4>
+<div class="scroll"><table><thead><tr><th>Estructura</th><th>Regla</th><th>Operaciones</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Lista</td><td>Acceso por posición</td><td>agregar, quitar, recorrer</td><td>Lista de sensores</td></tr><tr><td>Pila</td><td>Último en entrar, primero en salir (LIFO)</td><td>push, pop</td><td>Deshacer (Ctrl+Z)</td></tr><tr><td>Cola</td><td>Primero en entrar, primero en salir (FIFO)</td><td>encolar, desencolar</td><td>Cola de impresión</td></tr></tbody></table></div>
+<pre><code>sensores = [Sensor("H1"), Sensor("H2")]    # lista de objetos
+for s in sensores:
+    print(s.nombre)
+
+pila = []
+pila.append(1); pila.append(2)
+pila.pop()             # saca el 2 (el último)</code></pre>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Pila_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Pila (informática)</a> · <a href="https://es.wikipedia.org/wiki/Cola_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Cola (informática)</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Excepciones en POO</h4>
+<p>Una <b>excepción</b> es un objeto que representa un error ocurrido al ejecutar. Las excepciones forman una jerarquía de clases (todas heredan de <code>Exception</code>).</p>
+<ul><li><code>raise</code> lanza una excepción. <code>try / except</code> la atrapa.</li><li>Se puede crear una excepción propia heredando de <code>Exception</code>.</li></ul>
+<pre><code>class LecturaInvalida(Exception):       # excepción propia
+    pass
+
+def registrar(humedad):
+    if humedad &lt; 0 or humedad &gt; 100:
+        raise LecturaInvalida("La humedad debe estar entre 0 y 100")
+
+try:
+    registrar(150)
+except LecturaInvalida as e:
+    print("Error:", e)
+finally:
+    print("fin")</code></pre>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Manejo_de_excepciones" target="_blank" rel="noopener">Manejo de excepciones</a> (Wikipedia)</p></article>
+</section>
+<section class="ap-unit" id="ap-poo-u4"><h3 class="ap-u"><span>Unidad</span> IV. Interfaz gráfica de usuario y lectura de puertos</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Interfaz gráfica y programación por eventos</h4>
+<p>En una <b>interfaz gráfica (GUI)</b> el programa no corre de arriba hacia abajo: se queda esperando y reacciona a lo que haga el usuario. Eso es <b>programación dirigida por eventos</b>.</p>
+<div class="scroll"><table><thead><tr><th>Elemento</th><th>Qué es</th></tr></thead><tbody><tr><td>Ventana</td><td>Contenedor principal</td></tr><tr><td>Widget (componente)</td><td>Botón, etiqueta, caja de texto, lista</td></tr><tr><td>Evento</td><td>Algo que ocurre: clic, tecla, cerrar</td></tr><tr><td>Manejador (callback)</td><td>Función que se ejecuta cuando ocurre el evento</td></tr><tr><td>Bucle de eventos</td><td>Ciclo que mantiene abierta la ventana y reparte los eventos</td></tr></tbody></table></div>
+<pre><code>import tkinter as tk
+
+def leer():                                     # manejador
+    etiqueta.config(text="Humedad: 42 %")
+
+ventana = tk.Tk()
+etiqueta = tk.Label(ventana, text="Sin lectura")
+etiqueta.pack()
+tk.Button(ventana, text="Leer", command=leer).pack()
+ventana.mainloop()                              # bucle de eventos</code></pre>
+<p>Cada widget es un objeto de una clase: por eso las GUI son un uso natural de la POO.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Interfaz_gr%C3%A1fica_de_usuario" target="_blank" rel="noopener">Interfaz gráfica de usuario</a> · <a href="https://es.wikipedia.org/wiki/Programaci%C3%B3n_dirigida_por_eventos" target="_blank" rel="noopener">Programación dirigida por eventos</a> · <a href="https://es.wikipedia.org/wiki/Tkinter" target="_blank" rel="noopener">Tkinter</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Lectura de puertos: comunicación serie</h4>
+<p>Un <b>puerto</b> es un punto de conexión entre la computadora y un dispositivo. En el <b>puerto serie</b> los datos viajan bit por bit por un solo cable (en el paralelo, varios bits a la vez). Así se conecta un Arduino o un sensor por USB.</p>
+<p>Los dos lados deben tener la misma configuración:</p>
+<div class="scroll"><table><thead><tr><th>Parámetro</th><th>Qué es</th><th>Valor típico</th></tr></thead><tbody><tr><td>Puerto</td><td>Nombre de la conexión</td><td><code>COM3</code> (Windows), <code>/dev/ttyUSB0</code> (Linux)</td></tr><tr><td>Baudios</td><td>Velocidad en bits por segundo</td><td>9600</td></tr><tr><td>Bits de datos</td><td>Tamaño de cada carácter</td><td>8</td></tr><tr><td>Paridad</td><td>Bit para detectar errores</td><td>Ninguna</td></tr><tr><td>Bit de parada</td><td>Marca el fin del carácter</td><td>1</td></tr></tbody></table></div>
+<pre><code>import serial                                    # biblioteca pyserial
+
+puerto = serial.Serial("COM3", 9600, timeout=1)  # 1. abrir
+linea = puerto.readline().decode().strip()       # 2. leer y pasar a texto
+valor = float(linea)                             # 3. convertir a número
+puerto.close()                                   # 4. cerrar</code></pre>
+<p><b>Pasos:</b> abrir el puerto, leer los bytes, convertirlos, usarlos y cerrar el puerto.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Puerto_serie" target="_blank" rel="noopener">Puerto serie</a> · <a href="https://es.wikipedia.org/wiki/Comunicaci%C3%B3n_serie" target="_blank" rel="noopener">Comunicación serie</a> · <a href="https://es.wikipedia.org/wiki/Arduino" target="_blank" rel="noopener">Arduino</a> (Wikipedia)</p></article>
+<article class="nt p1"><h4><span class="st" title="Por si acaso">★</span> Hilos para no congelar la ventana</h4>
+<p>Leer un puerto puede tardar. Si se hace dentro del manejador de un botón, la ventana se congela. La solución es leer en un <b>hilo</b> aparte (<code>threading.Thread</code>) y que la ventana solo muestre el último valor.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Hilo_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Hilo (informática)</a> (Wikipedia)</p></article>
+</section>
+</div>
+<div class="ap-mat" id="ap-bd" data-m="bd">
+<h2 class="ap-h">Bases de Datos</h2>
+<nav class="ap-idx" aria-label="Unidades de Bases de Datos"><a href="#ap-bd-u1">I. Diseño de bases de datos relacionales</a><a href="#ap-bd-u2">II. Lenguaje de consulta estructurado SQL</a><a href="#ap-bd-u3">III. Lenguaje de consulta estructurado SQL avanzado</a><a href="#ap-bd-u4">IV. Conexión a base de datos mediante lenguaje de programación de alto nivel</a></nav>
+<section class="ap-unit" id="ap-bd-u1"><h3 class="ap-u"><span>Unidad</span> I. Diseño de bases de datos relacionales</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Base de datos y sistema gestor</h4>
+<ul><li><b>Base de datos (BD):</b> conjunto organizado de datos relacionados, guardados para consultarlos y actualizarlos.</li><li><b>Sistema gestor (SGBD):</b> el programa que administra la base de datos. Ejemplos: MySQL, PostgreSQL, SQLite, Oracle, SQL Server.</li></ul>
+<p><b>Ventajas frente a guardar en archivos sueltos:</b> evita datos repetidos (redundancia), mantiene los datos coherentes, permite varios usuarios a la vez, controla quién ve qué (seguridad) y se recupera ante fallos.</p>
+<p><b>Niveles de una BD:</b> físico (cómo se guarda en disco), lógico (tablas y relaciones) y de vistas (lo que ve cada usuario).</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Base_de_datos" target="_blank" rel="noopener">Base de datos</a> · <a href="https://es.wikipedia.org/wiki/Sistema_de_gesti%C3%B3n_de_bases_de_datos" target="_blank" rel="noopener">Sistema de gestión de bases de datos</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Modelo relacional: tabla, fila y columna</h4>
+<p>En el modelo relacional los datos se guardan en <b>tablas</b> que se relacionan entre sí.</p>
+<div class="scroll"><table><thead><tr><th>Término formal</th><th>Nombre común</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Relación</td><td>Tabla</td><td><code>parcela</code></td></tr><tr><td>Tupla</td><td>Fila o registro</td><td>La parcela Norte</td></tr><tr><td>Atributo</td><td>Columna o campo</td><td><code>nombre</code>, <code>hectareas</code></td></tr><tr><td>Dominio</td><td>Valores permitidos de una columna</td><td>Números mayores que 0</td></tr></tbody></table></div>
+<p>Propuesto por Edgar F. Codd en 1970.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Modelo_relacional" target="_blank" rel="noopener">Modelo relacional</a> · <a href="https://es.wikipedia.org/wiki/Base_de_datos_relacional" target="_blank" rel="noopener">Base de datos relacional</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Llaves: primaria, foránea, candidata y compuesta</h4>
+<div class="scroll"><table><thead><tr><th>Llave</th><th>Qué es</th></tr></thead><tbody><tr><td><b>Primaria (PK)</b></td><td>Columna que identifica cada fila. Es única y nunca nula. Solo hay una por tabla</td></tr><tr><td><b>Foránea (FK)</b></td><td>Columna que apunta a la llave primaria de otra tabla. Así se relacionan las tablas</td></tr><tr><td>Candidata</td><td>Cualquier columna que podría ser la primaria (por ejemplo, la CURP)</td></tr><tr><td>Compuesta</td><td>Llave formada por dos o más columnas</td></tr></tbody></table></div>
+<pre><code>parcela(id PK, nombre)
+lectura(id PK, humedad, parcela_id FK -&gt; parcela.id)</code></pre>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Clave_primaria" target="_blank" rel="noopener">Clave primaria</a> · <a href="https://es.wikipedia.org/wiki/Clave_for%C3%A1nea" target="_blank" rel="noopener">Clave foránea</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Modelo entidad-relación</h4>
+<p>Es el dibujo con el que se diseña la base antes de crear las tablas.</p>
+<div class="scroll"><table><thead><tr><th>Elemento</th><th>Se dibuja como</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Entidad</td><td>Rectángulo</td><td>Parcela, Técnico</td></tr><tr><td>Atributo</td><td>Óvalo</td><td>nombre, hectáreas</td></tr><tr><td>Relación</td><td>Rombo</td><td>«atiende», «tiene»</td></tr><tr><td>Llave</td><td>Atributo subrayado</td><td>id</td></tr></tbody></table></div>
+<p><b>Cardinalidad:</b> cuántos se relacionan con cuántos.</p>
+<div class="scroll"><table><thead><tr><th>Tipo</th><th>Significa</th><th>Ejemplo</th></tr></thead><tbody><tr><td>1:1</td><td>Uno con uno</td><td>Una parcela tiene un título de propiedad</td></tr><tr><td>1:N</td><td>Uno con muchos</td><td>Una parcela tiene muchas lecturas</td></tr><tr><td>N:M</td><td>Muchos con muchos</td><td>Un técnico atiende varias parcelas y una parcela tiene varios técnicos</td></tr></tbody></table></div>
+<figure class="dg"><svg viewBox="0 0 600 200" role="img" aria-label="Diagrama entidad-relación con una relación muchos a muchos y otra uno a muchos"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs><rect x="20" y="28" width="120" height="44" rx="6" class="dg-box"/><text x="80" y="55" text-anchor="middle" class="dg-t dg-b">Técnico</text><polygon points="245,50 300,24 355,50 300,76" class="dg-hi"/><text x="300" y="55" text-anchor="middle" class="dg-t dg-b">atiende</text><rect x="460" y="28" width="120" height="44" rx="6" class="dg-box"/><text x="520" y="55" text-anchor="middle" class="dg-t dg-b">Parcela</text><line x1="140" y1="50" x2="245" y2="50" class="dg-line"/><line x1="355" y1="50" x2="460" y2="50" class="dg-line"/><text x="160" y="42" text-anchor="middle" class="dg-t dg-b">N</text><text x="440" y="42" text-anchor="middle" class="dg-t dg-b">M</text><text x="300" y="96" text-anchor="middle" class="dg-s">N:M → necesita tabla intermedia</text><rect x="20" y="128" width="120" height="44" rx="6" class="dg-box"/><text x="80" y="155" text-anchor="middle" class="dg-t dg-b">Parcela</text><polygon points="245,150 300,124 355,150 300,176" class="dg-hi"/><text x="300" y="155" text-anchor="middle" class="dg-t dg-b">tiene</text><rect x="460" y="128" width="120" height="44" rx="6" class="dg-box"/><text x="520" y="155" text-anchor="middle" class="dg-t dg-b">Lectura</text><line x1="140" y1="150" x2="245" y2="150" class="dg-line"/><line x1="355" y1="150" x2="460" y2="150" class="dg-line"/><text x="160" y="142" text-anchor="middle" class="dg-t dg-b">1</text><text x="440" y="142" text-anchor="middle" class="dg-t dg-b">N</text><text x="300" y="194" text-anchor="middle" class="dg-s">1:N → la llave foránea va en Lectura</text></svg></figure>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Modelo_entidad-relaci%C3%B3n" target="_blank" rel="noopener">Modelo entidad-relación</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Del diagrama a las tablas</h4>
+<ol><li>Cada <b>entidad</b> se vuelve una tabla y cada atributo una columna.</li><li>Relación <b>1:N:</b> la llave foránea va en la tabla del lado «muchos».</li><li>Relación <b>N:M:</b> se crea una <b>tabla intermedia</b> con las dos llaves foráneas.</li><li>Relación <b>1:1:</b> la llave foránea va en cualquiera de las dos tablas.</li></ol>
+<pre><code>tecnico(id PK, nombre)
+parcela(id PK, nombre)
+tecnico_parcela(tecnico_id FK, parcela_id FK)    -- tabla intermedia de la N:M</code></pre>
+</article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Normalización: 1FN, 2FN y 3FN</h4>
+<p><b>Normalizar</b> es dividir las tablas para eliminar datos repetidos y evitar errores al insertar, actualizar o borrar (anomalías).</p>
+<div class="scroll"><table><thead><tr><th>Forma</th><th>Regla</th></tr></thead><tbody><tr><td><b>1FN</b></td><td>Cada celda guarda un solo valor; no hay grupos repetidos</td></tr><tr><td><b>2FN</b></td><td>Está en 1FN y todo depende de la llave <b>completa</b> (importa cuando la llave es compuesta)</td></tr><tr><td><b>3FN</b></td><td>Está en 2FN y ningún dato depende de otro que no sea llave (sin dependencias transitivas)</td></tr></tbody></table></div>
+<p>Frase para recordar: cada dato depende <b>de la llave, de toda la llave y de nada más que la llave</b>.</p>
+<p><b>Ejemplo.</b> Tabla original: <code>lectura(id_lectura, fecha, id_parcela, nombre_parcela, sensores)</code> con <code>sensores</code> = «humedad=30, pH=6.5».</p>
+<ul><li>1FN: <code>sensores</code> tiene varios valores → una fila por sensor.</li><li>2FN: con la llave (id_lectura, sensor), <code>fecha</code> depende solo de id_lectura → se separa.</li><li>3FN: <code>nombre_parcela</code> depende de id_parcela → tabla aparte.</li></ul>
+<pre><code>parcela(id_parcela PK, nombre_parcela)
+lectura(id_lectura PK, fecha, id_parcela FK)
+lectura_sensor(id_lectura FK, sensor, valor)      -- PK compuesta</code></pre>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Normalizaci%C3%B3n_de_bases_de_datos" target="_blank" rel="noopener">Normalización de bases de datos</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Reglas de integridad</h4>
+<div class="scroll"><table><thead><tr><th>Integridad</th><th>Regla</th></tr></thead><tbody><tr><td>De entidad</td><td>La llave primaria nunca es nula ni se repite</td></tr><tr><td>Referencial</td><td>Toda llave foránea apunta a una fila que sí existe</td></tr><tr><td>De dominio</td><td>Cada columna solo acepta valores de su tipo y rango</td></tr></tbody></table></div>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Integridad_referencial" target="_blank" rel="noopener">Integridad referencial</a> (Wikipedia)</p></article>
+</section>
+<section class="ap-unit" id="ap-bd-u2"><h3 class="ap-u"><span>Unidad</span> II. Lenguaje de consulta estructurado SQL</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Qué es SQL y sus sublenguajes</h4>
+<p><b>SQL</b> es el lenguaje estándar para definir y manejar bases de datos relacionales.</p>
+<div class="scroll"><table><thead><tr><th>Sublenguaje</th><th>Sirve para</th><th>Instrucciones</th></tr></thead><tbody><tr><td><b>DDL</b> (definición)</td><td>Crear y cambiar la estructura</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code></td></tr><tr><td><b>DML</b> (manipulación)</td><td>Manejar los datos</td><td><code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code>, <code>DELETE</code></td></tr><tr><td><b>DCL</b> (control)</td><td>Permisos</td><td><code>GRANT</code>, <code>REVOKE</code></td></tr><tr><td><b>TCL</b> (transacciones)</td><td>Confirmar o deshacer</td><td><code>COMMIT</code>, <code>ROLLBACK</code></td></tr></tbody></table></div>
+<p><code>DROP</code> borra la tabla completa; <code>DELETE</code> borra filas; <code>TRUNCATE</code> vacía la tabla.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/SQL" target="_blank" rel="noopener">SQL</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> CREATE TABLE y restricciones</h4>
+<pre><code>CREATE TABLE parcela (
+    id        INTEGER PRIMARY KEY,
+    nombre    VARCHAR(50) NOT NULL,
+    hectareas REAL CHECK (hectareas &gt; 0),
+    estado    VARCHAR(20) DEFAULT 'activa',
+    clave     VARCHAR(10) UNIQUE
+);</code></pre>
+<div class="scroll"><table><thead><tr><th>Restricción</th><th>Significa</th></tr></thead><tbody><tr><td><code>PRIMARY KEY</code></td><td>Llave primaria</td></tr><tr><td><code>FOREIGN KEY</code></td><td>Llave foránea</td></tr><tr><td><code>NOT NULL</code></td><td>No puede quedar vacío</td></tr><tr><td><code>UNIQUE</code></td><td>No se puede repetir</td></tr><tr><td><code>CHECK</code></td><td>Debe cumplir una condición</td></tr><tr><td><code>DEFAULT</code></td><td>Valor si no se indica otro</td></tr></tbody></table></div>
+<p>Tipos de dato comunes: <code>INTEGER</code>, <code>REAL</code> o <code>DECIMAL</code>, <code>VARCHAR(n)</code> (texto), <code>DATE</code>, <code>BOOLEAN</code>.</p>
+</article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Acciones referenciales: ON DELETE y ON UPDATE</h4>
+<p class="salio"><b>Ya salió.</b> Salió en septiembre de 2026.</p>
+<p>Se declaran en la llave foránea. Dicen qué pasa con las filas <b>hijas</b> cuando se borra (o se actualiza) la fila <b>padre</b>.</p>
+<div class="scroll"><table><thead><tr><th>Acción</th><th>Al borrar al padre</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>CASCADE</code></td><td>Se borran también las hijas</td><td>Borras una parcela y se van sus lecturas</td></tr><tr><td><code>SET NULL</code></td><td>La llave foránea de las hijas queda en NULL</td><td>Borras un técnico y sus parcelas quedan sin técnico</td></tr><tr><td><code>RESTRICT</code> / <code>NO ACTION</code></td><td>No deja borrar si hay hijas</td><td>No puedes borrar un cultivo con siembras</td></tr><tr><td><code>SET DEFAULT</code></td><td>La llave foránea toma su valor por omisión</td><td>Pasan al técnico «sin asignar»</td></tr></tbody></table></div>
+<pre><code>CREATE TABLE lectura (
+    id         INTEGER PRIMARY KEY,
+    humedad    REAL,
+    parcela_id INTEGER,
+    FOREIGN KEY (parcela_id) REFERENCES parcela(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);</code></pre>
+<p>Si en el examen aparece «EXCLUDE», no existe como acción de ON DELETE: la que impide el borrado se llama <b>RESTRICT</b>.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Clave_for%C3%A1nea" target="_blank" rel="noopener">Clave foránea</a> · <a href="https://es.wikipedia.org/wiki/Integridad_referencial" target="_blank" rel="noopener">Integridad referencial</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> INSERT, UPDATE y DELETE</h4>
+<pre><code>INSERT INTO parcela (id, nombre, hectareas) VALUES (1, 'Norte', 12.5);
+
+UPDATE parcela SET hectareas = 15 WHERE id = 1;
+
+DELETE FROM parcela WHERE id = 1;</code></pre>
+<p>Un <code>UPDATE</code> o <code>DELETE</code> <b>sin WHERE</b> afecta a todas las filas de la tabla.</p>
+</article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> SELECT: consultas básicas</h4>
+<pre><code>SELECT nombre, hectareas
+FROM parcela
+WHERE hectareas &gt; 10 AND estado = 'activa'
+ORDER BY hectareas DESC;</code></pre>
+<div class="scroll"><table><thead><tr><th>Cláusula u operador</th><th>Sirve para</th></tr></thead><tbody><tr><td><code>SELECT *</code></td><td>Traer todas las columnas</td></tr><tr><td><code>WHERE</code></td><td>Filtrar filas</td></tr><tr><td><code>ORDER BY ... ASC / DESC</code></td><td>Ordenar</td></tr><tr><td><code>DISTINCT</code></td><td>Quitar repetidos</td></tr><tr><td><code>LIKE 'Nor%'</code></td><td>Buscar texto que empieza con «Nor»</td></tr><tr><td><code>BETWEEN 5 AND 10</code></td><td>Rango</td></tr><tr><td><code>IN ('maíz', 'frijol')</code></td><td>Lista de valores</td></tr><tr><td><code>IS NULL</code></td><td>Buscar vacíos</td></tr><tr><td><code>LIMIT 5</code></td><td>Solo las primeras 5 filas</td></tr></tbody></table></div>
+<p><b>Orden en que se escriben:</b> SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY.</p>
+</article>
+</section>
+<section class="ap-unit" id="ap-bd-u3"><h3 class="ap-u"><span>Unidad</span> III. Lenguaje de consulta estructurado SQL avanzado</h3>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> JOIN: unir tablas</h4>
+<p>Un <b>JOIN</b> combina filas de dos tablas usando la llave foránea.</p>
+<div class="scroll"><table><thead><tr><th>Tipo</th><th>Devuelve</th></tr></thead><tbody><tr><td><code>INNER JOIN</code></td><td>Solo las filas que tienen pareja en las dos tablas</td></tr><tr><td><code>LEFT JOIN</code></td><td>Todas las de la tabla izquierda, con NULL si no hay pareja</td></tr><tr><td><code>RIGHT JOIN</code></td><td>Todas las de la tabla derecha</td></tr><tr><td><code>FULL JOIN</code></td><td>Todas las de las dos tablas</td></tr></tbody></table></div>
+<pre><code>SELECT p.nombre, l.humedad
+FROM parcela p
+INNER JOIN lectura l ON l.parcela_id = p.id;</code></pre>
+<p>Con parcelas Norte, Sur y Este, y lecturas solo de Norte (dos) y Sur (una): INNER JOIN da 3 filas; LEFT JOIN da 4, porque agrega «Este, NULL».</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Sentencia_JOIN_en_SQL" target="_blank" rel="noopener">Sentencia JOIN en SQL</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Funciones de agregación, GROUP BY y HAVING</h4>
+<div class="scroll"><table><thead><tr><th>Función</th><th>Calcula</th></tr></thead><tbody><tr><td><code>COUNT(*)</code></td><td>Cuántas filas</td></tr><tr><td><code>SUM(col)</code></td><td>Suma</td></tr><tr><td><code>AVG(col)</code></td><td>Promedio</td></tr><tr><td><code>MAX(col)</code>, <code>MIN(col)</code></td><td>Máximo y mínimo</td></tr></tbody></table></div>
+<pre><code>SELECT parcela_id, AVG(humedad) AS promedio
+FROM lectura
+GROUP BY parcela_id
+HAVING AVG(humedad) &gt; 30;</code></pre>
+<ul><li><b>GROUP BY</b> junta las filas en grupos para aplicar la función a cada grupo.</li><li><b>WHERE</b> filtra filas antes de agrupar; <b>HAVING</b> filtra grupos después de agrupar.</li></ul>
+</article>
+<article class="nt p1"><h4><span class="st" title="Por si acaso">★</span> Subconsultas</h4>
+<p>Una <b>subconsulta</b> es un SELECT dentro de otro.</p>
+<pre><code>SELECT nombre FROM parcela
+WHERE hectareas &gt; (SELECT AVG(hectareas) FROM parcela);</code></pre>
+<p>Devuelve las parcelas más grandes que el promedio.</p>
+</article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Vistas e índices</h4>
+<ul><li><b>Vista:</b> consulta guardada con nombre que se usa como si fuera una tabla. No guarda datos propios. Sirve para simplificar consultas y limitar lo que ve un usuario.</li><li><b>Índice:</b> estructura que acelera las búsquedas en una columna, como el índice de un libro. Costo: ocupa espacio y hace más lentas las inserciones.</li></ul>
+<pre><code>CREATE VIEW parcelas_grandes AS
+    SELECT nombre, hectareas FROM parcela WHERE hectareas &gt; 10;
+
+CREATE INDEX idx_lectura_parcela ON lectura(parcela_id);</code></pre>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Vista_%28base_de_datos%29" target="_blank" rel="noopener">Vista (base de datos)</a> · <a href="https://es.wikipedia.org/wiki/%C3%8Dndice_%28base_de_datos%29" target="_blank" rel="noopener">Índice (base de datos)</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Transacciones y propiedades ACID</h4>
+<p>Una <b>transacción</b> es un grupo de operaciones que se ejecutan todas o ninguna.</p>
+<div class="scroll"><table><thead><tr><th>Propiedad</th><th>Significa</th></tr></thead><tbody><tr><td><b>A</b>tomicidad</td><td>Todo o nada</td></tr><tr><td><b>C</b>onsistencia</td><td>La base pasa de un estado válido a otro válido</td></tr><tr><td><b>A</b>islamiento</td><td>Las transacciones simultáneas no se estorban</td></tr><tr><td><b>D</b>urabilidad</td><td>Lo confirmado no se pierde aunque falle el equipo</td></tr></tbody></table></div>
+<pre><code>BEGIN;
+UPDATE cuenta SET saldo = saldo - 100 WHERE id = 1;
+UPDATE cuenta SET saldo = saldo + 100 WHERE id = 2;
+COMMIT;          -- confirma;  ROLLBACK deshace todo</code></pre>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Transacci%C3%B3n_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Transacción (informática)</a> · <a href="https://es.wikipedia.org/wiki/ACID" target="_blank" rel="noopener">ACID</a> (Wikipedia)</p></article>
+<article class="nt p1"><h4><span class="st" title="Por si acaso">★</span> Procedimientos almacenados y disparadores</h4>
+<ul><li><b>Procedimiento almacenado:</b> programa guardado dentro de la base de datos que se ejecuta al llamarlo.</li><li><b>Disparador (trigger):</b> se ejecuta solo cuando ocurre un INSERT, UPDATE o DELETE en una tabla. Ejemplo: guardar en una bitácora cada vez que se borra una lectura.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Procedimiento_almacenado" target="_blank" rel="noopener">Procedimiento almacenado</a> · <a href="https://es.wikipedia.org/wiki/Trigger_%28base_de_datos%29" target="_blank" rel="noopener">Trigger (base de datos)</a> (Wikipedia)</p></article>
+</section>
+<section class="ap-unit" id="ap-bd-u4"><h3 class="ap-u"><span>Unidad</span> IV. Conexión a base de datos mediante lenguaje de programación de alto nivel</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Arquitectura cliente-servidor y conectores</h4>
+<ul><li><b>Servidor:</b> el programa que guarda los datos y atiende peticiones (el SGBD).</li><li><b>Cliente:</b> el programa que pide datos (la aplicación).</li><li><b>Conector o driver:</b> biblioteca que permite al lenguaje hablar con la base de datos.</li></ul>
+<div class="scroll"><table><thead><tr><th>Base de datos</th><th>Conector en Python</th></tr></thead><tbody><tr><td>SQLite</td><td><code>sqlite3</code> (ya viene con Python)</td></tr><tr><td>MySQL</td><td><code>mysql-connector-python</code> o <code>pymysql</code></td></tr><tr><td>PostgreSQL</td><td><code>psycopg2</code></td></tr></tbody></table></div>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Cliente-servidor" target="_blank" rel="noopener">Cliente-servidor</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Pasos para conectarse desde Python</h4>
+<p class="salio"><b>Ya salió.</b> Es la base del examen práctico.</p>
+<ol><li><b>Importar</b> el conector.</li><li><b>Conectar</b> con los datos de acceso.</li><li><b>Ejecutar</b> la instrucción SQL.</li><li><b>Confirmar</b> con <code>commit()</code> si se modificó algo, o <b>leer</b> con <code>fetchall()</code>.</li><li><b>Cerrar</b> la conexión.</li></ol>
+<pre><code>import sqlite3
+
+con = sqlite3.connect("agro.db")                                  # 2
+con.execute("INSERT INTO cultivo (nombre, hectareas) VALUES (?, ?)",
+            ("maíz", 12.5))                                       # 3
+con.commit()                                                      # 4
+filas = con.execute("SELECT * FROM cultivo").fetchall()           # 4
+con.close()                                                       # 5</code></pre>
+<ul><li><code>fetchall()</code> trae todas las filas; <code>fetchone()</code> trae una.</li><li>Con MySQL cambia solo la conexión: <code>mysql.connector.connect(host, user, password, database)</code> y el marcador es <code>%s</code> en lugar de <code>?</code>.</li></ul>
+</article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Consultas parametrizadas e inyección de SQL</h4>
+<p>Una <b>consulta parametrizada</b> lleva marcadores (<code>?</code>) en lugar de los valores, y los valores se mandan aparte. Así el dato del usuario nunca se interpreta como código SQL.</p>
+<pre><code># MAL: se pega el texto del usuario dentro del SQL
+con.execute("SELECT * FROM cultivo WHERE nombre = '" + nombre + "'")
+
+# BIEN
+con.execute("SELECT * FROM cultivo WHERE nombre = ?", (nombre,))</code></pre>
+<p><b>Inyección de SQL:</b> ataque en el que el usuario escribe código SQL en un campo para leer o borrar datos. Se evita con consultas parametrizadas.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Inyecci%C3%B3n_SQL" target="_blank" rel="noopener">Inyección SQL</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> CRUD, web service y MVC</h4>
+<p class="salio"><b>Ya salió.</b> Es el tema del examen práctico.</p>
+<p><b>CRUD</b> son las cuatro operaciones básicas sobre los datos.</p>
+<div class="scroll"><table><thead><tr><th>CRUD</th><th>SQL</th><th>Método HTTP</th><th>Código si sale bien</th></tr></thead><tbody><tr><td><b>C</b>rear</td><td>INSERT</td><td>POST</td><td>201</td></tr><tr><td><b>R</b> leer</td><td>SELECT</td><td>GET</td><td>200</td></tr><tr><td><b>U</b> actualizar</td><td>UPDATE</td><td>PUT</td><td>200</td></tr><tr><td><b>D</b> eliminar</td><td>DELETE</td><td>DELETE</td><td>204</td></tr></tbody></table></div>
+<p>Errores: 400 si faltan datos, 404 si no existe.</p>
+<p><b>Web service:</b> programa que ofrece datos a otros programas por la red, normalmente en formato JSON.</p>
+<p><b>MVC</b> separa el programa en tres partes:</p>
+<div class="scroll"><table><thead><tr><th>Parte</th><th>Qué hace</th><th>Archivo del práctico</th></tr></thead><tbody><tr><td><b>Modelo</b></td><td>Habla con la base de datos</td><td><code>modelo.py</code></td></tr><tr><td><b>Vista</b></td><td>Muestra los datos al usuario</td><td><code>templates/cultivos.html</code></td></tr><tr><td><b>Controlador</b></td><td>Recibe la petición, llama al modelo y responde</td><td><code>app.py</code></td></tr></tbody></table></div>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/CRUD" target="_blank" rel="noopener">CRUD</a> · <a href="https://es.wikipedia.org/wiki/Modelo%E2%80%93vista%E2%80%93controlador" target="_blank" rel="noopener">Modelo–vista–controlador</a> · <a href="https://es.wikipedia.org/wiki/Transferencia_de_Estado_Representacional" target="_blank" rel="noopener">Transferencia de Estado Representacional</a> (Wikipedia)</p></article>
+<article class="nt p1"><h4><span class="st" title="Por si acaso">★</span> ORM</h4>
+<p>Un <b>ORM</b> convierte las tablas en clases y las filas en objetos, para trabajar con la base sin escribir SQL a mano. Ejemplo en Python: SQLAlchemy.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Mapeo_relacional_de_objetos" target="_blank" rel="noopener">Mapeo relacional de objetos</a> (Wikipedia)</p></article>
+</section>
+</div>
+<div class="ap-mat" id="ap-mn" data-m="mn">
+<h2 class="ap-h">Métodos Numéricos</h2>
+<nav class="ap-idx" aria-label="Unidades de Métodos Numéricos"><a href="#ap-mn-u1">I. Introducción a los métodos numéricos: raíces de ecuaciones</a><a href="#ap-mn-u2">II. Sistemas de ecuaciones lineales y no lineales</a><a href="#ap-mn-u3">III. Ajuste de curvas, derivación e integración</a><a href="#ap-mn-u4">IV. Ecuaciones diferenciales ordinarias</a><a href="#ap-mn-u5">V. Ecuaciones diferenciales parciales</a></nav>
+<section class="ap-unit" id="ap-mn-u1"><h3 class="ap-u"><span>Unidad</span> I. Introducción a los métodos numéricos: raíces de ecuaciones</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Qué es un método numérico y tipos de error</h4>
+<p>Un <b>método numérico</b> es un procedimiento que da una solución <b>aproximada</b> usando solo operaciones aritméticas. Se usa cuando no hay solución exacta o es muy difícil de obtener.</p>
+<div class="scroll"><table><thead><tr><th>Error</th><th>Fórmula o causa</th></tr></thead><tbody><tr><td>Absoluto</td><td>|valor real − valor aproximado|</td></tr><tr><td>Relativo</td><td>Error absoluto / |valor real| (por 100 da el porcentaje)</td></tr><tr><td>De redondeo</td><td>La computadora guarda pocas cifras</td></tr><tr><td>De truncamiento</td><td>Se corta un proceso infinito (por ejemplo, una serie)</td></tr></tbody></table></div>
+<p>Ejemplo: valor real 3.1416, aproximado 3.14. Error absoluto = 0.0016. Error relativo = 0.0016 / 3.1416 = 0.00051 = 0.051 %.</p>
+<ul><li><b>Exactitud:</b> qué tan cerca está del valor real. <b>Precisión:</b> qué tan parecidos son los resultados entre sí.</li><li><b>Criterio de paro:</b> se deja de iterar cuando el cambio entre dos resultados es menor que la <b>tolerancia</b>, o al llegar a un máximo de iteraciones.</li><li><b>Raíz</b> de una ecuación: el valor de x donde f(x) = 0.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/An%C3%A1lisis_num%C3%A9rico" target="_blank" rel="noopener">Análisis numérico</a> · <a href="https://es.wikipedia.org/wiki/Error_de_aproximaci%C3%B3n" target="_blank" rel="noopener">Error de aproximación</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Método de bisección</h4>
+<p>Método <b>cerrado</b>: necesita un intervalo [a, b] donde la función cambia de signo, es decir, f(a)·f(b) &lt; 0.</p>
+<p><b>Pasos:</b></p>
+<ol><li>Comprobar que f(a) y f(b) tienen signos distintos.</li><li>Calcular el punto medio: <b>c = (a + b) / 2</b>.</li><li>Si f(a) y f(c) tienen signos distintos, la raíz está en [a, c]; si no, en [c, b].</li><li>Repetir hasta cumplir la tolerancia.</li></ol>
+<p><b>Ejemplo:</b> f(x) = x³ − 4x − 1 en [2, 3]. f(2) = −1 y f(3) = 14.</p>
+<div class="scroll"><table><thead><tr><th>n</th><th>a</th><th>b</th><th>c</th><th>f(c)</th><th>Nuevo intervalo</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>3</td><td>2.5</td><td>+4.625</td><td>[2, 2.5]</td></tr><tr><td>2</td><td>2</td><td>2.5</td><td>2.25</td><td>+1.3906</td><td>[2, 2.25]</td></tr><tr><td>3</td><td>2</td><td>2.25</td><td>2.125</td><td>+0.0957</td><td>[2, 2.125]</td></tr></tbody></table></div>
+<p>Siempre converge, pero lento: el intervalo se reduce a la mitad en cada paso.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/M%C3%A9todo_de_bisecci%C3%B3n" target="_blank" rel="noopener">Método de bisección</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Método de Newton-Raphson</h4>
+<p class="salio"><b>Ya salió.</b> Salió en septiembre de 2026 con esta misma función.</p>
+<p>Método <b>abierto</b>: parte de un solo valor inicial y lo mejora siguiendo la recta tangente.</p>
+<p><b>Fórmula: xₙ₊₁ = xₙ − f(xₙ) / f′(xₙ)</b></p>
+<p><b>Pasos:</b></p>
+<ol><li>Derivar la función.</li><li>Evaluar f(x) y f′(x) en el valor actual.</li><li>Aplicar la fórmula.</li><li>Repetir con el nuevo valor.</li></ol>
+<p><b>Reglas para derivar:</b> xⁿ → n·xⁿ⁻¹; un número por x → solo el número; un número solo → 0.</p>
+<p><b>Ejemplo:</b> f(x) = x³ − 4x − 1, con x₀ = 2. Derivada: f′(x) = 3x² − 4.</p>
+<div class="scroll"><table><thead><tr><th>n</th><th>xₙ</th><th>f(xₙ)</th><th>f′(xₙ)</th><th>xₙ₊₁</th></tr></thead><tbody><tr><td>0</td><td>2</td><td>−1</td><td>8</td><td>2 − (−1/8) = 2.125</td></tr><tr><td>1</td><td>2.125</td><td>0.0957</td><td>9.5469</td><td>2.11498</td></tr><tr><td>2</td><td>2.11498</td><td>0.00064</td><td>9.4194</td><td>2.11491</td></tr></tbody></table></div>
+<p>Raíz ≈ <b>2.1149</b>.</p>
+<figure class="dg narrow"><svg viewBox="0 0 380 185" role="img" aria-label="Newton-Raphson: la tangente a la curva en x0 corta el eje x en x1, más cerca de la raíz"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs><line x1="14" y1="150" x2="366" y2="150" class="dg-line"/><text x="364" y="142" text-anchor="end" class="dg-s">x</text><path d="M 50 182 Q 190 180 330 20" class="dg-curve"/><text x="334" y="32" text-anchor="start" class="dg-t">f(x)</text><line x1="302" y1="52" x2="196" y2="150" class="dg-tan"/><line x1="274" y1="78" x2="274" y2="150" class="dg-dashl"/><circle cx="274" cy="78" r="4.5" class="dg-dot"/><circle cx="196" cy="150" r="4.5" class="dg-dot"/><circle cx="174" cy="150" r="4.5" class="dg-dot2"/><text x="274" y="170" text-anchor="middle" class="dg-t dg-b">x₀</text><text x="200" y="170" text-anchor="start" class="dg-t dg-b">x₁</text><text x="168" y="170" text-anchor="end" class="dg-t">raíz</text><text x="222" y="96" text-anchor="end" class="dg-s">tangente en x₀</text></svg></figure>
+<ul><li><b>Ventaja:</b> converge muy rápido (convergencia cuadrática).</li><li><b>Falla</b> si f′(x) = 0 o si el valor inicial está lejos de la raíz.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/M%C3%A9todo_de_Newton" target="_blank" rel="noopener">Método de Newton</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Método de la secante</h4>
+<p>Es como Newton pero <b>sin derivada</b>: usa dos puntos anteriores.</p>
+<p><b>xₙ₊₁ = xₙ − f(xₙ)·(xₙ − xₙ₋₁) / (f(xₙ) − f(xₙ₋₁))</b></p>
+<p>Ejemplo con f(x) = x³ − 4x − 1, x₀ = 2 y x₁ = 3: x₂ = 3 − 14·(3 − 2) / (14 − (−1)) = 3 − 14/15 = <b>2.0667</b>.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/M%C3%A9todo_de_la_secante" target="_blank" rel="noopener">Método de la secante</a> (Wikipedia)</p></article>
+<article class="nt p1"><h4><span class="st" title="Por si acaso">★</span> Falsa posición y punto fijo</h4>
+<ul><li><b>Falsa posición (regla falsa):</b> método cerrado como la bisección, pero en lugar del punto medio usa el cruce de la recta que une (a, f(a)) con (b, f(b)): c = b − f(b)·(b − a) / (f(b) − f(a)).</li><li><b>Punto fijo:</b> se despeja la ecuación como x = g(x) y se itera xₙ₊₁ = g(xₙ). Converge si |g′(x)| &lt; 1 cerca de la raíz.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/M%C3%A9todo_de_la_regla_falsa" target="_blank" rel="noopener">Método de la regla falsa</a> · <a href="https://es.wikipedia.org/wiki/M%C3%A9todo_del_punto_fijo" target="_blank" rel="noopener">Método del punto fijo</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Comparación de los métodos de raíces</h4>
+<div class="scroll"><table><thead><tr><th>Método</th><th>Tipo</th><th>Necesita</th><th>Convergencia</th></tr></thead><tbody><tr><td>Bisección</td><td>Cerrado</td><td>Intervalo con cambio de signo</td><td>Segura pero lenta</td></tr><tr><td>Falsa posición</td><td>Cerrado</td><td>Intervalo con cambio de signo</td><td>Segura, algo más rápida</td></tr><tr><td>Newton-Raphson</td><td>Abierto</td><td>Un valor inicial y la derivada</td><td>Muy rápida; puede fallar</td></tr><tr><td>Secante</td><td>Abierto</td><td>Dos valores iniciales</td><td>Rápida; puede fallar</td></tr><tr><td>Punto fijo</td><td>Abierto</td><td>Un valor inicial y el despeje</td><td>Depende del despeje</td></tr></tbody></table></div>
+<p><b>Cerrado:</b> encierra la raíz en un intervalo y siempre converge. <b>Abierto:</b> no la encierra; es más rápido pero puede divergir.</p>
+</article>
+</section>
+<section class="ap-unit" id="ap-mn-u2"><h3 class="ap-u"><span>Unidad</span> II. Sistemas de ecuaciones lineales y no lineales</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Eliminación de Gauss</h4>
+<p>Método <b>directo</b>: convierte el sistema en uno triangular con operaciones de fila y después despeja de abajo hacia arriba (<b>sustitución hacia atrás</b>).</p>
+<p><b>Ejemplo:</b> 2x + y = 5; x − y = 1.</p>
+<pre><code>[ 2   1 | 5 ]                          [ 2    1   |  5   ]
+[ 1  -1 | 1 ]   F2 &lt;- F2 - (1/2)F1     [ 0  -1.5  | -1.5 ]</code></pre>
+<p>De la fila 2: −1.5y = −1.5, así que <b>y = 1</b>. De la fila 1: 2x + 1 = 5, así que <b>x = 2</b>.</p>
+<ul><li><b>Operaciones permitidas:</b> intercambiar filas, multiplicar una fila por un número, sumar a una fila un múltiplo de otra.</li><li><b>Pivoteo:</b> intercambiar filas para que el pivote (el número de la diagonal) no sea cero ni muy pequeño.</li><li><b>Gauss-Jordan:</b> sigue eliminando hasta dejar la matriz identidad; la solución queda directa, sin sustitución hacia atrás.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Eliminaci%C3%B3n_de_Gauss-Jordan" target="_blank" rel="noopener">Eliminación de Gauss-Jordan</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Métodos iterativos: Jacobi y Gauss-Seidel</h4>
+<p>Se despeja una incógnita de cada ecuación y se repite el cálculo partiendo de un valor inicial (normalmente ceros).</p>
+<p><b>Ejemplo:</b> 4x + y = 9; x + 3y = 5. Despejes: <b>x = (9 − y) / 4</b>, <b>y = (5 − x) / 3</b>.</p>
+<p>Gauss-Seidel desde (0, 0):</p>
+<div class="scroll"><table><thead><tr><th>Iteración</th><th>x</th><th>y</th></tr></thead><tbody><tr><td>1</td><td>(9 − 0) / 4 = 2.25</td><td>(5 − 2.25) / 3 = 0.9167</td></tr><tr><td>2</td><td>(9 − 0.9167) / 4 = 2.0208</td><td>(5 − 2.0208) / 3 = 0.9931</td></tr></tbody></table></div>
+<p>Se acerca a la solución exacta x = 2, y = 1.</p>
+<ul><li><b>Jacobi:</b> calcula todas las incógnitas con los valores de la iteración anterior.</li><li><b>Gauss-Seidel:</b> usa el valor nuevo en cuanto lo tiene; por eso converge más rápido.</li><li><b>Condición de convergencia:</b> matriz <b>diagonalmente dominante</b> (en cada fila, el número de la diagonal es mayor que la suma de los demás).</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/M%C3%A9todo_de_Gauss-Seidel" target="_blank" rel="noopener">Método de Gauss-Seidel</a> · <a href="https://es.wikipedia.org/wiki/M%C3%A9todo_de_Jacobi" target="_blank" rel="noopener">Método de Jacobi</a> (Wikipedia)</p></article>
+<article class="nt p1"><h4><span class="st" title="Por si acaso">★</span> Factorización LU y sistemas no lineales</h4>
+<ul><li><b>Factorización LU:</b> escribe la matriz como A = L·U (triangular inferior por triangular superior). Conviene cuando se resuelve el mismo sistema con distintos términos independientes.</li><li><b>Sistema no lineal:</b> alguna ecuación tiene potencias, productos de incógnitas o funciones (x² + y = 4). Se resuelve con <b>Newton-Raphson para varias variables</b>, que usa la matriz de derivadas parciales llamada <b>Jacobiano</b>, o con punto fijo.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Factorizaci%C3%B3n_LU" target="_blank" rel="noopener">Factorización LU</a> (Wikipedia)</p></article>
+</section>
+<section class="ap-unit" id="ap-mn-u3"><h3 class="ap-u"><span>Unidad</span> III. Ajuste de curvas, derivación e integración</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Regresión lineal por mínimos cuadrados</h4>
+<p>Busca la recta <b>y = mx + b</b> que mejor se ajusta a un conjunto de puntos, haciendo mínima la suma de los errores al cuadrado. La recta no tiene que pasar por los puntos.</p>
+<p><b>m = (n·Σxy − Σx·Σy) / (n·Σx² − (Σx)²)</b> y <b>b = ȳ − m·x̄</b></p>
+<p><b>Ejemplo</b> con (1, 2), (2, 3), (3, 5): n = 3, Σx = 6, Σy = 10, Σxy = 23, Σx² = 14.</p>
+<ul><li>m = (3·23 − 6·10) / (3·14 − 36) = 9 / 6 = <b>1.5</b></li><li>b = 10/3 − 1.5·2 = <b>0.333</b></li><li>Recta: y = 1.5x + 0.333</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/M%C3%ADnimos_cuadrados" target="_blank" rel="noopener">Mínimos cuadrados</a> · <a href="https://es.wikipedia.org/wiki/Regresi%C3%B3n_lineal" target="_blank" rel="noopener">Regresión lineal</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Interpolación</h4>
+<p><b>Interpolar</b> es estimar un valor entre datos conocidos con una curva que <b>sí pasa</b> por todos los puntos.</p>
+<p><b>Lineal:</b> entre (x₀, y₀) y (x₁, y₁): y = y₀ + (y₁ − y₀)·(x − x₀) / (x₁ − x₀).</p>
+<p>Ejemplo: entre (1, 2) y (3, 8), para x = 2: y = 2 + 6·(1/2) = <b>5</b>.</p>
+<ul><li><b>Lagrange</b> y <b>diferencias divididas de Newton:</b> construyen un polinomio que pasa por todos los puntos.</li><li><b>Diferencia con la regresión:</b> la interpolación pasa por los puntos; la regresión solo se acerca.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Interpolaci%C3%B3n" target="_blank" rel="noopener">Interpolación</a> · <a href="https://es.wikipedia.org/wiki/Interpolaci%C3%B3n_polin%C3%B3mica_de_Lagrange" target="_blank" rel="noopener">Interpolación polinómica de Lagrange</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Derivación numérica</h4>
+<p>Aproxima la derivada con valores cercanos separados por un paso h.</p>
+<div class="scroll"><table><thead><tr><th>Fórmula</th><th>Expresión</th></tr></thead><tbody><tr><td>Hacia adelante</td><td>(f(x + h) − f(x)) / h</td></tr><tr><td>Hacia atrás</td><td>(f(x) − f(x − h)) / h</td></tr><tr><td>Centrada</td><td>(f(x + h) − f(x − h)) / (2h)</td></tr></tbody></table></div>
+<p>Ejemplo con f(x) = x², x = 2, h = 0.1: adelante = (4.41 − 4) / 0.1 = 4.1; centrada = (4.41 − 3.61) / 0.2 = <b>4</b> (el valor exacto). La centrada es la más exacta.</p>
+</article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Integración numérica: trapecio y Simpson</h4>
+<p>Calcula el área bajo la curva dividiendo el intervalo en n segmentos de ancho <b>h = (b − a) / n</b>.</p>
+<div class="scroll"><table><thead><tr><th>Método</th><th>Fórmula</th></tr></thead><tbody><tr><td>Trapecio</td><td>(h/2)·[f₀ + 2·(suma de los puntos intermedios) + fₙ]</td></tr><tr><td>Simpson 1/3</td><td>(h/3)·[f₀ + 4·(impares) + 2·(pares) + fₙ], con n par</td></tr></tbody></table></div>
+<p><b>Ejemplo:</b> integrar x² de 0 a 2 con n = 2. h = 1; f(0) = 0, f(1) = 1, f(2) = 4.</p>
+<ul><li>Trapecio: (1/2)·[0 + 2·1 + 4] = <b>3</b></li><li>Simpson 1/3: (1/3)·[0 + 4·1 + 4] = 8/3 = <b>2.6667</b></li><li>Valor exacto: 8/3 = 2.6667</li></ul>
+<p>El trapecio une los puntos con rectas; Simpson con parábolas, por eso es más exacto. <b>Simpson 3/8</b> usa segmentos en múltiplos de 3.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Regla_del_trapecio" target="_blank" rel="noopener">Regla del trapecio</a> · <a href="https://es.wikipedia.org/wiki/Regla_de_Simpson" target="_blank" rel="noopener">Regla de Simpson</a> (Wikipedia)</p></article>
+</section>
+<section class="ap-unit" id="ap-mn-u4"><h3 class="ap-u"><span>Unidad</span> IV. Ecuaciones diferenciales ordinarias</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Qué es una ecuación diferencial ordinaria</h4>
+<p>Una <b>ecuación diferencial ordinaria (EDO)</b> relaciona una función con sus derivadas respecto de una sola variable. Ejemplo: y′ = y.</p>
+<p><b>Problema de valor inicial:</b> la ecuación más un punto de partida, y(x₀) = y₀. Los métodos numéricos avanzan desde ese punto en pasos de tamaño h.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Ecuaci%C3%B3n_diferencial_ordinaria" target="_blank" rel="noopener">Ecuación diferencial ordinaria</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Método de Euler</h4>
+<p><b>Fórmula: yₙ₊₁ = yₙ + h·f(xₙ, yₙ)</b></p>
+<p>Avanza en línea recta usando la pendiente del punto actual.</p>
+<p><b>Ejemplo:</b> y′ = y, con y(0) = 1 y h = 0.5.</p>
+<div class="scroll"><table><thead><tr><th>n</th><th>xₙ</th><th>yₙ</th><th>f = yₙ</th><th>yₙ₊₁</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1 + 0.5·1 = 1.5</td></tr><tr><td>1</td><td>0.5</td><td>1.5</td><td>1.5</td><td>1.5 + 0.5·1.5 = 2.25</td></tr></tbody></table></div>
+<p>Así y(1) ≈ 2.25 (el valor exacto es e = 2.718). Es el método más simple y el menos exacto; mejora si h es más pequeño.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/M%C3%A9todo_de_Euler" target="_blank" rel="noopener">Método de Euler</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Heun y Runge-Kutta de orden 4</h4>
+<ul><li><b>Heun (Euler mejorado):</b> promedia la pendiente del inicio y la del final del paso.</li><li><b>Runge-Kutta 4 (RK4):</b> usa cuatro pendientes. Es el más usado por su exactitud.</li></ul>
+<pre><code>k1 = f(x, y)
+k2 = f(x + h/2, y + h*k1/2)
+k3 = f(x + h/2, y + h*k2/2)
+k4 = f(x + h,   y + h*k3)
+y nuevo = y + (h/6) * (k1 + 2*k2 + 2*k3 + k4)</code></pre>
+<p>Orden de exactitud: Euler &lt; Heun &lt; RK4.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/M%C3%A9todo_de_Runge-Kutta" target="_blank" rel="noopener">Método de Runge-Kutta</a> (Wikipedia)</p></article>
+</section>
+<section class="ap-unit" id="ap-mn-u5"><h3 class="ap-u"><span>Unidad</span> V. Ecuaciones diferenciales parciales</h3>
+<article class="nt p1"><h4><span class="st" title="Por si acaso">★</span> Clasificación y método de diferencias finitas</h4>
+<p>Una <b>ecuación diferencial parcial (EDP)</b> tiene derivadas respecto de dos o más variables (por ejemplo, posición y tiempo).</p>
+<div class="scroll"><table><thead><tr><th>Tipo</th><th>Ecuación típica</th><th>Describe</th></tr></thead><tbody><tr><td>Elíptica</td><td>Laplace</td><td>Estado estacionario (temperatura en equilibrio)</td></tr><tr><td>Parabólica</td><td>Calor</td><td>Difusión en el tiempo</td></tr><tr><td>Hiperbólica</td><td>Onda</td><td>Vibraciones y ondas</td></tr></tbody></table></div>
+<p><b>Diferencias finitas:</b> se divide la región en una <b>malla</b> de puntos y cada derivada se sustituye por una resta entre puntos vecinos. Así la ecuación se convierte en un sistema de ecuaciones algebraicas que se resuelve con Gauss o Gauss-Seidel.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Ecuaci%C3%B3n_en_derivadas_parciales" target="_blank" rel="noopener">Ecuación en derivadas parciales</a> · <a href="https://es.wikipedia.org/wiki/M%C3%A9todo_de_las_diferencias_finitas" target="_blank" rel="noopener">Método de las diferencias finitas</a> (Wikipedia)</p></article>
+</section>
+</div>
+<div class="ap-mat" id="ap-so" data-m="so">
+<h2 class="ap-h">Sistemas Operativos</h2>
+<nav class="ap-idx" aria-label="Unidades de Sistemas Operativos"><a href="#ap-so-u1">I. Fundamentos de los sistemas operativos</a><a href="#ap-so-u2">II. Procesos</a><a href="#ap-so-u3">III. Administración de memoria</a><a href="#ap-so-u4">IV. Sistemas de archivos</a><a href="#ap-so-u5">V. Sistemas de entrada/salida</a><a href="#ap-so-u6">VI. Protección y seguridad</a></nav>
+<section class="ap-unit" id="ap-so-u1"><h3 class="ap-u"><span>Unidad</span> I. Fundamentos de los sistemas operativos</h3>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Qué es un sistema operativo y sus funciones</h4>
+<p>Un <b>sistema operativo (SO)</b> es el software que administra el hardware y sirve de intermediario entre el usuario y la computadora.</p>
+<p><b>Funciones:</b></p>
+<ol><li>Administrar <b>procesos</b> (qué programa usa la CPU).</li><li>Administrar la <b>memoria</b>.</li><li>Administrar los <b>archivos</b>.</li><li>Administrar los dispositivos de <b>entrada/salida</b>.</li><li>Dar <b>protección y seguridad</b>.</li><li>Ofrecer una <b>interfaz</b> al usuario (gráfica o de comandos).</li></ol>
+<p>Ejemplos: Windows, Linux, macOS, Android, iOS.</p>
+<pre><code>Usuario
+   |
+Aplicaciones
+   |
+Sistema operativo
+   |
+Hardware</code></pre>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Sistema_operativo" target="_blank" rel="noopener">Sistema operativo</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Tipos de sistemas operativos</h4>
+<div class="scroll"><table><thead><tr><th>Criterio</th><th>Tipos</th></tr></thead><tbody><tr><td>Usuarios</td><td>Monousuario / multiusuario</td></tr><tr><td>Tareas</td><td>Monotarea / multitarea</td></tr><tr><td>Procesadores</td><td>Monoprocesador / multiprocesador</td></tr><tr><td>Forma de trabajo</td><td>Por lotes, de tiempo compartido, de tiempo real, distribuido, embebido</td></tr></tbody></table></div>
+<ul><li><b>Por lotes:</b> ejecuta trabajos uno tras otro sin interacción.</li><li><b>Tiempo compartido:</b> reparte la CPU entre varios usuarios en turnos cortos.</li><li><b>Tiempo real:</b> responde dentro de un plazo garantizado (control de un invernadero, un marcapasos).</li><li><b>Embebido:</b> va dentro de un aparato específico (un controlador de riego).</li></ul>
+</article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Estructura: núcleo, modos y llamadas al sistema</h4>
+<ul><li><b>Núcleo (kernel):</b> la parte central del SO; trata directamente con el hardware.</li><li><b>Modo núcleo:</b> el SO puede ejecutar cualquier instrucción. <b>Modo usuario:</b> las aplicaciones tienen permisos limitados.</li><li><b>Llamada al sistema:</b> la forma en que un programa le pide un servicio al SO (abrir un archivo, crear un proceso).</li><li><b>Intérprete de comandos (shell):</b> recibe las órdenes del usuario.</li></ul>
+<div class="scroll"><table><thead><tr><th>Estructura</th><th>Idea</th></tr></thead><tbody><tr><td>Monolítica</td><td>Todo el SO es un solo programa grande en modo núcleo (Linux)</td></tr><tr><td>Por capas</td><td>Cada capa usa solo a la de abajo</td></tr><tr><td>Micronúcleo</td><td>El núcleo hace lo mínimo; lo demás corre como servicios en modo usuario</td></tr></tbody></table></div>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/N%C3%BAcleo_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Núcleo (informática)</a> · <a href="https://es.wikipedia.org/wiki/Llamada_al_sistema" target="_blank" rel="noopener">Llamada al sistema</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Interrupciones</h4>
+<p>Una <b>interrupción</b> es una señal que detiene momentáneamente a la CPU para que atienda un evento.</p>
+<ol><li>Llega la señal.</li><li>La CPU guarda lo que estaba haciendo.</li><li>Ejecuta la <b>rutina de atención</b>.</li><li>Regresa a lo que hacía.</li></ol>
+<p>Tipos: de <b>hardware</b> (teclado, disco, reloj) y de <b>software</b> (llamadas al sistema, errores como dividir entre cero).</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Interrupci%C3%B3n" target="_blank" rel="noopener">Interrupción</a> (Wikipedia)</p></article>
+<article class="nt p1"><h4><span class="st" title="Por si acaso">★</span> Arranque del sistema</h4>
+<ol><li>Se enciende y corre el <b>BIOS o UEFI</b>, que revisa el hardware (POST).</li><li>Se carga el <b>gestor de arranque</b> desde el disco.</li><li>El gestor carga el <b>núcleo</b> en memoria.</li><li>El núcleo inicia los servicios y muestra la pantalla de inicio de sesión.</li></ol>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Arranque_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Arranque (informática)</a> (Wikipedia)</p></article>
+</section>
+<section class="ap-unit" id="ap-so-u2"><h3 class="ap-u"><span>Unidad</span> II. Procesos</h3>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Proceso, programa y bloque de control</h4>
+<ul><li><b>Programa:</b> archivo guardado en disco; es pasivo.</li><li><b>Proceso:</b> un programa <b>en ejecución</b>; es activo y tiene su propia memoria.</li><li><b>Bloque de control de proceso (PCB):</b> estructura donde el SO guarda todo lo de un proceso: identificador (PID), estado, contador de programa, registros, memoria asignada, archivos abiertos y prioridad.</li><li><b>Cambio de contexto:</b> guardar el estado de un proceso y cargar el de otro.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Proceso_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Proceso (informática)</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Estados de un proceso</h4>
+<div class="scroll"><table><thead><tr><th>Estado</th><th>Significa</th></tr></thead><tbody><tr><td>Nuevo</td><td>Se está creando</td></tr><tr><td>Listo</td><td>Espera turno de CPU</td></tr><tr><td>En ejecución</td><td>Está usando la CPU</td></tr><tr><td>Bloqueado (en espera)</td><td>Espera un evento, como una lectura de disco</td></tr><tr><td>Terminado</td><td>Ya acabó</td></tr></tbody></table></div>
+<figure class="dg"><svg viewBox="0 0 620 230" role="img" aria-label="Estados de un proceso y sus transiciones"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs><rect x="10" y="40" width="100" height="40" rx="6" class="dg-box"/><text x="60" y="65" text-anchor="middle" class="dg-t dg-b">Nuevo</text><rect x="160" y="40" width="100" height="40" rx="6" class="dg-box"/><text x="210" y="65" text-anchor="middle" class="dg-t dg-b">Listo</text><rect x="330" y="40" width="110" height="40" rx="6" class="dg-hi"/><text x="385" y="65" text-anchor="middle" class="dg-t dg-b">En ejecución</text><rect x="500" y="40" width="110" height="40" rx="6" class="dg-box"/><text x="555" y="65" text-anchor="middle" class="dg-t dg-b">Terminado</text><rect x="245" y="170" width="110" height="40" rx="6" class="dg-box"/><text x="300" y="195" text-anchor="middle" class="dg-t dg-b">Bloqueado</text><line x1="110" y1="60" x2="160" y2="60" class="dg-line" marker-end="url(#ah)"/><line x1="260" y1="52" x2="330" y2="52" class="dg-line" marker-end="url(#ah)"/><line x1="330" y1="70" x2="260" y2="70" class="dg-line" marker-end="url(#ah)"/><line x1="440" y1="60" x2="500" y2="60" class="dg-line" marker-end="url(#ah)"/><line x1="385" y1="80" x2="330" y2="170" class="dg-line" marker-end="url(#ah)"/><line x1="270" y1="170" x2="215" y2="80" class="dg-line" marker-end="url(#ah)"/><text x="295" y="34" text-anchor="middle" class="dg-s">lo elige el planificador</text><text x="295" y="98" text-anchor="middle" class="dg-s">fin de turno</text><text x="372" y="132" text-anchor="start" class="dg-s">pide E/S</text><text x="228" y="132" text-anchor="end" class="dg-s">llega la E/S</text></svg></figure>
+<p><b>Transiciones:</b> de listo a ejecución (el planificador lo elige); de ejecución a listo (se acabó su turno); de ejecución a bloqueado (pide entrada/salida); de bloqueado a listo (llegó lo que esperaba).</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Proceso_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Proceso (informática)</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Hilos</h4>
+<p>Un <b>hilo</b> es una línea de ejecución dentro de un proceso.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Proceso</th><th>Hilo</th></tr></thead><tbody><tr><td>Memoria</td><td>Propia</td><td>Compartida con los demás hilos del proceso</td></tr><tr><td>Crearlo</td><td>Costoso</td><td>Barato</td></tr><tr><td>Si falla</td><td>No afecta a otros procesos</td><td>Puede tirar todo el proceso</td></tr></tbody></table></div>
+<p><b>Multihilo:</b> un proceso con varios hilos; por ejemplo, un navegador que descarga mientras muestra la página.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Hilo_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Hilo (informática)</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Planificación de la CPU</h4>
+<p>El <b>planificador</b> decide qué proceso listo usa la CPU.</p>
+<div class="scroll"><table><thead><tr><th>Algoritmo</th><th>Regla</th><th>Ventaja / desventaja</th></tr></thead><tbody><tr><td><b>FCFS</b></td><td>Primero en llegar, primero en ser atendido</td><td>Simple / un proceso largo retrasa a todos</td></tr><tr><td><b>SJF</b></td><td>Primero el más corto</td><td>Menor espera promedio / los largos pueden sufrir inanición</td></tr><tr><td><b>Round Robin</b></td><td>Turnos de tiempo fijo (quantum)</td><td>Justo para sistemas interactivos / muchos cambios de contexto</td></tr><tr><td><b>Prioridades</b></td><td>Primero el de mayor prioridad</td><td>Atiende lo urgente / inanición de los de baja prioridad</td></tr></tbody></table></div>
+<ul><li><b>Apropiativo:</b> el SO puede quitarle la CPU a un proceso (Round Robin). <b>No apropiativo:</b> el proceso la suelta cuando termina (FCFS).</li><li><b>Tiempo de espera:</b> lo que el proceso pasa en la cola. <b>Tiempo de retorno:</b> desde que llega hasta que termina.</li><li><b>Inanición:</b> un proceso nunca recibe la CPU.</li></ul>
+<p><b>Ejemplo</b> con ráfagas P1 = 6, P2 = 8, P3 = 7, P4 = 3, todos llegan en 0.</p>
+<pre><code>FCFS:  | P1 |  P2  |  P3  | P4 |        esperas 0, 6, 14, 21  -&gt; promedio 10.25
+       0    6     14     21   24
+
+SJF:   | P4 | P1 |  P3  |  P2  |        esperas 0, 3, 9, 16   -&gt; promedio 7
+       0    3    9     16     24</code></pre>
+<p><b>Round Robin</b> con P1 = 5, P2 = 3, P3 = 2 y quantum = 2:</p>
+<pre><code>| P1 | P2 | P3 | P1 | P2 | P1 |
+0    2    4    6    8    9    10</code></pre>
+<p>Espera = fin − ráfaga: P1 = 10 − 5 = 5, P2 = 9 − 3 = 6, P3 = 6 − 2 = 4. Promedio = 5.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Planificador" target="_blank" rel="noopener">Planificador</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Concurrencia: sección crítica y semáforos</h4>
+<ul><li><b>Concurrencia:</b> varios procesos avanzando al mismo tiempo.</li><li><b>Condición de carrera:</b> el resultado depende de quién llegue primero a un dato compartido.</li><li><b>Sección crítica:</b> parte del código que usa un recurso compartido.</li><li><b>Exclusión mutua:</b> solo un proceso a la vez dentro de la sección crítica.</li><li><b>Semáforo:</b> variable entera con dos operaciones: <code>wait</code> (P) la baja y bloquea si vale 0; <code>signal</code> (V) la sube y despierta a uno que esperaba.</li><li><b>Mutex:</b> semáforo que solo vale 0 o 1 (un candado).</li><li><b>Monitor:</b> estructura de alto nivel que da exclusión mutua automáticamente.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Secci%C3%B3n_cr%C3%ADtica" target="_blank" rel="noopener">Sección crítica</a> · <a href="https://es.wikipedia.org/wiki/Sem%C3%A1foro_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Semáforo (informática)</a> · <a href="https://es.wikipedia.org/wiki/Exclusi%C3%B3n_mutua_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Exclusión mutua (informática)</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Interbloqueo</h4>
+<p><b>Interbloqueo (deadlock):</b> dos o más procesos quedan esperando recursos que tiene el otro, y ninguno avanza.</p>
+<p><b>Las cuatro condiciones</b> (deben cumplirse todas a la vez; se conocen como condiciones de Coffman):</p>
+<ol><li><b>Exclusión mutua:</b> el recurso solo lo usa uno a la vez.</li><li><b>Retención y espera:</b> un proceso retiene un recurso mientras espera otro.</li><li><b>No apropiación:</b> no se le puede quitar el recurso a la fuerza.</li><li><b>Espera circular:</b> P1 espera a P2 y P2 espera a P1.</li></ol>
+<div class="scroll"><table><thead><tr><th>Estrategia</th><th>Idea</th></tr></thead><tbody><tr><td>Prevenir</td><td>Impedir que se cumpla alguna de las cuatro condiciones</td></tr><tr><td>Evitar</td><td>Revisar cada petición antes de concederla: <b>algoritmo del banquero</b></td></tr><tr><td>Detectar y recuperar</td><td>Dejar que ocurra y luego terminar o reiniciar procesos</td></tr><tr><td>Ignorar</td><td>No hacer nada (algoritmo del avestruz)</td></tr></tbody></table></div>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Bloqueo_mutuo" target="_blank" rel="noopener">Bloqueo mutuo</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Algoritmo del banquero</h4>
+<p class="salio"><b>Ya salió.</b> Salió en septiembre de 2026.</p>
+<p>Evita el interbloqueo: antes de dar un recurso, comprueba que exista un orden en el que todos los procesos puedan terminar (<b>estado seguro</b>).</p>
+<p><b>Pasos:</b></p>
+<ol><li><b>Necesidad = Máximo − Asignado</b> (resta celda por celda).</li><li>Buscar un proceso cuya Necesidad sea menor o igual que Disponible en todas las columnas.</li><li>Ese proceso termina y devuelve lo suyo: <b>Disponible = Disponible + su Asignado</b>.</li><li>Repetir hasta que terminen todos. Si ninguno cabe, el estado es <b>inseguro</b>.</li></ol>
+<p><b>Ejemplo.</b> Disponible = (3, 3, 2).</p>
+<div class="scroll"><table><thead><tr><th>Proceso</th><th>Asignado</th><th>Máximo</th><th>Necesidad</th></tr></thead><tbody><tr><td>P0</td><td>0 1 0</td><td>7 5 3</td><td>7 4 3</td></tr><tr><td>P1</td><td>2 0 0</td><td>3 2 2</td><td>1 2 2</td></tr><tr><td>P2</td><td>3 0 2</td><td>9 0 2</td><td>6 0 0</td></tr><tr><td>P3</td><td>2 1 1</td><td>2 2 2</td><td>0 1 1</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Paso</th><th>Disponible</th><th>Cabe</th><th>Nuevo disponible</th></tr></thead><tbody><tr><td>1</td><td>3 3 2</td><td>P1 (1 2 2)</td><td>3 3 2 + 2 0 0 = 5 3 2</td></tr><tr><td>2</td><td>5 3 2</td><td>P3 (0 1 1)</td><td>5 3 2 + 2 1 1 = 7 4 3</td></tr><tr><td>3</td><td>7 4 3</td><td>P0 (7 4 3)</td><td>7 4 3 + 0 1 0 = 7 5 3</td></tr><tr><td>4</td><td>7 5 3</td><td>P2 (6 0 0)</td><td>7 5 3 + 3 0 2 = 10 5 5</td></tr></tbody></table></div>
+<p><b>Estado seguro. Secuencia segura: P1, P3, P0, P2.</b> El vector final (10, 5, 5) es el total de recursos del sistema.</p>
+<p>Si un proceso hace una <b>petición</b>: se comprueba que sea menor o igual que su Necesidad y que Disponible, se simula la entrega y se vuelve a buscar una secuencia segura.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Algoritmo_del_banquero" target="_blank" rel="noopener">Algoritmo del banquero</a> (Wikipedia)</p></article>
+</section>
+<section class="ap-unit" id="ap-so-u3"><h3 class="ap-u"><span>Unidad</span> III. Administración de memoria</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Objetivos y particiones</h4>
+<p>El SO reparte la memoria RAM entre los procesos, la protege y la recupera cuando terminan.</p>
+<ul><li><b>Particiones fijas:</b> la memoria se divide en bloques de tamaño fijo. Produce <b>fragmentación interna</b> (espacio desperdiciado dentro del bloque).</li><li><b>Particiones variables:</b> a cada proceso se le da justo lo que pide. Produce <b>fragmentación externa</b> (huecos sueltos entre procesos).</li><li><b>Compactación:</b> juntar los huecos moviendo los procesos.</li></ul>
+<div class="scroll"><table><thead><tr><th>Algoritmo de ubicación</th><th>Elige</th></tr></thead><tbody><tr><td>Primer ajuste</td><td>El primer hueco donde cabe</td></tr><tr><td>Mejor ajuste</td><td>El hueco más pequeño donde cabe</td></tr><tr><td>Peor ajuste</td><td>El hueco más grande</td></tr></tbody></table></div>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Gesti%C3%B3n_de_memoria" target="_blank" rel="noopener">Gestión de memoria</a> · <a href="https://es.wikipedia.org/wiki/Fragmentaci%C3%B3n" target="_blank" rel="noopener">Fragmentación</a> (Wikipedia)</p></article>
+<article class="nt p3"><h4><span class="st" title="Muy probable">★★★</span> Paginación</h4>
+<p>La memoria del proceso se divide en bloques iguales llamados <b>páginas</b> y la memoria física en bloques del mismo tamaño llamados <b>marcos</b>. La <b>tabla de páginas</b> dice en qué marco está cada página.</p>
+<p><b>Traducir una dirección lógica a física:</b></p>
+<ol><li>Número de página = parte entera de dirección / tamaño de página.</li><li>Desplazamiento = dirección − página × tamaño.</li><li>Buscar el marco en la tabla de páginas.</li><li>Dirección física = marco × tamaño + desplazamiento.</li></ol>
+<p><b>Ejemplo:</b> página de 1024 bytes, dirección lógica 2500, y la página 2 está en el marco 5.</p>
+<ul><li>Página = 2500 / 1024 = 2 (porque 2 × 1024 = 2048).</li><li>Desplazamiento = 2500 − 2048 = 452.</li><li>Dirección física = 5 × 1024 + 452 = <b>5572</b>.</li></ul>
+<figure class="dg"><svg viewBox="0 0 620 150" role="img" aria-label="Paginación: la página 2 se busca en la tabla, que indica el marco 5; la dirección física es 5572"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs><rect x="8" y="30" width="170" height="46" rx="6" class="dg-box"/><text x="93" y="51" text-anchor="middle" class="dg-t dg-b">Dirección lógica 2500</text><text x="93" y="67" text-anchor="middle" class="dg-s">página 2 · desplaz. 452</text><rect x="225" y="8" width="160" height="104" rx="6" class="dg-box"/><text x="305" y="26" text-anchor="middle" class="dg-t dg-b">Tabla de páginas</text><text x="305" y="50" text-anchor="middle" class="dg-s">pág. 0 → marco 3</text><text x="305" y="70" text-anchor="middle" class="dg-s">pág. 1 → marco 7</text><rect x="233" y="80" width="144" height="24" rx="4" class="dg-hi"/><text x="305" y="97" text-anchor="middle" class="dg-t dg-b">pág. 2 → marco 5</text><rect x="430" y="30" width="182" height="46" rx="6" class="dg-box"/><text x="521" y="51" text-anchor="middle" class="dg-t dg-b">Dirección física 5572</text><text x="521" y="67" text-anchor="middle" class="dg-s">marco 5 · desplaz. 452</text><line x1="178" y1="60" x2="225" y2="88" class="dg-line" marker-end="url(#ah)"/><line x1="385" y1="88" x2="430" y2="60" class="dg-line" marker-end="url(#ah)"/><text x="521" y="100" text-anchor="middle" class="dg-s">5 × 1024 + 452 = 5572</text></svg></figure>
+<p>No tiene fragmentación externa, pero sí un poco de interna en la última página.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Paginaci%C3%B3n_de_memoria" target="_blank" rel="noopener">Paginación de memoria</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Segmentación</h4>
+<p>La memoria del proceso se divide en <b>segmentos</b> de tamaño variable que corresponden a partes lógicas: código, datos, pila. La dirección es (segmento, desplazamiento).</p>
+<div class="scroll"><table><thead><tr><th></th><th>Paginación</th><th>Segmentación</th></tr></thead><tbody><tr><td>Tamaño</td><td>Fijo</td><td>Variable</td></tr><tr><td>Quién lo decide</td><td>El sistema</td><td>La lógica del programa</td></tr><tr><td>Fragmentación</td><td>Interna</td><td>Externa</td></tr></tbody></table></div>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Segmentaci%C3%B3n_de_memoria" target="_blank" rel="noopener">Segmentación de memoria</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Memoria virtual y reemplazo de páginas</h4>
+<ul><li><b>Memoria virtual:</b> permite ejecutar programas más grandes que la RAM, dejando en disco las páginas que no se están usando.</li><li><b>Fallo de página:</b> el proceso pide una página que no está en RAM; el SO la trae del disco.</li><li><b>Área de intercambio (swap):</b> la zona del disco donde se guardan esas páginas.</li></ul>
+<p>Si la RAM está llena hay que sacar una página:</p>
+<div class="scroll"><table><thead><tr><th>Algoritmo</th><th>Saca</th></tr></thead><tbody><tr><td>FIFO</td><td>La que entró primero</td></tr><tr><td>LRU</td><td>La que lleva más tiempo sin usarse</td></tr><tr><td>Óptimo</td><td>La que tardará más en volver a usarse (teórico)</td></tr></tbody></table></div>
+<p>Ejemplo FIFO con 3 marcos y referencias 1, 2, 3, 1, 4: fallan 1, 2 y 3 (se cargan); el 1 ya está (acierto); el 4 falla y sale el 1. Total: 4 fallos.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Memoria_virtual" target="_blank" rel="noopener">Memoria virtual</a> · <a href="https://es.wikipedia.org/wiki/Fallo_de_p%C3%A1gina" target="_blank" rel="noopener">Fallo de página</a> (Wikipedia)</p></article>
+<article class="nt p1"><h4><span class="st" title="Por si acaso">★</span> Hiperpaginación</h4>
+<p><b>Hiperpaginación (thrashing):</b> hay tan poca RAM que el sistema pasa más tiempo intercambiando páginas con el disco que ejecutando procesos.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Hiperpaginaci%C3%B3n" target="_blank" rel="noopener">Hiperpaginación</a> (Wikipedia)</p></article>
+</section>
+<section class="ap-unit" id="ap-so-u4"><h3 class="ap-u"><span>Unidad</span> IV. Sistemas de archivos</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Archivo, atributos y operaciones</h4>
+<ul><li><b>Sistema de archivos:</b> la parte del SO que organiza los datos en el disco.</li><li><b>Archivo:</b> conjunto de datos con nombre.</li><li><b>Atributos:</b> nombre, tipo, tamaño, fechas, dueño y permisos.</li><li><b>Operaciones:</b> crear, abrir, leer, escribir, cerrar, renombrar y borrar.</li><li><b>Acceso secuencial:</b> se lee en orden. <b>Acceso directo:</b> se salta a cualquier posición.</li></ul>
+<p>Ejemplos: NTFS y FAT32 (Windows), ext4 (Linux), APFS (macOS).</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Archivo_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Archivo (informática)</a> · <a href="https://es.wikipedia.org/wiki/Sistema_de_archivos" target="_blank" rel="noopener">Sistema de archivos</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Directorios y rutas</h4>
+<p>Un <b>directorio</b> (carpeta) agrupa archivos y otros directorios en forma de <b>árbol</b>, que parte del directorio <b>raíz</b>.</p>
+<ul><li><b>Ruta absoluta:</b> desde la raíz: <code>/home/emilio/datos.csv</code> o <code>C:\Usuarios\emilio\datos.csv</code>.</li><li><b>Ruta relativa:</b> desde donde estás: <code>datos/lecturas.csv</code>.</li><li><code>.</code> es el directorio actual y <code>..</code> es el de arriba.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Directorio" target="_blank" rel="noopener">Directorio</a> · <a href="https://es.wikipedia.org/wiki/Ruta_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Ruta (informática)</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Métodos de asignación de espacio</h4>
+<div class="scroll"><table><thead><tr><th>Método</th><th>Cómo guarda el archivo</th><th>Ventaja / desventaja</th></tr></thead><tbody><tr><td>Contigua</td><td>Bloques seguidos</td><td>Lectura rápida / fragmentación externa</td></tr><tr><td>Enlazada</td><td>Cada bloque apunta al siguiente (FAT)</td><td>No hay fragmentación externa / acceso directo lento</td></tr><tr><td>Indexada</td><td>Un bloque índice lista todos los bloques (i-nodos)</td><td>Acceso directo rápido / ocupa espacio para el índice</td></tr></tbody></table></div>
+<p><b>i-nodo:</b> estructura de Linux que guarda los atributos de un archivo y dónde están sus bloques.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Tabla_de_asignaci%C3%B3n_de_archivos" target="_blank" rel="noopener">Tabla de asignación de archivos</a> · <a href="https://es.wikipedia.org/wiki/Inodo" target="_blank" rel="noopener">Inodo</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Permisos de archivos</h4>
+<p>En Linux cada archivo tiene permisos para tres grupos: <b>dueño</b>, <b>grupo</b> y <b>otros</b>.</p>
+<div class="scroll"><table><thead><tr><th>Permiso</th><th>Letra</th><th>Valor</th></tr></thead><tbody><tr><td>Lectura</td><td>r</td><td>4</td></tr><tr><td>Escritura</td><td>w</td><td>2</td></tr><tr><td>Ejecución</td><td>x</td><td>1</td></tr></tbody></table></div>
+<p>Se suman: <code>chmod 754 archivo</code> significa dueño 7 = rwx, grupo 5 = r-x, otros 4 = r--.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Permisos_de_acceso_a_archivos" target="_blank" rel="noopener">Permisos de acceso a archivos</a> · <a href="https://es.wikipedia.org/wiki/Chmod" target="_blank" rel="noopener">Chmod</a> (Wikipedia)</p></article>
+</section>
+<section class="ap-unit" id="ap-so-u5"><h3 class="ap-u"><span>Unidad</span> V. Sistemas de entrada/salida</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Dispositivos, controladores y drivers</h4>
+<ul><li><b>Dispositivos de bloque:</b> guardan datos en bloques con dirección (disco, USB). <b>De carácter:</b> manejan un flujo de caracteres (teclado, ratón, puerto serie).</li><li><b>Controlador (hardware):</b> el circuito que maneja el dispositivo.</li><li><b>Driver (software):</b> el programa que le dice al SO cómo hablar con ese dispositivo.</li></ul>
+<p>Capas, de arriba hacia abajo: aplicación → sistema operativo → driver → controlador → dispositivo.</p>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Controlador_de_dispositivo" target="_blank" rel="noopener">Controlador de dispositivo</a> · <a href="https://es.wikipedia.org/wiki/Perif%C3%A9rico_de_entrada/salida" target="_blank" rel="noopener">Periférico de entrada/salida</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Técnicas de entrada/salida</h4>
+<div class="scroll"><table><thead><tr><th>Técnica</th><th>Cómo funciona</th><th>Uso de CPU</th></tr></thead><tbody><tr><td>E/S programada (sondeo)</td><td>La CPU pregunta una y otra vez si el dispositivo ya terminó</td><td>Alto: se desperdicia</td></tr><tr><td>Por interrupciones</td><td>El dispositivo avisa cuando termina</td><td>Medio</td></tr><tr><td><b>DMA</b> (acceso directo a memoria)</td><td>El dispositivo pasa los datos directo a la memoria; solo avisa al final</td><td>Bajo</td></tr></tbody></table></div>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Acceso_directo_a_memoria" target="_blank" rel="noopener">Acceso directo a memoria</a> · <a href="https://es.wikipedia.org/wiki/Interrupci%C3%B3n" target="_blank" rel="noopener">Interrupción</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Buffer, caché y spooling</h4>
+<ul><li><b>Buffer:</b> memoria temporal que compensa la diferencia de velocidad entre dos partes.</li><li><b>Caché:</b> copia de datos muy usados en una memoria más rápida.</li><li><b>Spooling:</b> cola de trabajos para un dispositivo que atiende uno a la vez, como la impresora.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/B%C3%BAfer_de_datos" target="_blank" rel="noopener">Búfer de datos</a> · <a href="https://es.wikipedia.org/wiki/Spooling" target="_blank" rel="noopener">Spooling</a> (Wikipedia)</p></article>
+<article class="nt p1"><h4><span class="st" title="Por si acaso">★</span> Planificación de disco</h4>
+<p>Decide en qué orden atender las peticiones de lectura del disco.</p>
+<ul><li><b>FCFS:</b> en orden de llegada.</li><li><b>SSTF:</b> primero la más cercana a la cabeza lectora.</li><li><b>SCAN (elevador):</b> la cabeza recorre de un extremo a otro atendiendo lo que encuentra.</li></ul>
+</article>
+</section>
+<section class="ap-unit" id="ap-so-u6"><h3 class="ap-u"><span>Unidad</span> VI. Protección y seguridad</h3>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Protección y seguridad: diferencia y objetivos</h4>
+<ul><li><b>Protección:</b> mecanismos <b>internos</b> que controlan qué puede hacer cada usuario o proceso (permisos, modos).</li><li><b>Seguridad:</b> defensa del sistema contra amenazas <b>externas e internas</b>.</li></ul>
+<p><b>Objetivos (tríada CIA):</b></p>
+<div class="scroll"><table><thead><tr><th>Objetivo</th><th>Significa</th></tr></thead><tbody><tr><td>Confidencialidad</td><td>Solo lo ve quien está autorizado</td></tr><tr><td>Integridad</td><td>Nadie lo altera sin permiso</td></tr><tr><td>Disponibilidad</td><td>Está accesible cuando se necesita</td></tr></tbody></table></div>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Seguridad_inform%C3%A1tica" target="_blank" rel="noopener">Seguridad informática</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Autenticación y autorización</h4>
+<ul><li><b>Autenticación:</b> comprobar quién eres. Tres factores: algo que <b>sabes</b> (contraseña), algo que <b>tienes</b> (token, celular) y algo que <b>eres</b> (huella).</li><li><b>Autorización:</b> decidir qué puedes hacer una vez identificado.</li><li><b>Matriz de acceso:</b> tabla con usuarios en las filas, recursos en las columnas y permisos en las celdas.</li><li><b>Lista de control de acceso (ACL):</b> por cada archivo, la lista de quién puede hacer qué.</li><li><b>Principio de mínimo privilegio:</b> dar a cada quien solo los permisos que necesita.</li></ul>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Autenticaci%C3%B3n" target="_blank" rel="noopener">Autenticación</a> · <a href="https://es.wikipedia.org/wiki/Control_de_acceso" target="_blank" rel="noopener">Control de acceso</a> (Wikipedia)</p></article>
+<article class="nt p2"><h4><span class="st" title="Probable">★★</span> Amenazas y defensas</h4>
+<div class="scroll"><table><thead><tr><th>Amenaza</th><th>Qué hace</th></tr></thead><tbody><tr><td>Virus</td><td>Se pega a otros programas y se copia</td></tr><tr><td>Gusano</td><td>Se propaga solo por la red</td></tr><tr><td>Troyano</td><td>Se disfraza de programa útil</td></tr><tr><td>Ransomware</td><td>Cifra los archivos y pide rescate</td></tr><tr><td>Phishing</td><td>Engaña para robar contraseñas</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Defensa</th><th>Para qué</th></tr></thead><tbody><tr><td>Cifrado</td><td>Hace ilegibles los datos sin la clave. Simétrico: una sola clave. Asimétrico: clave pública y clave privada</td></tr><tr><td>Cortafuegos</td><td>Filtra el tráfico de red</td></tr><tr><td>Antivirus</td><td>Detecta y elimina malware</td></tr><tr><td>Respaldos</td><td>Recuperar los datos después de un fallo o ataque</td></tr><tr><td>Actualizaciones</td><td>Corrigen vulnerabilidades</td></tr></tbody></table></div>
+<p class="wk">Con imágenes y más detalle: <a href="https://es.wikipedia.org/wiki/Malware" target="_blank" rel="noopener">Malware</a> · <a href="https://es.wikipedia.org/wiki/Criptograf%C3%ADa" target="_blank" rel="noopener">Criptografía</a> · <a href="https://es.wikipedia.org/wiki/Cortafuegos_%28inform%C3%A1tica%29" target="_blank" rel="noopener">Cortafuegos (informática)</a> (Wikipedia)</p></article>
+</section>
+</div>
+<p class="ap-end"><a href="#apuntes" id="ap-top">Volver arriba</a></p>
+</section>
+
 <footer>
   <p>Hecha el 3 de diciembre de 2026 con la convocatoria 22340 y con las preguntas que recordaste de los dos exámenes anteriores. Las respuestas son modelo de estudio; la redacción real del jurado puede variar.</p>
 </footer>
@@ -723,6 +1637,30 @@ cliente.close()</code></pre>
     if(d.dataset.date===today){d.classList.add('today');}
     else if(d.dataset.date<today){d.classList.add('past');}
   });
+
+  /* ===== Dos pantallas: ruta y apuntes ===== */
+  var MATS=["fp", "poo", "bd", "mn", "so"];
+  var onlyBtn=document.getElementById('ap-only');
+  document.querySelectorAll('.ap-unit').forEach(function(u){ if(!u.querySelector('.nt.p3'))u.classList.add('no3'); });
+  function setOnly(on){document.body.classList.toggle('ap-only3',on);onlyBtn.setAttribute('aria-pressed',on?'true':'false');onlyBtn.textContent=on?'Ver todo':'Ver solo \u2605\u2605\u2605';set('ruta7-only3',on?'1':'0');}
+  onlyBtn.addEventListener('click',function(){setOnly(!document.body.classList.contains('ap-only3'));});
+  setOnly(get('ruta7-only3')==='1');
+  function route(first){
+    var h=location.hash.slice(1), ap=(h==='apuntes'||h.indexOf('ap-')===0);
+    document.body.classList.toggle('v-apuntes',ap);
+    document.querySelectorAll('.views a').forEach(function(a){a.classList.toggle('on',(a.dataset.v==='apuntes')===ap);});
+    if(!ap)return;
+    var m=h.indexOf('ap-')===0?h.split('-')[1]:(get('ruta7-mat')||MATS[0]);
+    if(MATS.indexOf(m)<0)m=MATS[0];
+    set('ruta7-mat',m);
+    document.querySelectorAll('.ap-mat').forEach(function(d){d.classList.toggle('on',d.dataset.m===m);});
+    document.querySelectorAll('.ap-chips a').forEach(function(a){a.classList.toggle('on',a.dataset.m===m);});
+    var t=(h.split('-').length>2)?document.getElementById(h):null;
+    if(t){t.scrollIntoView();}
+    else if(!first||h){var top=document.getElementById(h==='apuntes'?'apuntes':'ap-'+m); if(top&&h!=='apuntes')window.scrollTo(0,document.querySelector('.ap-bar').offsetTop-4), (function(){var c=document.querySelector('.ap-chips a.on'); if(c)c.scrollIntoView({block:'nearest',inline:'center'});})(); else if(top)window.scrollTo(0,0);}
+  }
+  window.addEventListener('hashchange',function(){route(false);});
+  route(true);
 })();
 </script>
 </body>
