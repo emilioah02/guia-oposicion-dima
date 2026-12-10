@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#c8102e">
+<title>6 exámenes resueltos · DIMA</title>
+<style>
+:root{
+  --bg:#f6f6f8; --surface:#ffffff; --surface2:#f1f1f4; --line:#e2e2e8;
+  --ink:#17171b; --muted:#5b5d66;
+  --accent:#c8102e; --accent-ink:#ffffff; --accent-soft:#fde9ec;
+  --warn:#8a5200; --warn-soft:#fbecd0;
+  --ok:#1f6b3f; --ok-soft:#dcefe2;
+  --mark:#fff1a8; --mark-ink:#17171b;
+  --code-bg:#1d1f25; --code-ink:#e7e9ef;
+  --font-body:'Segoe UI',system-ui,-apple-system,sans-serif;
+  --font-mono:Consolas,'SF Mono','Courier New',monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f161d; --surface:#17212b; --surface2:#1f2c38; --line:#2d3c4a;
+    --ink:#e4ebf1; --muted:#9aabba;
+    --accent:#6cc5d2; --accent-ink:#082026; --accent-soft:#173940;
+    --warn:#f0bd6a; --warn-soft:#3a2c12;
+    --ok:#7fcf9c; --ok-soft:#173424;
+    --mark:#5a4a00; --mark-ink:#fff3b8;
+    --code-bg:#0a1117; --code-ink:#d3dee8;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+.wrap{max-width:46rem;margin:0 auto;padding:0 16px 64px}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+h1{font-size:2rem;font-weight:800}
+h2{font-size:1.45rem;font-weight:800;margin:44px 0 6px;padding-top:12px;border-top:3px solid var(--ink)}
+h2+p.sub{color:var(--muted);margin-bottom:14px}
+p,ul,ol{margin-bottom:10px}
+ul,ol{padding-left:1.3rem}
+li{margin-bottom:4px}
+a{color:var(--accent)}
+code{font-family:var(--font-mono);font-size:.9em;background:var(--surface2);padding:1px 5px;border-radius:4px}
+.muted{color:var(--muted)}
+header.top{border-top:6px solid var(--accent);margin:0 -16px;padding:22px 16px 8px}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.lede{font-size:1.05rem;color:var(--muted);margin-top:10px}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+nav.jump a,button.tg{font:inherit;font-size:.9rem;font-weight:500;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer}
+button.tg{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.note{border-left:4px solid var(--warn);background:var(--warn-soft);padding:12px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note>*:last-child{margin-bottom:0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+summary{cursor:pointer;padding:12px 14px;font-weight:600}
+details[open] summary{border-bottom:1px solid var(--line)}
+.dbody{padding:12px 14px}
+.dbody>*:last-child{margin-bottom:0}
+.qn{font-family:var(--font-mono);color:var(--accent);margin-right:6px}
+.tag{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 8px;background:var(--surface2);color:var(--muted);margin-left:6px;white-space:nowrap}
+.kw{background:var(--accent-soft);border-radius:8px;padding:8px 11px;font-size:.95rem}
+mark{background:var(--mark);color:var(--mark-ink);padding:0 4px;border-radius:4px;font-weight:600}
+.scroll{overflow-x:auto;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+th{background:var(--surface2);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+pre{background:var(--code-bg);color:var(--code-ink);font-family:var(--font-mono);font-size:.82rem;line-height:1.5;padding:12px;border-radius:10px;overflow-x:auto;margin-bottom:10px}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.f{font-family:var(--font-mono);background:var(--surface2);border-radius:6px;padding:6px 10px;display:block;margin-bottom:10px;overflow-x:auto;white-space:nowrap}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+@media (max-width:600px){body{font-size:17px}h1{font-size:1.7rem}summary{padding:14px}pre{font-size:.78rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">Convocatoria 22340 · Técnico Académico DIMA · escrito</p>
+  <h1>6 exámenes resueltos</h1>
+  <p class="lede">61 preguntas de desarrollo con respuesta modelo, al nivel del examen de septiembre y con las variantes más probables. Cada respuesta termina con sus <mark>palabras clave</mark>: si en el examen recuerdas solo esas, ya puedes escribir una respuesta que puntúa.</p>
+  <nav class="jump" aria-label="Exámenes">
+    <a href="#e1">Examen 1</a><a href="#e2">Examen 2</a><a href="#e3">Examen 3</a>
+    <a href="#e4">Examen 4</a><a href="#e5">Examen 5</a><a href="#e6">Examen 6</a>
+    <a href="#formulas">Fórmulas</a><a href="ruta.html#reales">Las 7 preguntas reales</a><a href="jurado.html">Temario y jurado</a>
+    <button class="tg" id="tg" type="button">Ocultar respuestas</button>
+  </nav>
+</header>
+
+<div class="note">
+  <p><b>Lo que esta página puede y no puede hacer.</b> Nadie puede garantizar qué preguntará el jurado; estas preguntas son una predicción hecha con el temario oficial y con lo que salió en agosto y septiembre, no preguntas filtradas. Lo que sí hacen: cubren las cinco materias completas, de modo que casi cualquier pregunta caerá cerca de algo que ya leíste aquí.</p>
+</div>
+<div class="note ok">
+  <p><b>Cómo usarla con un solo día.</b></p>
+  <ol>
+    <li><b>Examen 1 completo</b>: es el espejo del examen de septiembre (mismos temas, otros números).</li>
+    <li>De los exámenes 2 a 6, primero las preguntas marcadas <span class="tag">cálculo</span>: hazlas a mano con la calculadora. Son las que no se pueden improvisar.</li>
+    <li>Del resto, lee solo la línea de <mark>palabras clave</mark> y di la respuesta en voz alta.</li>
+  </ol>
+  <p><b>Calculadora:</b> en problemas con sen, cos o e<sup>x</sup> ponla en <b>radianes</b>. Trabaja con 6 decimales y redondea solo al final.</p>
+</div>
+
+<!-- ================================================================ EXAMEN 1 -->
+<h2 id="e1">Examen 1 · Espejo de septiembre</h2>
+<p class="sub">Los mismos siete temas que ya salieron, con otros datos, más tres que los acompañan.</p>
+
+<details open><summary><span class="qn">1.1</span>¿Qué diferencia hay entre <code>while</code>, <code>do-while</code> y <code>for</code>? ¿Cuántas veces escribe cada fragmento?<span class="tag">FP</span></summary><div class="dbody">
+<pre><code>// Fragmento A                 // Fragmento B
+i &lt;- 5                         i &lt;- 5
+Mientras i &lt; 5 Hacer           Hacer
+    Escribir(i)                    Escribir(i)
+    i &lt;- i + 1                     i &lt;- i + 1
+FinMientras                    Mientras (i &lt; 5)</code></pre>
+<ul>
+<li><b>while (Mientras):</b> evalúa la condición <b>antes</b> de entrar. Puede ejecutarse <b>cero veces</b>. Fragmento A: 5 &lt; 5 es falso → no escribe nada.</li>
+<li><b>do-while (Hacer…Mientras / Repetir):</b> ejecuta el cuerpo y evalúa la condición <b>al final</b>. Se ejecuta <b>al menos una vez</b>. Fragmento B: escribe <b>5</b> una vez y luego sale.</li>
+<li><b>for (Para):</b> ciclo <b>controlado por contador</b>; se usa cuando se conoce de antemano el número de repeticiones. Reúne inicialización, condición e incremento.</li>
+</ul>
+<p>Python no tiene do-while; se imita con <code>while True:</code> y un <code>break</code> al final.</p>
+<p class="kw"><mark>while = pre-condición, 0 o más veces</mark> · <mark>do-while = post-condición, 1 o más veces</mark> · <mark>for = número conocido de vueltas</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">1.2</span>¿Cuántas veces se escribe x en cada caso?<span class="tag">FP</span><span class="tag">cálculo</span></summary><div class="dbody">
+<pre><code>// Caso A                              // Caso B
+Para i &lt;- 1 Hasta 3 Hacer              Para i &lt;- 1 Hasta 2 Hacer
+  Para j &lt;- 1 Hasta 5 Con Paso 2         Para j &lt;- 1 Hasta 3 Hacer
+    Escribir(x)                            Para k &lt;- 1 Hasta 4 Hacer
+  FinPara                                    Escribir(x)
+FinPara                                FinPara FinPara FinPara</code></pre>
+<p><b>Caso A:</b> j toma los valores 1, 3, 5 → 3 vueltas. Total = 3 × 3 = <b>9 veces</b>.</p>
+<p><b>Caso B:</b> 2 × 3 × 4 = <b>24 veces</b>.</p>
+<p>Fórmula de vueltas de un ciclo Para: <code>(fin − inicio) / paso + 1</code> (división entera). Si los ciclos son independientes, las vueltas se <b>multiplican</b>. Si el interno depende del externo (j desde i, o j hasta i), se <b>suman</b> fila por fila.</p>
+<p class="kw"><mark>ciclos independientes → multiplicar</mark> · <mark>ciclo dependiente → tabla y sumar</mark> · <mark>(fin − inicio)/paso + 1</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">1.3</span>Aplica Newton-Raphson a f(x) = x³ − 2x − 5 con x₀ = 2. Haz tres iteraciones.<span class="tag">MN</span><span class="tag">cálculo</span></summary><div class="dbody">
+<span class="f">x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>) / f′(x<sub>n</sub>) &nbsp;&nbsp; f′(x) = 3x² − 2</span>
+<div class="scroll"><table>
+<thead><tr><th class="n">n</th><th class="n">x<sub>n</sub></th><th class="n">f(x<sub>n</sub>)</th><th class="n">f′(x<sub>n</sub>)</th><th class="n">x<sub>n+1</sub></th><th class="n">Error rel. %</th></tr></thead>
+<tbody>
+<tr><td class="n">0</td><td class="n">2</td><td class="n">−1</td><td class="n">10</td><td class="n">2.1</td><td class="n">4.76</td></tr>
+<tr><td class="n">1</td><td class="n">2.1</td><td class="n">0.061</td><td class="n">11.23</td><td class="n">2.094568</td><td class="n">0.259</td></tr>
+<tr><td class="n">2</td><td class="n">2.094568</td><td class="n">0.000186</td><td class="n">11.161647</td><td class="n">2.094551</td><td class="n">0.0008</td></tr>
+</tbody></table></div>
+<p><b>Raíz ≈ 2.0946.</b> Error relativo = |x<sub>nuevo</sub> − x<sub>anterior</sub>| / |x<sub>nuevo</sub>| × 100.</p>
+<p><b>La de septiembre</b> (f = x³ − 4x − 1, x₀ = 2, f′ = 3x² − 4): 2 → 2.125 → 2.114975 → <b>2.114908</b>.</p>
+<p>Qué decir además: es un método <b>abierto</b> (un solo valor inicial), usa la <b>recta tangente</b>, tiene <b>convergencia cuadrática</b> y <b>falla si f′(x) = 0</b> o si x₀ está lejos de la raíz.</p>
+<p class="kw"><mark>tangente</mark> · <mark>método abierto</mark> · <mark>convergencia cuadrática</mark> · <mark>falla si f′ = 0</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">1.4</span>Algoritmo del banquero: obtén la matriz de necesidad y di si el estado es seguro.<span class="tag">SO</span><span class="tag">cálculo</span></summary><div class="dbody">
+<p>Recursos A, B, C. Disponible = (2, 1, 1).</p>
+<div class="scroll"><table>
+<thead><tr><th>Proceso</th><th>Asignado</th><th>Máximo</th><th>Necesidad = Máx − Asig</th></tr></thead>
+<tbody>
+<tr><td>P0</td><td>1 0 1</td><td>3 2 2</td><td><b>2 2 1</b></td></tr>
+<tr><td>P1</td><td>2 1 0</td><td>4 2 1</td><td><b>2 1 1</b></td></tr>
+<tr><td>P2</td><td>1 1 1</td><td>2 3 3</td><td><b>1 2 2</b></td></tr>
+<tr><td>P3</td><td>0 2 1</td><td>1 3 2</td><td><b>1 1 1</b></td></tr>
+</tbody></table></div>
+<p><b>Procedimiento:</b> busca un proceso cuya Necesidad ≤ Disponible; se supone que termina y <b>devuelve lo que tenía asignado</b> (Disponible = Disponible + Asignado). Repite.</p>
+<div class="scroll"><table>
+<thead><tr><th>Paso</th><th>Disponible</th><th>¿Quién cabe?</th><th>Nuevo disponible</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2 1 1</td><td>P1 (2 1 1 ≤ 2 1 1)</td><td>2 1 1 + 2 1 0 = <b>4 2 1</b></td></tr>
+<tr><td>2</td><td>4 2 1</td><td>P3 (1 1 1)</td><td>4 2 1 + 0 2 1 = <b>4 4 2</b></td></tr>
+<tr><td>3</td><td>4 4 2</td><td>P0 (2 2 1)</td><td>4 4 2 + 1 0 1 = <b>5 4 3</b></td></tr>
+<tr><td>4</td><td>5 4 3</td><td>P2 (1 2 2)</td><td>5 4 3 + 1 1 1 = <b>6 5 4</b></td></tr>
+</tbody></table></div>
+<p><b>Estado seguro.</b> Secuencia segura: <b>P1 → P3 → P0 → P2</b> (no es única: P1 → P0 → P3 → P2 también sirve). Vector final 6 5 4 = total de recursos del sistema, que sirve de comprobación.</p>
+<p class="kw"><mark>Necesidad = Máximo − Asignado</mark> · <mark>Necesidad ≤ Disponible</mark> · <mark>Disponible += Asignado</mark> · <mark>secuencia segura</mark> · <mark>evita el interbloqueo (Dijkstra)</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">1.5</span>¿Qué es la vtable y qué es el vptr? ¿Cuándo se crean?<span class="tag">POO</span></summary><div class="dbody">
+<p>La <b>vtable</b> (tabla de métodos virtuales) es una tabla de <b>punteros a funciones</b> que el compilador crea <b>una por cada clase</b> que tenga al menos un método virtual. Cada entrada apunta a la versión del método que le corresponde a esa clase.</p>
+<p>El <b>vptr</b> es un puntero oculto que tiene <b>cada objeto</b> y que apunta a la vtable de su clase; se inicializa en el constructor.</p>
+<p><b>Llamada a un método virtual:</b> objeto → vptr → vtable → posición del método → se ejecuta esa función. Eso es el <b>enlace dinámico</b> (se decide en tiempo de ejecución).</p>
+<ul>
+<li>Si la clase hija <b>sobrescribe</b> el método, su vtable apunta a la versión nueva; si no, a la heredada.</li>
+<li>Costo: un puntero extra por objeto y una indirección por llamada.</li>
+<li>El <b>destructor debe ser virtual</b> en una clase base para que al destruir por puntero base se llame el de la hija.</li>
+</ul>
+<p class="kw"><mark>tabla de punteros a funciones</mark> · <mark>una por clase</mark> · <mark>vptr por objeto</mark> · <mark>enlace dinámico / tiempo de ejecución</mark> · <mark>virtual</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">1.6</span>Explica formalmente el polimorfismo y cómo lo resuelve una tabla dinámica (despacho dinámico).<span class="tag">POO</span></summary><div class="dbody">
+<p><b>Polimorfismo:</b> un mismo mensaje (misma firma de método) produce comportamientos distintos según el <b>tipo real</b> del objeto que lo recibe.</p>
+<p><b>Formalización:</b> si S es subtipo de T (S &lt;: T), una variable de tipo T puede referir a un objeto de tipo S (principio de sustitución de Liskov). La variable tiene un <b>tipo estático</b> (el declarado, T) y un <b>tipo dinámico</b> (el real, S). La llamada <code>x.m()</code> se resuelve con el tipo dinámico.</p>
+<p><b>Con la tabla:</b> cada clase tiene su tabla; <code>x.m()</code> se traduce a <code>x.vptr[índice de m]()</code>. El índice es fijo y se conoce al compilar; el contenido de la casilla depende de la clase real.</p>
+<div class="scroll"><table>
+<thead><tr><th>Tabla de</th><th>[0] area()</th><th>[1] nombre()</th></tr></thead>
+<tbody>
+<tr><td>Figura</td><td>Figura::area</td><td>Figura::nombre</td></tr>
+<tr><td>Circulo</td><td><b>Circulo::area</b></td><td>Figura::nombre (heredado)</td></tr>
+<tr><td>Cuadro</td><td><b>Cuadro::area</b></td><td><b>Cuadro::nombre</b></td></tr>
+</tbody></table></div>
+<p><b>Tipos:</b> polimorfismo <b>estático</b> (sobrecarga, se resuelve al compilar, enlace temprano) y <b>dinámico</b> (sobrescritura, se resuelve al ejecutar, enlace tardío).</p>
+<p class="kw"><mark>mismo mensaje, distinta respuesta</mark> · <mark>tipo estático vs tipo dinámico</mark> · <mark>enlace tardío</mark> · <mark>sustitución de Liskov</mark> · <mark>sobrecarga ≠ sobrescritura</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">1.7</span>¿Qué hacen ON DELETE CASCADE, SET NULL, RESTRICT, NO ACTION y SET DEFAULT? ¿Y ON UPDATE?<span class="tag">BD</span></summary><div class="dbody">
+<p>Son <b>acciones referenciales</b>: dicen qué pasa con las filas hijas (las que tienen la llave foránea) cuando se borra la fila padre.</p>
+<div class="scroll"><table>
+<thead><tr><th>Opción</th><th>Al borrar el padre…</th></tr></thead>
+<tbody>
+<tr><td><b>CASCADE</b></td><td>se borran también las filas hijas.</td></tr>
+<tr><td><b>SET NULL</b></td><td>la llave foránea de las hijas queda en NULL (la columna debe admitir NULL).</td></tr>
+<tr><td><b>RESTRICT</b></td><td>se <b>rechaza</b> el borrado si hay hijas.</td></tr>
+<tr><td><b>NO ACTION</b></td><td>igual que RESTRICT, pero la revisión se hace al final de la sentencia. Es el valor por omisión.</td></tr>
+<tr><td><b>SET DEFAULT</b></td><td>la llave foránea toma su valor por defecto.</td></tr>
+</tbody></table></div>
+<p><b>ON UPDATE</b> acepta las mismas opciones y se dispara cuando cambia el valor de la llave primaria del padre (CASCADE propaga el valor nuevo).</p>
+<pre><code>CREATE TABLE parcela (
+  id INT PRIMARY KEY,
+  id_cultivo INT,
+  FOREIGN KEY (id_cultivo) REFERENCES cultivo(id)
+    ON DELETE SET NULL ON UPDATE CASCADE
+);</code></pre>
+<p class="kw"><mark>integridad referencial</mark> · <mark>CASCADE = borra hijas</mark> · <mark>SET NULL = deja huérfanas con NULL</mark> · <mark>RESTRICT = impide</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">1.8</span>Define llave primaria, llave foránea, llave candidata e integridad referencial.<span class="tag">BD</span></summary><div class="dbody">
+<ul>
+<li><b>Llave primaria (PK):</b> columna o conjunto de columnas que identifica <b>de forma única</b> cada fila. No admite NULL ni repetidos. Solo una por tabla.</li>
+<li><b>Llave candidata:</b> cualquier columna que podría ser la primaria (única y mínima). Las que no se eligen son <b>alternas</b>.</li>
+<li><b>Llave foránea (FK):</b> columna que <b>apunta a la llave primaria de otra tabla</b>; así se relacionan las tablas.</li>
+<li><b>Integridad referencial:</b> todo valor de una FK debe existir como PK en la tabla padre (o ser NULL). No puede haber hijas huérfanas.</li>
+<li><b>Integridad de entidad:</b> la PK nunca es NULL.</li>
+</ul>
+<p class="kw"><mark>PK = única y no nula</mark> · <mark>FK = referencia a la PK de otra tabla</mark> · <mark>sin huérfanos</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">1.9</span>Menciona las partes del hardware, del software y de un sistema de cómputo.<span class="tag">FP</span></summary><div class="dbody">
+<p><b>Hardware</b> (lo físico), según la arquitectura de <b>Von Neumann</b>:</p>
+<ul>
+<li><b>CPU:</b> unidad de control (UC) + unidad aritmético-lógica (ALU) + registros.</li>
+<li><b>Memoria principal:</b> RAM (volátil) y ROM.</li>
+<li><b>Almacenamiento secundario:</b> disco duro, SSD.</li>
+<li><b>Dispositivos de entrada/salida</b> y <b>buses</b> (datos, direcciones, control).</li>
+</ul>
+<p><b>Software</b> (lo lógico):</p>
+<ul>
+<li><b>De sistema:</b> sistema operativo, controladores, utilerías.</li>
+<li><b>De programación:</b> compiladores, intérpretes, editores, depuradores.</li>
+<li><b>De aplicación:</b> procesador de textos, navegador, programas a la medida.</li>
+</ul>
+<p><b>Sistema de cómputo / de información:</b> hardware + software + <b>datos</b> + <b>usuarios (personas)</b> + <b>procedimientos</b> (y redes). Como sistema: <b>entrada → proceso → salida</b>, con retroalimentación.</p>
+<p class="kw"><mark>Von Neumann: CPU, memoria, E/S, buses</mark> · <mark>software de sistema, programación y aplicación</mark> · <mark>hardware + software + datos + personas + procedimientos</mark> · <mark>entrada-proceso-salida</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">1.10</span>Dibuja y explica los estados de un proceso.<span class="tag">SO</span></summary><div class="dbody">
+<p><b>Proceso:</b> programa en ejecución. Sus cinco estados:</p>
+<pre><code>Nuevo → Listo ⇄ En ejecución → Terminado
+          ↑           |
+          └ Bloqueado ←┘</code></pre>
+<ul>
+<li><b>Nuevo:</b> se está creando.</li>
+<li><b>Listo:</b> tiene todo menos la CPU; espera en la cola de listos.</li>
+<li><b>En ejecución:</b> tiene la CPU.</li>
+<li><b>Bloqueado (en espera):</b> espera un evento, por ejemplo una E/S.</li>
+<li><b>Terminado.</b></li>
+</ul>
+<p><b>Transiciones:</b> Listo → Ejecución (lo elige el <b>planificador / despachador</b>); Ejecución → Listo (se acabó su <b>quantum</b> o lo desalojan); Ejecución → Bloqueado (pide E/S); Bloqueado → Listo (terminó la E/S). <b>Nunca</b> pasa de Bloqueado directo a Ejecución.</p>
+<p>La información de cada proceso se guarda en su <b>PCB</b> (bloque de control de proceso): identificador, estado, contador de programa, registros, memoria, archivos abiertos.</p>
+<p class="kw"><mark>nuevo, listo, ejecución, bloqueado, terminado</mark> · <mark>planificador</mark> · <mark>quantum</mark> · <mark>PCB</mark></p>
+</div></details>
+
+<!-- ================================================================ EXAMEN 2 -->
+<h2 id="e2">Examen 2 · Trazas, bisección y planificación</h2>
+<p class="sub">Variantes con cálculo de los mismos bloques.</p>
+
+<details open><summary><span class="qn">2.1</span>Prueba de escritorio: ¿qué escribe el algoritmo?<span class="tag">FP</span><span class="tag">cálculo</span></summary><div class="dbody">
+<pre><code>x &lt;- 10
+c &lt;- 0
+Mientras x &gt; 1 Hacer
+    Si x MOD 2 = 0 Entonces
+        x &lt;- x / 2
+    SiNo
+        x &lt;- x + 1
+    FinSi
+    c &lt;- c + 1
+FinMientras
+Escribir(x, c)</code></pre>
+<div class="scroll"><table>
+<thead><tr><th class="n">Vuelta</th><th class="n">x al entrar</th><th>¿Par?</th><th class="n">x nuevo</th><th class="n">c</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td class="n">10</td><td>sí</td><td class="n">5</td><td class="n">1</td></tr>
+<tr><td class="n">2</td><td class="n">5</td><td>no</td><td class="n">6</td><td class="n">2</td></tr>
+<tr><td class="n">3</td><td class="n">6</td><td>sí</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td class="n">4</td><td class="n">3</td><td>no</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td class="n">5</td><td class="n">4</td><td>sí</td><td class="n">2</td><td class="n">5</td></tr>
+<tr><td class="n">6</td><td class="n">2</td><td>sí</td><td class="n">1</td><td class="n">6</td></tr>
+</tbody></table></div>
+<p><b>Escribe 1 y 6.</b> <code>c</code> es un <b>contador</b> (aumenta de 1 en 1); <code>MOD</code> es el residuo de la división.</p>
+<p class="kw"><mark>prueba de escritorio = tabla de variables por vuelta</mark> · <mark>contador vs acumulador</mark> · <mark>MOD = residuo</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">2.2</span>¿Cuántas veces se escribe «*» y qué figura forma?<span class="tag">FP</span><span class="tag">cálculo</span></summary><div class="dbody">
+<pre><code>Para i &lt;- 1 Hasta 4 Hacer
+    Para j &lt;- 1 Hasta i Hacer
+        Escribir("*")
+    FinPara
+    SaltoDeLinea
+FinPara</code></pre>
+<p>El ciclo interno depende de <code>i</code>: 1 + 2 + 3 + 4 = <b>10 veces</b>. Fórmula: n(n + 1)/2 = 4 × 5 / 2 = 10. Forma un <b>triángulo</b>:</p>
+<pre><code>*
+**
+***
+****</code></pre>
+<p>En Python: <code>for i in range(1, 5):</code> y <code>for j in range(i):</code>. Recuerda que <code>range(1, 5)</code> llega a 4.</p>
+<p class="kw"><mark>ciclo dependiente → 1+2+…+n = n(n+1)/2</mark> · <mark>range no incluye el final</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">2.3</span>Bisección: encuentra la raíz de f(x) = x³ − x − 2 en [1, 2] con cuatro iteraciones.<span class="tag">MN</span><span class="tag">cálculo</span></summary><div class="dbody">
+<p><b>Condición:</b> f(1) = −2 y f(2) = 4 tienen <b>signos contrarios</b> → hay raíz (teorema de Bolzano).</p>
+<span class="f">c = (a + b) / 2 &nbsp;&nbsp; si f(a)·f(c) &lt; 0 → b = c ; si no → a = c</span>
+<div class="scroll"><table>
+<thead><tr><th class="n">n</th><th class="n">a</th><th class="n">b</th><th class="n">c</th><th class="n">f(c)</th><th>Nuevo intervalo</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td class="n">1</td><td class="n">2</td><td class="n">1.5</td><td class="n">−0.125</td><td>[1.5, 2]</td></tr>
+<tr><td class="n">2</td><td class="n">1.5</td><td class="n">2</td><td class="n">1.75</td><td class="n">1.609375</td><td>[1.5, 1.75]</td></tr>
+<tr><td class="n">3</td><td class="n">1.5</td><td class="n">1.75</td><td class="n">1.625</td><td class="n">0.666016</td><td>[1.5, 1.625]</td></tr>
+<tr><td class="n">4</td><td class="n">1.5</td><td class="n">1.625</td><td class="n">1.5625</td><td class="n">0.252197</td><td>[1.5, 1.5625]</td></tr>
+</tbody></table></div>
+<p><b>Aproximación: 1.5625</b> (la raíz real es 1.5214). Es un método <b>cerrado</b>: siempre converge, pero lento (<b>lineal</b>): el error se divide entre 2 en cada vuelta, error ≤ (b − a)/2ⁿ.</p>
+<p><b>Falsa posición</b> es igual pero cambia el punto: c = b − f(b)(a − b)/(f(a) − f(b)).</p>
+<p class="kw"><mark>cambio de signo (Bolzano)</mark> · <mark>punto medio</mark> · <mark>método cerrado, siempre converge</mark> · <mark>convergencia lineal</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">2.4</span>Define error absoluto, relativo, de redondeo y de truncamiento. Calcula con valor real 3.141593 y aproximado 3.14.<span class="tag">MN</span><span class="tag">cálculo</span></summary><div class="dbody">
+<ul>
+<li><b>Error absoluto:</b> |real − aproximado| = |3.141593 − 3.14| = <b>0.001593</b>.</li>
+<li><b>Error relativo:</b> absoluto / |real| = 0.001593 / 3.141593 = <b>0.000507</b> → <b>0.0507 %</b>.</li>
+<li><b>Error de redondeo:</b> la computadora guarda un número finito de dígitos.</li>
+<li><b>Error de truncamiento:</b> se corta un proceso infinito (una serie, un límite) y se usa una fórmula aproximada.</li>
+<li><b>Exactitud:</b> qué tan cerca del valor real. <b>Precisión:</b> qué tan cerca están los resultados entre sí.</li>
+</ul>
+<p>Cuando no se conoce el valor real se usa el <b>error aproximado</b>: |x<sub>nuevo</sub> − x<sub>anterior</sub>| / |x<sub>nuevo</sub>| × 100, y se detiene cuando es menor que la <b>tolerancia</b>.</p>
+<p class="kw"><mark>absoluto = |real − aprox|</mark> · <mark>relativo = absoluto / real</mark> · <mark>redondeo = dígitos finitos</mark> · <mark>truncamiento = cortar la serie</mark> · <mark>tolerancia</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">2.5</span>Planificación: calcula el tiempo de espera promedio con FCFS y con SJF.<span class="tag">SO</span><span class="tag">cálculo</span></summary><div class="dbody">
+<p>Todos llegan en t = 0. Ráfagas: P1 = 6, P2 = 8, P3 = 7, P4 = 3.</p>
+<p><b>FCFS</b> (primero en llegar, primero en atenderse): orden P1, P2, P3, P4.</p>
+<pre><code>| P1 | P2 | P3 | P4 |
+0    6    14   21   24</code></pre>
+<p>Esperas: 0, 6, 14, 21 → promedio = 41 / 4 = <b>10.25</b>.</p>
+<p><b>SJF</b> (primero el más corto): orden P4, P1, P3, P2.</p>
+<pre><code>| P4 | P1 | P3 | P2 |
+0    3    9    16   24</code></pre>
+<p>Esperas: P4 = 0, P1 = 3, P3 = 9, P2 = 16 → promedio = 28 / 4 = <b>7</b>.</p>
+<p>SJF da la <b>espera promedio mínima</b>, pero puede causar <b>inanición</b> de los procesos largos. FCFS sufre el <b>efecto convoy</b>. Tiempo de retorno = espera + ráfaga.</p>
+<p class="kw"><mark>FCFS = por orden de llegada, efecto convoy</mark> · <mark>SJF = el más corto, espera mínima, inanición</mark> · <mark>diagrama de Gantt</mark> · <mark>retorno = espera + ráfaga</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">2.6</span>¿Qué es un interbloqueo y cuáles son sus cuatro condiciones? ¿Cómo se trata?<span class="tag">SO</span></summary><div class="dbody">
+<p><b>Interbloqueo (deadlock):</b> un conjunto de procesos queda bloqueado para siempre porque cada uno espera un recurso que tiene otro del mismo conjunto.</p>
+<p><b>Condiciones de Coffman</b> (deben darse las cuatro a la vez):</p>
+<ol>
+<li><b>Exclusión mutua:</b> el recurso solo lo usa un proceso a la vez.</li>
+<li><b>Retención y espera:</b> un proceso retiene recursos mientras pide otros.</li>
+<li><b>No apropiación:</b> no se le puede quitar un recurso a la fuerza.</li>
+<li><b>Espera circular:</b> P1 espera a P2, P2 a P3… y el último a P1.</li>
+</ol>
+<p><b>Estrategias:</b> <b>prevención</b> (romper una de las cuatro condiciones), <b>evitación</b> (algoritmo del banquero: solo conceder si el estado sigue seguro), <b>detección y recuperación</b> (grafo de asignación, matar o desalojar procesos) e <b>ignorarlo</b> (algoritmo del avestruz).</p>
+<p class="kw"><mark>exclusión mutua</mark> · <mark>retención y espera</mark> · <mark>no apropiación</mark> · <mark>espera circular</mark> · <mark>prevenir, evitar (banquero), detectar, ignorar</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">2.7</span>Diferencia entre clase abstracta e interfaz.<span class="tag">POO</span></summary><div class="dbody">
+<div class="scroll"><table>
+<thead><tr><th></th><th>Clase abstracta</th><th>Interfaz</th></tr></thead>
+<tbody>
+<tr><td>Qué es</td><td>Clase que <b>no se puede instanciar</b>; sirve de molde.</td><td><b>Contrato</b>: lista de métodos que una clase se compromete a implementar.</td></tr>
+<tr><td>Métodos</td><td>Abstractos (sin cuerpo) y concretos (con cuerpo).</td><td>Solo firmas (sin cuerpo, en su forma clásica).</td></tr>
+<tr><td>Atributos</td><td>Sí puede tener.</td><td>Solo constantes.</td></tr>
+<tr><td>Herencia</td><td>Se hereda de una sola (Java).</td><td>Se pueden implementar varias.</td></tr>
+<tr><td>Relación</td><td>«es un»</td><td>«puede hacer»</td></tr>
+</tbody></table></div>
+<p>En C++ una clase abstracta es la que tiene al menos una <b>función virtual pura</b> (<code>= 0</code>). En Python se usa el módulo <code>abc</code> con <code>@abstractmethod</code>.</p>
+<p class="kw"><mark>abstracta = no se instancia, mezcla métodos con y sin cuerpo</mark> · <mark>interfaz = contrato</mark> · <mark>virtual pura</mark> · <mark>herencia múltiple de interfaces</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">2.8</span>¿Qué es el encapsulamiento y qué son los modificadores de acceso?<span class="tag">POO</span></summary><div class="dbody">
+<p><b>Encapsulamiento:</b> reunir datos y métodos en una clase y <b>ocultar el estado interno</b>, de modo que solo se modifique a través de métodos controlados (<b>getters y setters</b>). Protege la integridad del objeto.</p>
+<ul>
+<li><b>public:</b> accesible desde cualquier parte.</li>
+<li><b>protected:</b> accesible desde la clase y sus hijas.</li>
+<li><b>private:</b> accesible solo dentro de la clase.</li>
+</ul>
+<p>En Python es por convención: <code>_atributo</code> (protegido) y <code>__atributo</code> (privado, con cambio de nombre).</p>
+<p><b>Abstracción</b> no es lo mismo: es quedarse con lo esencial de un objeto e ignorar los detalles. La abstracción decide <i>qué</i> mostrar; el encapsulamiento <i>cómo</i> esconder.</p>
+<p class="kw"><mark>ocultar el estado</mark> · <mark>public, protected, private</mark> · <mark>getters y setters</mark> · <mark>abstracción = lo esencial</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">2.9</span>Explica la normalización hasta la tercera forma normal.<span class="tag">BD</span></summary><div class="dbody">
+<p><b>Normalizar:</b> organizar las tablas para eliminar <b>redundancia</b> y evitar <b>anomalías</b> de inserción, actualización y borrado.</p>
+<ul>
+<li><b>1FN:</b> valores <b>atómicos</b> (un dato por celda), sin grupos repetidos, con llave primaria.</li>
+<li><b>2FN:</b> está en 1FN y no hay <b>dependencias parciales</b>: todo atributo depende de <b>toda</b> la llave (importa cuando la llave es compuesta).</li>
+<li><b>3FN:</b> está en 2FN y no hay <b>dependencias transitivas</b>: ningún atributo no llave depende de otro atributo no llave.</li>
+</ul>
+<p><b>Ejemplo.</b> <code>Venta(id_venta, id_producto, nombre_producto, cantidad, id_cliente, ciudad_cliente)</code> con llave (id_venta, id_producto):</p>
+<ul>
+<li><code>nombre_producto</code> depende solo de <code>id_producto</code> → dependencia parcial → se va a <code>Producto(id_producto, nombre)</code> (2FN).</li>
+<li><code>ciudad_cliente</code> depende de <code>id_cliente</code>, que no es llave → transitiva → se va a <code>Cliente(id_cliente, ciudad)</code> (3FN).</li>
+</ul>
+<p class="kw"><mark>1FN atómico</mark> · <mark>2FN sin dependencias parciales</mark> · <mark>3FN sin dependencias transitivas</mark> · <mark>redundancia y anomalías</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">2.10</span>Escribe la consulta: número de parcelas por cultivo, solo los cultivos con más de 2 parcelas, de mayor a menor.<span class="tag">BD</span></summary><div class="dbody">
+<p>Tablas: <code>cultivo(id, nombre)</code> y <code>parcela(id, hectareas, id_cultivo)</code>.</p>
+<pre><code>SELECT c.nombre, COUNT(p.id) AS total
+FROM cultivo c
+INNER JOIN parcela p ON p.id_cultivo = c.id
+GROUP BY c.nombre
+HAVING COUNT(p.id) &gt; 2
+ORDER BY total DESC;</code></pre>
+<p><b>Orden en que se escribe:</b> SELECT · FROM · JOIN · WHERE · GROUP BY · HAVING · ORDER BY.</p>
+<ul>
+<li><b>WHERE</b> filtra <b>filas</b> antes de agrupar; <b>HAVING</b> filtra <b>grupos</b> después de agrupar.</li>
+<li>Funciones de agregado: <code>COUNT, SUM, AVG, MAX, MIN</code>.</li>
+</ul>
+<p class="kw"><mark>JOIN … ON fk = pk</mark> · <mark>GROUP BY + agregado</mark> · <mark>WHERE filas, HAVING grupos</mark> · <mark>ORDER BY … DESC</mark></p>
+</div></details>
+
+<!-- ================================================================ EXAMEN 3 -->
+<h2 id="e3">Examen 3 · Secante, integración y solicitud al banquero</h2>
+<p class="sub">Lo que sigue en dificultad si el jurado vuelve a subir el nivel.</p>
+
+<details open><summary><span class="qn">3.1</span>¿Qué es la recursividad? Traza factorial(4).<span class="tag">FP</span><span class="tag">cálculo</span></summary><div class="dbody">
+<pre><code>def factorial(n):
+    if n == 0:          # caso base
+        return 1
+    return n * factorial(n - 1)   # caso recursivo</code></pre>
+<p><b>Recursividad:</b> una función que <b>se llama a sí misma</b>. Necesita un <b>caso base</b> (que detiene) y un <b>caso recursivo</b> (que se acerca al caso base).</p>
+<p>factorial(4) = 4 × factorial(3) = 4 × 3 × factorial(2) = 4 × 3 × 2 × factorial(1) = 4 × 3 × 2 × 1 × factorial(0) = 4 × 3 × 2 × 1 × 1 = <b>24</b>. Son <b>5 llamadas</b> (n = 4, 3, 2, 1, 0).</p>
+<p>Cada llamada se guarda en la <b>pila de llamadas</b>; sin caso base hay <b>desbordamiento de pila</b>. Todo algoritmo recursivo se puede escribir de forma iterativa.</p>
+<p class="kw"><mark>se llama a sí misma</mark> · <mark>caso base</mark> · <mark>pila de llamadas</mark> · <mark>desbordamiento de pila</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">3.2</span>Paso de parámetros por valor y por referencia; variables locales y globales. ¿Qué imprime?<span class="tag">FP</span></summary><div class="dbody">
+<pre><code>def cambia(n, lista):
+    n = n + 1
+    lista.append(4)
+
+a = 10
+b = [1, 2, 3]
+cambia(a, b)
+print(a, b)</code></pre>
+<p><b>Imprime:</b> <code>10 [1, 2, 3, 4]</code>.</p>
+<ul>
+<li><b>Por valor:</b> la función recibe una <b>copia</b>; el original no cambia (lo que pasa con <code>a</code>).</li>
+<li><b>Por referencia:</b> la función recibe la <b>dirección</b> del dato; los cambios se ven afuera (lo que pasa con <code>b</code>).</li>
+<li>En Python los tipos <b>inmutables</b> (int, float, str, tuple) se comportan como por valor y los <b>mutables</b> (list, dict) como por referencia.</li>
+<li><b>Variable local:</b> existe solo dentro de la función. <b>Global:</b> se declara fuera y vive todo el programa. <b>Parámetro</b> es el nombre en la definición; <b>argumento</b> es el valor que se envía.</li>
+</ul>
+<p class="kw"><mark>valor = copia</mark> · <mark>referencia = dirección</mark> · <mark>mutable vs inmutable</mark> · <mark>local vs global (alcance)</mark> · <mark>parámetro vs argumento</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">3.3</span>Método de la secante para f(x) = x³ − 4x − 1 con x₀ = 2 y x₁ = 3. Tres iteraciones.<span class="tag">MN</span><span class="tag">cálculo</span></summary><div class="dbody">
+<span class="f">x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>)·(x<sub>n</sub> − x<sub>n−1</sub>) / (f(x<sub>n</sub>) − f(x<sub>n−1</sub>))</span>
+<div class="scroll"><table>
+<thead><tr><th class="n">x<sub>n−1</sub></th><th class="n">x<sub>n</sub></th><th class="n">f(x<sub>n−1</sub>)</th><th class="n">f(x<sub>n</sub>)</th><th class="n">x<sub>n+1</sub></th></tr></thead>
+<tbody>
+<tr><td class="n">2</td><td class="n">3</td><td class="n">−1</td><td class="n">14</td><td class="n">2.066667</td></tr>
+<tr><td class="n">3</td><td class="n">2.066667</td><td class="n">14</td><td class="n">−0.439704</td><td class="n">2.095088</td></tr>
+<tr><td class="n">2.066667</td><td class="n">2.095088</td><td class="n">−0.439704</td><td class="n">−0.184189</td><td class="n">2.115575</td></tr>
+</tbody></table></div>
+<p><b>Raíz ≈ 2.1156</b> (la exacta es 2.114908). La secante es Newton <b>sin derivada</b>: la sustituye por la pendiente entre dos puntos. Necesita <b>dos valores iniciales</b>, es un método abierto y su convergencia es <b>superlineal</b> (orden 1.618).</p>
+<p class="kw"><mark>dos puntos iniciales</mark> · <mark>no usa derivada</mark> · <mark>recta secante</mark> · <mark>convergencia superlineal</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">3.4</span>Calcula ∫₀¹ 1/(1 + x²) dx con trapecio y con Simpson 1/3, usando n = 4.<span class="tag">MN</span><span class="tag">cálculo</span></summary><div class="dbody">
+<p>h = (b − a)/n = 0.25.</p>
+<div class="scroll"><table>
+<thead><tr><th class="n">x</th><td class="n">0</td><td class="n">0.25</td><td class="n">0.5</td><td class="n">0.75</td><td class="n">1</td></tr></thead>
+<tbody><tr><th class="n">f(x)</th><td class="n">1</td><td class="n">0.941176</td><td class="n">0.8</td><td class="n">0.64</td><td class="n">0.5</td></tr></tbody></table></div>
+<span class="f">Trapecio = (h/2)·[f₀ + 2(f₁ + f₂ + f₃) + f₄]</span>
+<p>= 0.125 × [1 + 2(2.381176) + 0.5] = 0.125 × 6.262353 = <b>0.782794</b></p>
+<span class="f">Simpson 1/3 = (h/3)·[f₀ + 4(f₁ + f₃) + 2·f₂ + f₄]</span>
+<p>= 0.083333 × [1 + 4(1.581176) + 1.6 + 0.5] = 0.083333 × 9.424706 = <b>0.785392</b></p>
+<p>Valor exacto: π/4 = 0.785398. Simpson es mucho más exacto porque usa <b>parábolas</b> en vez de rectas. <b>Simpson 1/3 necesita n par</b>; Simpson 3/8 necesita n múltiplo de 3.</p>
+<p class="kw"><mark>trapecio: 1, 2, 2, …, 1 por h/2</mark> · <mark>Simpson: 1, 4, 2, 4, …, 1 por h/3</mark> · <mark>n par</mark> · <mark>parábolas</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">3.5</span>Round Robin con quantum = 2. Dibuja el diagrama de Gantt y calcula la espera promedio.<span class="tag">SO</span><span class="tag">cálculo</span></summary><div class="dbody">
+<p>Llegan en t = 0: P1 = 5, P2 = 3, P3 = 1.</p>
+<pre><code>| P1 | P2 | P3 | P1 | P2 | P1 |
+0    2    4    5    7    8    9</code></pre>
+<div class="scroll"><table>
+<thead><tr><th>Proceso</th><th class="n">Ráfaga</th><th class="n">Termina</th><th class="n">Espera = termina − ráfaga</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td class="n">5</td><td class="n">9</td><td class="n">4</td></tr>
+<tr><td>P2</td><td class="n">3</td><td class="n">8</td><td class="n">5</td></tr>
+<tr><td>P3</td><td class="n">1</td><td class="n">5</td><td class="n">4</td></tr>
+</tbody></table></div>
+<p>Espera promedio = 13 / 3 = <b>4.33</b>. Retorno promedio = (9 + 8 + 5)/3 = 7.33.</p>
+<p>Round Robin es <b>apropiativo</b>: al agotar su <b>quantum</b>, el proceso vuelve al final de la cola de listos. Quantum muy grande → se vuelve FCFS; muy pequeño → demasiados <b>cambios de contexto</b>.</p>
+<p class="kw"><mark>quantum</mark> · <mark>cola circular</mark> · <mark>apropiativo</mark> · <mark>cambio de contexto</mark> · <mark>espera = fin − llegada − ráfaga</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">3.6</span>Banquero con solicitud: P1 pide (1, 0, 2). ¿Se le concede?<span class="tag">SO</span><span class="tag">cálculo</span></summary><div class="dbody">
+<p>Disponible = (3, 3, 2).</p>
+<div class="scroll"><table>
+<thead><tr><th>Proceso</th><th>Asignado</th><th>Máximo</th><th>Necesidad</th></tr></thead>
+<tbody>
+<tr><td>P0</td><td>0 1 0</td><td>7 5 3</td><td>7 4 3</td></tr>
+<tr><td>P1</td><td>2 0 0</td><td>3 2 2</td><td>1 2 2</td></tr>
+<tr><td>P2</td><td>3 0 2</td><td>9 0 2</td><td>6 0 0</td></tr>
+<tr><td>P3</td><td>2 1 1</td><td>2 2 2</td><td>0 1 1</td></tr>
+<tr><td>P4</td><td>0 0 2</td><td>4 3 3</td><td>4 3 1</td></tr>
+</tbody></table></div>
+<ol>
+<li><b>Solicitud ≤ Necesidad:</b> (1 0 2) ≤ (1 2 2) ✔. Si no, error: pide más de lo declarado.</li>
+<li><b>Solicitud ≤ Disponible:</b> (1 0 2) ≤ (3 3 2) ✔. Si no, el proceso espera.</li>
+<li><b>Se simula la asignación:</b> Disponible = 3 3 2 − 1 0 2 = <b>2 3 0</b>; Asignado P1 = <b>3 0 2</b>; Necesidad P1 = <b>0 2 0</b>.</li>
+<li><b>Se corre el algoritmo de seguridad:</b></li>
+</ol>
+<div class="scroll"><table>
+<thead><tr><th>Disponible</th><th>Cabe</th><th>Nuevo disponible</th></tr></thead>
+<tbody>
+<tr><td>2 3 0</td><td>P1 (0 2 0)</td><td>5 3 2</td></tr>
+<tr><td>5 3 2</td><td>P3 (0 1 1)</td><td>7 4 3</td></tr>
+<tr><td>7 4 3</td><td>P4 (4 3 1)</td><td>7 4 5</td></tr>
+<tr><td>7 4 5</td><td>P0 (7 4 3)</td><td>7 5 5</td></tr>
+<tr><td>7 5 5</td><td>P2 (6 0 0)</td><td>10 5 7</td></tr>
+</tbody></table></div>
+<p><b>Sí se concede:</b> existe la secuencia segura P1 → P3 → P4 → P0 → P2.</p>
+<p>Si después P4 pidiera (3, 3, 0): 3 &gt; 2 en A → no hay recursos disponibles → <b>P4 espera</b>. Si la simulación dejara un estado inseguro, la solicitud se niega y se deshace la simulación.</p>
+<p class="kw"><mark>1) solicitud ≤ necesidad</mark> · <mark>2) solicitud ≤ disponible</mark> · <mark>3) simular</mark> · <mark>4) probar seguridad</mark> · <mark>inseguro → se niega</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">3.7</span>¿Qué es la herencia? Tipos, y diferencia con la composición.<span class="tag">POO</span></summary><div class="dbody">
+<p><b>Herencia:</b> una clase (hija, derivada, subclase) recibe los atributos y métodos de otra (padre, base, superclase) y puede agregar o <b>sobrescribir</b>. Permite <b>reutilizar código</b>. Relación <b>«es un»</b>.</p>
+<pre><code>class Sensor:
+    def __init__(self, nombre):
+        self.nombre = nombre
+    def leer(self):
+        return 0
+
+class SensorHumedad(Sensor):          # hereda de Sensor
+    def __init__(self, nombre, unidad):
+        super().__init__(nombre)      # llama al constructor del padre
+        self.unidad = unidad
+    def leer(self):                   # sobrescritura
+        return 42.5</code></pre>
+<ul>
+<li><b>Tipos:</b> simple, múltiple (Python y C++ sí; Java no), multinivel y jerárquica.</li>
+<li><b>Composición:</b> relación <b>«tiene un»</b>: un objeto contiene a otro como atributo. Se prefiere cuando no hay una relación «es un» real, porque acopla menos.</li>
+</ul>
+<p class="kw"><mark>«es un»</mark> · <mark>reutilización</mark> · <mark>super()</mark> · <mark>sobrescritura</mark> · <mark>composición = «tiene un»</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">3.8</span>¿Qué son el constructor y el destructor? ¿Qué son atributos de instancia, de clase y métodos estáticos?<span class="tag">POO</span></summary><div class="dbody">
+<ul>
+<li><b>Constructor:</b> método especial que se ejecuta <b>automáticamente al crear</b> el objeto e inicializa sus atributos. En Python es <code>__init__</code>; en C++ y Java lleva el nombre de la clase.</li>
+<li><b>Destructor:</b> se ejecuta <b>al destruir</b> el objeto y libera recursos. En C++ <code>~Clase()</code>; en Python <code>__del__</code>. Java y Python usan <b>recolector de basura</b>.</li>
+<li><b>self / this:</b> referencia al objeto actual.</li>
+<li><b>Atributo de instancia:</b> cada objeto tiene su copia (<code>self.x</code>). <b>Atributo de clase (estático):</b> uno solo, compartido por todos los objetos.</li>
+<li><b>Método estático:</b> pertenece a la clase y se llama sin crear un objeto.</li>
+<li><b>Clase</b> es el molde; <b>objeto</b> es una <b>instancia</b> de la clase, con <b>estado</b> (atributos), <b>comportamiento</b> (métodos) e <b>identidad</b>.</li>
+</ul>
+<p class="kw"><mark>constructor inicializa al crear</mark> · <mark>destructor libera al destruir</mark> · <mark>instancia</mark> · <mark>estático = de la clase</mark> · <mark>estado, comportamiento, identidad</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">3.9</span>¿Qué es una transacción y qué significa ACID?<span class="tag">BD</span></summary><div class="dbody">
+<p><b>Transacción:</b> conjunto de operaciones que se ejecutan como <b>una sola unidad</b>: o se hacen todas o no se hace ninguna.</p>
+<ul>
+<li><b>A · Atomicidad:</b> todo o nada.</li>
+<li><b>C · Consistencia:</b> la base pasa de un estado válido a otro válido (se respetan las restricciones).</li>
+<li><b>I · Aislamiento:</b> las transacciones simultáneas no se estorban entre sí.</li>
+<li><b>D · Durabilidad:</b> lo confirmado no se pierde aunque falle el sistema.</li>
+</ul>
+<pre><code>START TRANSACTION;
+UPDATE cuenta SET saldo = saldo - 100 WHERE id = 1;
+UPDATE cuenta SET saldo = saldo + 100 WHERE id = 2;
+COMMIT;      -- confirma;  ROLLBACK; deshace</code></pre>
+<p class="kw"><mark>todo o nada</mark> · <mark>Atomicidad, Consistencia, Aislamiento, Durabilidad</mark> · <mark>COMMIT confirma</mark> · <mark>ROLLBACK deshace</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">3.10</span>Clasifica los sublenguajes de SQL y distingue DELETE, TRUNCATE y DROP.<span class="tag">BD</span></summary><div class="dbody">
+<div class="scroll"><table>
+<thead><tr><th>Sublenguaje</th><th>Para qué</th><th>Sentencias</th></tr></thead>
+<tbody>
+<tr><td><b>DDL</b> (definición)</td><td>estructura</td><td>CREATE, ALTER, DROP, TRUNCATE</td></tr>
+<tr><td><b>DML</b> (manipulación)</td><td>datos</td><td>INSERT, UPDATE, DELETE (y SELECT)</td></tr>
+<tr><td><b>DCL</b> (control)</td><td>permisos</td><td>GRANT, REVOKE</td></tr>
+<tr><td><b>TCL</b> (transacciones)</td><td>transacciones</td><td>COMMIT, ROLLBACK, SAVEPOINT</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>DELETE:</b> borra filas, acepta <code>WHERE</code>, se puede deshacer con ROLLBACK.</li>
+<li><b>TRUNCATE:</b> vacía <b>toda</b> la tabla, sin WHERE, más rápido; la estructura queda.</li>
+<li><b>DROP:</b> elimina la tabla completa, datos y estructura.</li>
+</ul>
+<p><b>CRUD ↔ SQL:</b> Create = INSERT · Read = SELECT · Update = UPDATE · Delete = DELETE.</p>
+<p class="kw"><mark>DDL estructura</mark> · <mark>DML datos</mark> · <mark>DCL permisos</mark> · <mark>TCL transacciones</mark> · <mark>DELETE filas, TRUNCATE todo, DROP tabla</mark></p>
+</div></details>
+
+<!-- ================================================================ EXAMEN 4 -->
+<h2 id="e4">Examen 4 · Sistemas de ecuaciones y memoria</h2>
+<p class="sub">Unidad II de Métodos Numéricos y unidad III de Sistemas Operativos: no han salido y tienen cálculo.</p>
+
+<details open><summary><span class="qn">4.1</span>Escribe un algoritmo que encuentre el mayor de una lista. Diferencia entre búsqueda lineal y binaria.<span class="tag">FP</span></summary><div class="dbody">
+<pre><code>mayor &lt;- lista[1]
+Para i &lt;- 2 Hasta n Hacer
+    Si lista[i] &gt; mayor Entonces
+        mayor &lt;- lista[i]
+    FinSi
+FinPara
+Escribir(mayor)</code></pre>
+<pre><code>mayor = lista[0]
+for x in lista:
+    if x &gt; mayor:
+        mayor = x
+print(mayor)</code></pre>
+<ul>
+<li><b>Arreglo (vector):</b> conjunto de datos del <b>mismo tipo</b>, de tamaño fijo, al que se entra por <b>índice</b>. En Python el índice empieza en <b>0</b>; en pseudocódigo suele empezar en 1. <b>Matriz:</b> arreglo de dos dimensiones.</li>
+<li><b>Búsqueda lineal:</b> revisa uno por uno; sirve con datos desordenados; n comparaciones en el peor caso, O(n).</li>
+<li><b>Búsqueda binaria:</b> exige datos <b>ordenados</b>; compara con el elemento de en medio y descarta la mitad; O(log n).</li>
+</ul>
+<p class="kw"><mark>suponer que el primero es el mayor y comparar</mark> · <mark>índice</mark> · <mark>lineal O(n)</mark> · <mark>binaria: ordenado, mitades, O(log n)</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">4.2</span>Ordena [5, 2, 4, 1] con el método de la burbuja mostrando cada pasada.<span class="tag">FP</span><span class="tag">cálculo</span></summary><div class="dbody">
+<p><b>Burbuja:</b> compara elementos <b>vecinos</b> y los intercambia si están en desorden; en cada pasada el mayor «sube» al final.</p>
+<div class="scroll"><table>
+<thead><tr><th>Pasada</th><th>Comparaciones</th><th>Queda</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>(5,2) cambia → (5,4) cambia → (5,1) cambia</td><td>2 4 1 <b>5</b></td></tr>
+<tr><td>2</td><td>(2,4) no → (4,1) cambia</td><td>2 1 <b>4 5</b></td></tr>
+<tr><td>3</td><td>(2,1) cambia</td><td><b>1 2 4 5</b></td></tr>
+</tbody></table></div>
+<p>Total: 3 + 2 + 1 = <b>6 comparaciones</b> y <b>5 intercambios</b>. Con n elementos hace n − 1 pasadas y n(n − 1)/2 comparaciones: complejidad <b>O(n²)</b>.</p>
+<pre><code>for i in range(n - 1):
+    for j in range(n - 1 - i):
+        if a[j] &gt; a[j + 1]:
+            a[j], a[j + 1] = a[j + 1], a[j]</code></pre>
+<p class="kw"><mark>comparar vecinos e intercambiar</mark> · <mark>n − 1 pasadas</mark> · <mark>O(n²)</mark> · <mark>dos ciclos anidados</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">4.3</span>Resuelve por eliminación de Gauss: 2x + y − z = 8; −3x − y + 2z = −11; −2x + y + 2z = −3.<span class="tag">MN</span><span class="tag">cálculo</span></summary><div class="dbody">
+<p><b>Matriz aumentada:</b></p>
+<pre><code>[  2   1  -1 |   8 ]
+[ -3  -1   2 | -11 ]
+[ -2   1   2 |  -3 ]</code></pre>
+<p><b>Eliminación hacia adelante</b> (hacer ceros debajo de la diagonal):</p>
+<pre><code>R2 &lt;- R2 + 1.5·R1   →  [ 0  0.5  0.5 | 1 ]
+R3 &lt;- R3 + R1       →  [ 0  2    1   | 5 ]
+R3 &lt;- R3 - 4·R2     →  [ 0  0   -1   | 1 ]</code></pre>
+<p><b>Sustitución hacia atrás:</b></p>
+<ul>
+<li>−z = 1 → <b>z = −1</b></li>
+<li>0.5y + 0.5(−1) = 1 → <b>y = 3</b></li>
+<li>2x + 3 − (−1) = 8 → <b>x = 2</b></li>
+</ul>
+<p>Comprobación en la tercera: −2(2) + 3 + 2(−1) = −3 ✔.</p>
+<p><b>Pivoteo parcial:</b> antes de eliminar, se intercambian filas para que el <b>pivote</b> sea el de mayor valor absoluto; evita dividir entre cero y reduce el error de redondeo. <b>Gauss-Jordan</b> hace ceros también arriba y deja la matriz identidad.</p>
+<p class="kw"><mark>matriz aumentada</mark> · <mark>triangular superior</mark> · <mark>sustitución hacia atrás</mark> · <mark>pivote y pivoteo parcial</mark> · <mark>método directo</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">4.4</span>Haz dos iteraciones de Jacobi y de Gauss-Seidel, desde (0, 0, 0): 4x − y + z = 7; 4x − 8y + z = −21; −2x + y + 5z = 15.<span class="tag">MN</span><span class="tag">cálculo</span></summary><div class="dbody">
+<p><b>Se despeja</b> la variable de la diagonal en cada ecuación:</p>
+<span class="f">x = (7 + y − z)/4 &nbsp;&nbsp; y = (21 + 4x + z)/8 &nbsp;&nbsp; z = (15 + 2x − y)/5</span>
+<div class="scroll"><table>
+<thead><tr><th>Método</th><th>Iteración</th><th class="n">x</th><th class="n">y</th><th class="n">z</th></tr></thead>
+<tbody>
+<tr><td rowspan="2"><b>Jacobi</b><br>usa solo valores de la vuelta anterior</td><td>1</td><td class="n">1.75</td><td class="n">2.625</td><td class="n">3</td></tr>
+<tr><td>2</td><td class="n">1.6563</td><td class="n">3.875</td><td class="n">3.175</td></tr>
+<tr><td rowspan="2"><b>Gauss-Seidel</b><br>usa cada valor nuevo en cuanto lo tiene</td><td>1</td><td class="n">1.75</td><td class="n">3.5</td><td class="n">3</td></tr>
+<tr><td>2</td><td class="n">1.875</td><td class="n">3.9375</td><td class="n">2.9625</td></tr>
+</tbody></table></div>
+<p>Solución exacta: (2, 4, 3). Gauss-Seidel se acerca <b>más rápido</b>.</p>
+<p>Detalle de Gauss-Seidel, vuelta 1: x = 7/4 = 1.75; y = (21 + 4·1.75 + 0)/8 = 3.5; z = (15 + 2·1.75 − 3.5)/5 = 3.</p>
+<p><b>Condición suficiente de convergencia:</b> matriz <b>diagonalmente dominante</b> (en cada fila, |diagonal| &gt; suma de los demás). Son métodos <b>iterativos</b>; Gauss es <b>directo</b>.</p>
+<p class="kw"><mark>despejar la diagonal</mark> · <mark>Jacobi: valores viejos</mark> · <mark>Gauss-Seidel: valores recién calculados</mark> · <mark>diagonal dominante</mark> · <mark>iterativo</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">4.5</span>Paginación: páginas de 1 KB. La página 2 está en el marco 5. ¿A qué dirección física corresponde la lógica 2500?<span class="tag">SO</span><span class="tag">cálculo</span></summary><div class="dbody">
+<ul>
+<li>Número de página = 2500 ÷ 1024 = <b>2</b> (parte entera).</li>
+<li>Desplazamiento = 2500 MOD 1024 = 2500 − 2048 = <b>452</b>.</li>
+<li>Dirección física = marco × tamaño + desplazamiento = 5 × 1024 + 452 = <b>5572</b>.</li>
+</ul>
+<p><b>Paginación:</b> la memoria lógica se divide en <b>páginas</b> y la física en <b>marcos</b> del mismo tamaño fijo; la <b>tabla de páginas</b> dice en qué marco está cada página. No tiene fragmentación externa, pero sí <b>interna</b>.</p>
+<p><b>Segmentación:</b> divide en <b>segmentos</b> de tamaño variable con sentido lógico (código, datos, pila); produce fragmentación <b>externa</b>.</p>
+<p><b>Memoria virtual:</b> usa el disco como extensión de la RAM; solo se cargan las páginas necesarias (<b>paginación por demanda</b>). Si la página no está en RAM ocurre un <b>fallo de página</b>. La <b>MMU</b> traduce las direcciones y la <b>TLB</b> es su caché.</p>
+<p class="kw"><mark>página = dirección ÷ tamaño</mark> · <mark>desplazamiento = residuo</mark> · <mark>física = marco × tamaño + desplazamiento</mark> · <mark>páginas fijas / segmentos variables</mark> · <mark>fallo de página</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">4.6</span>Con 3 marcos y la cadena 7 0 1 2 0 3 0 4 2 3 0 3 2, cuenta los fallos de página con FIFO y con LRU.<span class="tag">SO</span><span class="tag">cálculo</span></summary><div class="dbody">
+<p><b>FIFO</b> saca la página que <b>lleva más tiempo cargada</b>.</p>
+<div class="scroll"><table>
+<thead><tr><th>Ref.</th><td>7</td><td>0</td><td>1</td><td>2</td><td>0</td><td>3</td><td>0</td><td>4</td><td>2</td><td>3</td><td>0</td><td>3</td><td>2</td></tr></thead>
+<tbody>
+<tr><th>Marcos</th><td>7</td><td>7 0</td><td>7 0 1</td><td>0 1 2</td><td>0 1 2</td><td>1 2 3</td><td>2 3 0</td><td>3 0 4</td><td>0 4 2</td><td>4 2 3</td><td>2 3 0</td><td>2 3 0</td><td>2 3 0</td></tr>
+<tr><th>Fallo</th><td>F</td><td>F</td><td>F</td><td>F</td><td>·</td><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td><td>·</td><td>·</td></tr>
+</tbody></table></div>
+<p>FIFO: <b>10 fallos</b>.</p>
+<p><b>LRU</b> saca la página que <b>lleva más tiempo sin usarse</b>.</p>
+<div class="scroll"><table>
+<thead><tr><th>Ref.</th><td>7</td><td>0</td><td>1</td><td>2</td><td>0</td><td>3</td><td>0</td><td>4</td><td>2</td><td>3</td><td>0</td><td>3</td><td>2</td></tr></thead>
+<tbody>
+<tr><th>Marcos</th><td>7</td><td>7 0</td><td>7 0 1</td><td>0 1 2</td><td>0 1 2</td><td>0 2 3</td><td>0 2 3</td><td>0 3 4</td><td>0 4 2</td><td>4 2 3</td><td>2 3 0</td><td>2 3 0</td><td>2 3 0</td></tr>
+<tr><th>Fallo</th><td>F</td><td>F</td><td>F</td><td>F</td><td>·</td><td>F</td><td>·</td><td>F</td><td>F</td><td>F</td><td>F</td><td>·</td><td>·</td></tr>
+</tbody></table></div>
+<p>LRU: <b>9 fallos</b>. La diferencia aparece en la sexta referencia: FIFO saca el 0 (el más antiguo) aunque se acababa de usar; LRU saca el 1.</p>
+<p>El <b>óptimo</b> saca la página que tardará más en volver a usarse (no es realizable, sirve de comparación). FIFO puede sufrir la <b>anomalía de Belady</b>: más marcos y más fallos.</p>
+<p class="kw"><mark>FIFO = la más antigua</mark> · <mark>LRU = la menos recientemente usada</mark> · <mark>óptimo = la que más tardará</mark> · <mark>anomalía de Belady</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">4.7</span>¿Qué es una excepción y cómo se maneja?<span class="tag">POO</span><span class="tag">FP</span></summary><div class="dbody">
+<p><b>Excepción:</b> evento anormal que ocurre <b>en tiempo de ejecución</b> e interrumpe el flujo normal del programa. Manejarla evita que el programa termine de golpe.</p>
+<pre><code>try:
+    n = int(input("Hectáreas: "))
+    r = 100 / n
+except ValueError:
+    print("No es un número")
+except ZeroDivisionError:
+    print("No se puede dividir entre cero")
+else:
+    print(r)                 # solo si no hubo error
+finally:
+    print("Fin")             # se ejecuta siempre</code></pre>
+<ul>
+<li><b>try:</b> código que puede fallar. <b>except (catch):</b> qué hacer si falla. <b>else:</b> si no falló. <b>finally:</b> siempre (cerrar archivos, conexiones).</li>
+<li><b>raise (throw):</b> lanza una excepción a propósito.</li>
+<li>Las excepciones son <b>objetos</b> de clases que heredan de <code>Exception</code>; se pueden crear propias.</li>
+</ul>
+<p><b>Tipos de error:</b> de <b>sintaxis</b> (mal escrito, no arranca), de <b>ejecución</b> (falla al correr: es la excepción) y de <b>lógica</b> (corre, pero el resultado es incorrecto).</p>
+<p class="kw"><mark>error en tiempo de ejecución</mark> · <mark>try / except / else / finally</mark> · <mark>raise</mark> · <mark>sintaxis, ejecución, lógica</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">4.8</span>Diferencia entre sobrecarga y sobrescritura, y entre enlace estático y dinámico.<span class="tag">POO</span></summary><div class="dbody">
+<div class="scroll"><table>
+<thead><tr><th></th><th>Sobrecarga (overloading)</th><th>Sobrescritura (overriding)</th></tr></thead>
+<tbody>
+<tr><td>Dónde</td><td>En la <b>misma clase</b></td><td>Entre clase <b>padre e hija</b></td></tr>
+<tr><td>Firma</td><td>Mismo nombre, <b>distintos parámetros</b></td><td>Mismo nombre y <b>mismos parámetros</b></td></tr>
+<tr><td>Se resuelve</td><td>Al <b>compilar</b></td><td>Al <b>ejecutar</b></td></tr>
+<tr><td>Enlace</td><td>Estático o temprano</td><td>Dinámico o tardío (vtable)</td></tr>
+<tr><td>Polimorfismo</td><td>Estático (ad hoc)</td><td>Dinámico (de subtipos)</td></tr>
+</tbody></table></div>
+<p>Otros polimorfismos: <b>paramétrico</b> (genéricos o plantillas: <code>List&lt;T&gt;</code>) y <b>duck typing</b> en Python (importa que el objeto tenga el método, no su clase).</p>
+<p>Python no tiene sobrecarga de métodos real: se imita con parámetros por defecto. Sí permite <b>sobrecarga de operadores</b> con métodos como <code>__add__</code>.</p>
+<p class="kw"><mark>sobrecarga: misma clase, distintos parámetros, compilación</mark> · <mark>sobrescritura: herencia, misma firma, ejecución</mark> · <mark>paramétrico = genéricos</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">4.9</span>Explica el modelo entidad-relación y cómo se convierte a tablas una relación muchos a muchos.<span class="tag">BD</span></summary><div class="dbody">
+<ul>
+<li><b>Entidad:</b> objeto del mundo real del que se guardan datos (rectángulo). <b>Atributo:</b> propiedad de la entidad (óvalo). <b>Relación:</b> asociación entre entidades (rombo).</li>
+<li><b>Cardinalidad:</b> 1:1, 1:N y N:M.</li>
+</ul>
+<p><b>Paso a tablas (modelo relacional):</b></p>
+<ul>
+<li>Cada entidad → una tabla; su identificador → llave primaria.</li>
+<li><b>1:N</b> → la llave primaria del lado 1 pasa como llave foránea a la tabla del lado N.</li>
+<li><b>N:M</b> → se crea una <b>tabla intermedia</b> con las dos llaves foráneas, que juntas forman su llave primaria.</li>
+</ul>
+<pre><code>alumno(id_alumno, nombre)
+materia(id_materia, nombre)
+inscripcion(id_alumno, id_materia, calificacion)
+   PK (id_alumno, id_materia);  FK a alumno y FK a materia</code></pre>
+<p><b>Niveles de diseño:</b> conceptual (E-R) → lógico (tablas) → físico (el SGBD concreto).</p>
+<p class="kw"><mark>entidad, atributo, relación</mark> · <mark>cardinalidad 1:1, 1:N, N:M</mark> · <mark>N:M → tabla intermedia con dos FK</mark> · <mark>conceptual, lógico, físico</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">4.10</span>¿Qué son una vista, un índice, un procedimiento almacenado y un disparador?<span class="tag">BD</span></summary><div class="dbody">
+<ul>
+<li><b>Vista:</b> consulta guardada que se usa como <b>tabla virtual</b>; no almacena datos. Simplifica consultas y restringe lo que ve cada usuario. <code>CREATE VIEW v AS SELECT …</code></li>
+<li><b>Índice:</b> estructura (árbol B) que <b>acelera las búsquedas</b> sobre una columna, a cambio de espacio y de inserciones más lentas. <code>CREATE INDEX i ON tabla(col)</code></li>
+<li><b>Procedimiento almacenado:</b> bloque de SQL con nombre, guardado en el servidor, que se ejecuta con <code>CALL</code>. Reutiliza lógica y reduce tráfico.</li>
+<li><b>Disparador (trigger):</b> procedimiento que se ejecuta <b>automáticamente</b> antes o después de un INSERT, UPDATE o DELETE.</li>
+<li><b>Subconsulta:</b> un SELECT dentro de otro: <code>WHERE id IN (SELECT …)</code>.</li>
+</ul>
+<p class="kw"><mark>vista = tabla virtual</mark> · <mark>índice = acelera búsquedas</mark> · <mark>procedimiento = SQL guardado, CALL</mark> · <mark>trigger = automático ante un evento</mark></p>
+</div></details>
+
+<!-- ================================================================ EXAMEN 5 -->
+<h2 id="e5">Examen 5 · Interpolación, concurrencia y las unidades «sorpresa»</h2>
+<p class="sub">Incluye interfaz gráfica, lectura de puertos y conexión a la base desde Python, que están en el temario oficial.</p>
+
+<details open><summary><span class="qn">5.1</span>Diferencia entre compilador e intérprete, y entre lenguajes de bajo y alto nivel.<span class="tag">FP</span></summary><div class="dbody">
+<ul>
+<li><b>Compilador:</b> traduce <b>todo</b> el código fuente a código máquina <b>antes</b> de ejecutar y genera un ejecutable. Detecta errores al compilar; el programa corre rápido. Ejemplos: C, C++.</li>
+<li><b>Intérprete:</b> traduce y ejecuta <b>línea por línea</b>, sin generar ejecutable. Más lento, más fácil de probar. Ejemplos: Python, JavaScript.</li>
+<li><b>Lenguaje máquina:</b> ceros y unos. <b>Ensamblador:</b> mnemónicos (bajo nivel, depende del procesador). <b>Alto nivel:</b> cercano al lenguaje humano y portable.</li>
+<li><b>Algoritmo:</b> secuencia <b>finita, ordenada y precisa</b> de pasos para resolver un problema. Se representa con <b>pseudocódigo</b> o <b>diagrama de flujo</b>. <b>Programa:</b> el algoritmo escrito en un lenguaje.</li>
+<li><b>Fases:</b> análisis → diseño → codificación → pruebas → mantenimiento.</li>
+</ul>
+<p class="kw"><mark>compilador: todo de una vez, ejecutable</mark> · <mark>intérprete: línea por línea</mark> · <mark>algoritmo: finito, ordenado, preciso</mark> · <mark>pseudocódigo y diagrama de flujo</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">5.2</span>Convierte 45 a binario y a hexadecimal, y 11010₂ a decimal. Menciona los tipos de datos primitivos.<span class="tag">FP</span><span class="tag">cálculo</span></summary><div class="dbody">
+<p><b>45 a binario</b> (divisiones entre 2, residuos de abajo hacia arriba): 45→22 r1 · 22→11 r0 · 11→5 r1 · 5→2 r1 · 2→1 r0 · 1→0 r1 → <b>101101₂</b>.</p>
+<p><b>A hexadecimal</b> (grupos de 4 bits): 0010 1101 = 2 y D → <b>2D₁₆</b>. Comprobación: 2 × 16 + 13 = 45.</p>
+<p><b>11010₂ a decimal:</b> 16 + 8 + 0 + 2 + 0 = <b>26</b>.</p>
+<p><b>Tipos primitivos:</b> entero (<code>int</code>), real o flotante (<code>float</code>), carácter y cadena (<code>str</code>), lógico o booleano (<code>bool</code>). <b>Variable:</b> espacio de memoria con nombre cuyo valor puede cambiar. <b>Constante:</b> no cambia.</p>
+<p><b>Operadores:</b> aritméticos (+ − * / // % **), relacionales (== != &lt; &gt; &lt;= &gt;=), lógicos (and, or, not). 1 byte = 8 bits.</p>
+<p class="kw"><mark>dividir entre 2 y leer residuos al revés</mark> · <mark>potencias de 2</mark> · <mark>hex = grupos de 4 bits</mark> · <mark>int, float, str, bool</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">5.3</span>Punto fijo: resuelve x = e<sup>−x</sup> con x₀ = 0.5. Cuatro iteraciones.<span class="tag">MN</span><span class="tag">cálculo</span></summary><div class="dbody">
+<p>La ecuación f(x) = e<sup>−x</sup> − x = 0 se reescribe como <b>x = g(x)</b> con g(x) = e<sup>−x</sup>, y se itera x<sub>n+1</sub> = g(x<sub>n</sub>).</p>
+<div class="scroll"><table>
+<thead><tr><th class="n">n</th><th class="n">x<sub>n</sub></th><th class="n">x<sub>n+1</sub> = e<sup>−x<sub>n</sub></sup></th></tr></thead>
+<tbody>
+<tr><td class="n">0</td><td class="n">0.5</td><td class="n">0.606531</td></tr>
+<tr><td class="n">1</td><td class="n">0.606531</td><td class="n">0.545239</td></tr>
+<tr><td class="n">2</td><td class="n">0.545239</td><td class="n">0.579703</td></tr>
+<tr><td class="n">3</td><td class="n">0.579703</td><td class="n">0.560065</td></tr>
+</tbody></table></div>
+<p>Converge (oscilando) a <b>0.567143</b>. <b>Criterio de convergencia:</b> |g′(x)| &lt; 1 cerca de la raíz. Aquí |g′| = e<sup>−0.567</sup> = 0.567 &lt; 1 ✔. Convergencia <b>lineal</b>.</p>
+<p>En la calculadora: escribe 0.5, pulsa <code>=</code>, luego <code>e^(−Ans)</code> y pulsa <code>=</code> varias veces.</p>
+<p class="kw"><mark>x = g(x)</mark> · <mark>x<sub>n+1</sub> = g(x<sub>n</sub>)</mark> · <mark>converge si |g′(x)| &lt; 1</mark> · <mark>método abierto, lineal</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">5.4</span>Interpolación de Lagrange: con los puntos (1, 2), (2, 3) y (4, 11), estima y en x = 3.<span class="tag">MN</span><span class="tag">cálculo</span></summary><div class="dbody">
+<span class="f">P(x) = Σ yᵢ·Lᵢ(x) &nbsp;&nbsp; Lᵢ(x) = Π (x − xⱼ)/(xᵢ − xⱼ), j ≠ i</span>
+<ul>
+<li>L₀ = (3 − 2)(3 − 4) / ((1 − 2)(1 − 4)) = (1)(−1)/(3) = <b>−1/3</b></li>
+<li>L₁ = (3 − 1)(3 − 4) / ((2 − 1)(2 − 4)) = (2)(−1)/(−2) = <b>1</b></li>
+<li>L₂ = (3 − 1)(3 − 2) / ((4 − 1)(4 − 2)) = (2)(1)/(6) = <b>1/3</b></li>
+</ul>
+<p>P(3) = 2(−1/3) + 3(1) + 11(1/3) = −0.6667 + 3 + 3.6667 = <b>6</b>.</p>
+<p>Comprobación: los L suman 1 (−1/3 + 1 + 1/3 = 1). Con 3 puntos el polinomio es de <b>grado 2</b> (n + 1 puntos → grado n).</p>
+<p><b>Interpolar</b> = el polinomio pasa <b>exactamente</b> por los puntos. <b>Ajustar</b> (mínimos cuadrados) = la curva pasa <b>cerca</b>. Newton con <b>diferencias divididas</b> da el mismo polinomio y permite agregar puntos sin rehacer todo.</p>
+<p class="kw"><mark>n + 1 puntos → grado n</mark> · <mark>Lᵢ vale 1 en su punto y 0 en los demás</mark> · <mark>los L suman 1</mark> · <mark>interpolar pasa por los puntos</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">5.5</span>Diferencia entre proceso e hilo. ¿Qué es un cambio de contexto?<span class="tag">SO</span></summary><div class="dbody">
+<div class="scroll"><table>
+<thead><tr><th></th><th>Proceso</th><th>Hilo (thread)</th></tr></thead>
+<tbody>
+<tr><td>Qué es</td><td>Programa en ejecución</td><td>Unidad de ejecución dentro de un proceso</td></tr>
+<tr><td>Memoria</td><td>Espacio de direcciones <b>propio</b></td><td><b>Comparte</b> código, datos y archivos con los otros hilos</td></tr>
+<tr><td>Propio de cada uno</td><td>Todo</td><td>Pila, registros y contador de programa</td></tr>
+<tr><td>Crear y cambiar</td><td>Costoso</td><td>Ligero</td></tr>
+<tr><td>Si falla</td><td>No afecta a otros procesos</td><td>Puede tirar todo el proceso</td></tr>
+</tbody></table></div>
+<p><b>Cambio de contexto:</b> el sistema <b>guarda el estado</b> (registros, contador de programa) del proceso que sale en su <b>PCB</b> y <b>carga</b> el del que entra. Es tiempo que no produce trabajo útil.</p>
+<p><b>Multiprogramación:</b> varios procesos en memoria que se turnan la CPU. <b>Multiprocesamiento:</b> varias CPU. <b>Concurrencia</b> ≠ <b>paralelismo</b> (este exige varios núcleos).</p>
+<p class="kw"><mark>proceso: memoria propia</mark> · <mark>hilo: comparte memoria, pila propia</mark> · <mark>cambio de contexto: guardar y cargar el PCB</mark> · <mark>concurrencia vs paralelismo</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">5.6</span>¿Qué son la sección crítica, la condición de carrera y un semáforo?<span class="tag">SO</span></summary><div class="dbody">
+<ul>
+<li><b>Condición de carrera:</b> el resultado depende del <b>orden</b> en que se intercalan dos procesos que usan el mismo dato.</li>
+<li><b>Sección crítica:</b> parte del código que accede a un <b>recurso compartido</b>; solo un proceso debe estar en ella a la vez.</li>
+<li>Una buena solución cumple: <b>exclusión mutua</b>, <b>progreso</b> y <b>espera limitada</b>.</li>
+<li><b>Semáforo</b> (Dijkstra): variable entera con dos operaciones <b>atómicas</b>:
+  <ul><li><b>wait / P / down:</b> resta 1; si queda negativo, el proceso se bloquea.</li>
+  <li><b>signal / V / up:</b> suma 1 y despierta a un proceso en espera.</li></ul></li>
+<li><b>Binario (mutex):</b> vale 0 o 1, da exclusión mutua. <b>Contador:</b> controla n recursos iguales.</li>
+</ul>
+<pre><code>wait(mutex)
+   sección crítica
+signal(mutex)</code></pre>
+<p>Problemas clásicos: <b>productor-consumidor</b>, lectores-escritores, filósofos comensales. Un <b>monitor</b> es la versión de alto nivel.</p>
+<p class="kw"><mark>recurso compartido</mark> · <mark>exclusión mutua, progreso, espera limitada</mark> · <mark>wait resta, signal suma</mark> · <mark>mutex</mark> · <mark>productor-consumidor</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">5.7</span>¿Qué es la programación dirigida por eventos en una interfaz gráfica? ¿Cómo se lee un puerto serial?<span class="tag">POO</span></summary><div class="dbody">
+<p><b>GUI:</b> interfaz con ventanas, botones y cuadros de texto (<b>widgets</b>, que son objetos). El programa no corre de arriba abajo: <b>espera eventos</b> (clic, tecla) en un <b>ciclo de eventos</b> y ejecuta la función asociada, llamada <b>manejador</b> o <i>callback</i>.</p>
+<pre><code>import tkinter as tk
+def saludar():
+    etiqueta.config(text="Hola")
+ventana = tk.Tk()
+etiqueta = tk.Label(ventana, text="")
+boton = tk.Button(ventana, text="Pulsar", command=saludar)
+etiqueta.pack(); boton.pack()
+ventana.mainloop()          # ciclo de eventos</code></pre>
+<p><b>Puerto serial:</b> envía los bits <b>uno tras otro</b> por una línea (UART, RS-232, USB). Los dos extremos deben coincidir en <b>velocidad en baudios</b> (9600, 115200), bits de datos, paridad y bit de paro.</p>
+<pre><code>import serial                           # biblioteca pyserial
+puerto = serial.Serial("COM3", 9600, timeout=1)
+linea = puerto.readline().decode().strip()
+puerto.close()</code></pre>
+<p>Uso típico: leer un <b>sensor</b> conectado a un Arduino (humedad, temperatura) y mostrarlo en la interfaz.</p>
+<p class="kw"><mark>evento → manejador (callback)</mark> · <mark>widget</mark> · <mark>mainloop</mark> · <mark>serial = bit a bit</mark> · <mark>baudios</mark> · <mark>abrir, leer, cerrar</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">5.8</span>En un diagrama de clases UML, distingue asociación, agregación, composición, herencia y dependencia.<span class="tag">POO</span></summary><div class="dbody">
+<p>Una clase se dibuja como un rectángulo de tres partes: <b>nombre · atributos · métodos</b>. Visibilidad: <code>+</code> público, <code>−</code> privado, <code>#</code> protegido.</p>
+<div class="scroll"><table>
+<thead><tr><th>Relación</th><th>Significado</th><th>Símbolo</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><b>Asociación</b></td><td>«usa» o «conoce a»</td><td>línea simple</td><td>Profesor — Alumno</td></tr>
+<tr><td><b>Agregación</b></td><td>«tiene un»; la parte <b>puede existir sola</b></td><td>rombo vacío</td><td>Equipo ◇— Jugador</td></tr>
+<tr><td><b>Composición</b></td><td>«tiene un»; la parte <b>muere con el todo</b></td><td>rombo relleno</td><td>Casa ◆— Habitación</td></tr>
+<tr><td><b>Herencia</b></td><td>«es un»</td><td>flecha de triángulo vacío hacia el padre</td><td>Perro —▷ Animal</td></tr>
+<tr><td><b>Dependencia</b></td><td>uso temporal</td><td>flecha punteada</td><td>Reporte ⇢ Impresora</td></tr>
+</tbody></table></div>
+<p class="kw"><mark>nombre, atributos, métodos</mark> · <mark>+ − #</mark> · <mark>agregación: rombo vacío, vive sola</mark> · <mark>composición: rombo relleno, muere con el todo</mark> · <mark>herencia: triángulo</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">5.9</span>Describe los pasos para conectarse a una base de datos desde Python. ¿Qué es la inyección SQL?<span class="tag">BD</span></summary><div class="dbody">
+<pre><code>import sqlite3                              # 1. importar el conector
+con = sqlite3.connect("agro.db")            # 2. abrir la conexión
+cur = con.cursor()                          # 3. crear el cursor
+cur.execute("INSERT INTO cultivo(nombre) VALUES (?)", ("maíz",))  # 4. ejecutar
+con.commit()                                # 5. confirmar cambios
+cur.execute("SELECT * FROM cultivo")
+filas = cur.fetchall()                      # 6. leer resultados
+con.close()                                 # 7. cerrar</code></pre>
+<p>Con MySQL cambia solo el conector: <code>mysql.connector.connect(host, user, password, database)</code> y el marcador es <code>%s</code>.</p>
+<ul>
+<li><b>Cursor:</b> objeto que envía las sentencias y recorre los resultados.</li>
+<li><b>commit:</b> obligatorio tras INSERT, UPDATE o DELETE; un SELECT no lo necesita.</li>
+<li><b>Inyección SQL:</b> ataque en que el usuario mete código SQL en un campo de texto porque la consulta se armó <b>concatenando cadenas</b>. Se evita con <b>consultas parametrizadas</b> (los <code>?</code>).</li>
+<li><b>ORM:</b> biblioteca que convierte tablas en clases (por ejemplo SQLAlchemy).</li>
+</ul>
+<p class="kw"><mark>conectar → cursor → execute → commit → fetch → close</mark> · <mark>consultas parametrizadas (?)</mark> · <mark>inyección SQL</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">5.10</span>Explica INNER, LEFT, RIGHT y FULL JOIN con un ejemplo.<span class="tag">BD</span></summary><div class="dbody">
+<p><code>cultivo</code>: (1, maíz), (2, trigo), (3, frijol). <code>parcela</code>: (A, cultivo 1), (B, cultivo 1), (C, cultivo NULL).</p>
+<div class="scroll"><table>
+<thead><tr><th>JOIN</th><th>Devuelve</th><th>Resultado del ejemplo</th></tr></thead>
+<tbody>
+<tr><td><b>INNER</b></td><td>Solo las filas que <b>coinciden</b> en ambas tablas</td><td>maíz-A, maíz-B</td></tr>
+<tr><td><b>LEFT</b></td><td><b>Todas las de la izquierda</b> y lo que coincida; lo demás NULL</td><td>maíz-A, maíz-B, trigo-NULL, frijol-NULL</td></tr>
+<tr><td><b>RIGHT</b></td><td><b>Todas las de la derecha</b> y lo que coincida</td><td>maíz-A, maíz-B, NULL-C</td></tr>
+<tr><td><b>FULL</b></td><td>Todas las de ambas</td><td>las cinco filas anteriores</td></tr>
+</tbody></table></div>
+<pre><code>SELECT c.nombre, p.id
+FROM cultivo c LEFT JOIN parcela p ON p.id_cultivo = c.id;</code></pre>
+<p><b>CROSS JOIN</b> es el producto cartesiano: todas las combinaciones (3 × 3 = 9 filas).</p>
+<p class="kw"><mark>INNER = intersección</mark> · <mark>LEFT = toda la izquierda</mark> · <mark>RIGHT = toda la derecha</mark> · <mark>FULL = unión</mark> · <mark>ON fk = pk</mark></p>
+</div></details>
+
+<!-- ================================================================ EXAMEN 6 -->
+<h2 id="e6">Examen 6 · Ecuaciones diferenciales, archivos y el práctico en teoría</h2>
+<p class="sub">Cierra las unidades que faltaban: EDO, ajuste de curvas, archivos, E/S, seguridad y servicios web.</p>
+
+<details open><summary><span class="qn">6.1</span>¿Cómo se lee y se escribe un archivo en Python? Modos de apertura.<span class="tag">FP</span></summary><div class="dbody">
+<pre><code>with open("datos.txt", "w") as f:      # escribir (borra lo anterior)
+    f.write("maíz,12\n")
+
+with open("datos.txt", "r") as f:      # leer
+    for linea in f:
+        nombre, ha = linea.strip().split(",")
+        print(nombre, float(ha))</code></pre>
+<ul>
+<li><b>Modos:</b> <code>"r"</code> leer · <code>"w"</code> escribir desde cero · <code>"a"</code> agregar al final · <code>"b"</code> binario.</li>
+<li><b>Pasos:</b> abrir → leer o escribir → <b>cerrar</b>. Con <code>with</code> el archivo se cierra solo, aunque haya error.</li>
+<li><b>Archivo de texto</b> (legible, CSV) y <b>binario</b> (imágenes). <b>CSV:</b> valores separados por comas, una fila por renglón.</li>
+<li>Los archivos dan <b>persistencia</b>: los datos sobreviven al programa, a diferencia de las variables en RAM.</li>
+<li>Si el archivo no existe al leer: excepción <code>FileNotFoundError</code>.</li>
+</ul>
+<p class="kw"><mark>abrir, leer/escribir, cerrar</mark> · <mark>r, w, a</mark> · <mark>with cierra solo</mark> · <mark>persistencia</mark> · <mark>CSV</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">6.2</span>Compara lista, tupla, diccionario y conjunto. ¿Qué son una pila y una cola?<span class="tag">FP</span></summary><div class="dbody">
+<div class="scroll"><table>
+<thead><tr><th>Estructura</th><th>Ejemplo</th><th>Ordenada</th><th>Mutable</th><th>Característica</th></tr></thead>
+<tbody>
+<tr><td><b>Lista</b></td><td><code>[1, 2, 3]</code></td><td>sí</td><td>sí</td><td>se entra por índice</td></tr>
+<tr><td><b>Tupla</b></td><td><code>(1, 2, 3)</code></td><td>sí</td><td><b>no</b></td><td>datos fijos</td></tr>
+<tr><td><b>Diccionario</b></td><td><code>{"maíz": 12}</code></td><td>sí</td><td>sí</td><td>pares <b>clave: valor</b></td></tr>
+<tr><td><b>Conjunto</b></td><td><code>{1, 2, 3}</code></td><td>no</td><td>sí</td><td><b>sin repetidos</b></td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Pila (stack):</b> <b>LIFO</b>, el último en entrar es el primero en salir. Operaciones <i>push</i> y <i>pop</i>. Ejemplo: deshacer, pila de llamadas.</li>
+<li><b>Cola (queue):</b> <b>FIFO</b>, el primero en entrar es el primero en salir. Ejemplo: cola de impresión, cola de procesos listos.</li>
+</ul>
+<p class="kw"><mark>lista mutable, tupla inmutable</mark> · <mark>diccionario = clave: valor</mark> · <mark>conjunto sin repetidos</mark> · <mark>pila LIFO</mark> · <mark>cola FIFO</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">6.3</span>Resuelve y′ = x + y, y(0) = 1, con Euler y h = 0.1 hasta x = 0.3. Compara un paso con Runge-Kutta 4.<span class="tag">MN</span><span class="tag">cálculo</span></summary><div class="dbody">
+<span class="f">Euler: y<sub>n+1</sub> = y<sub>n</sub> + h·f(x<sub>n</sub>, y<sub>n</sub>)</span>
+<div class="scroll"><table>
+<thead><tr><th class="n">x<sub>n</sub></th><th class="n">y<sub>n</sub></th><th class="n">f = x + y</th><th class="n">y<sub>n+1</sub></th></tr></thead>
+<tbody>
+<tr><td class="n">0</td><td class="n">1</td><td class="n">1</td><td class="n">1 + 0.1(1) = 1.1</td></tr>
+<tr><td class="n">0.1</td><td class="n">1.1</td><td class="n">1.2</td><td class="n">1.1 + 0.1(1.2) = 1.22</td></tr>
+<tr><td class="n">0.2</td><td class="n">1.22</td><td class="n">1.42</td><td class="n">1.22 + 0.1(1.42) = 1.362</td></tr>
+</tbody></table></div>
+<p><b>Euler: y(0.3) ≈ 1.362.</b></p>
+<p><b>RK4, un paso</b> (de x = 0 a 0.1):</p>
+<ul>
+<li>k₁ = f(0, 1) = 1</li>
+<li>k₂ = f(0.05, 1 + 0.05·1) = 0.05 + 1.05 = 1.1</li>
+<li>k₃ = f(0.05, 1 + 0.05·1.1) = 0.05 + 1.055 = 1.105</li>
+<li>k₄ = f(0.1, 1 + 0.1·1.105) = 0.1 + 1.1105 = 1.2105</li>
+</ul>
+<span class="f">y₁ = y₀ + (h/6)(k₁ + 2k₂ + 2k₃ + k₄) = 1 + (0.1/6)(6.6205) = 1.110342</span>
+<p>Valor exacto y(0.1) = 2e<sup>0.1</sup> − 0.1 − 1 = 1.110342. Euler dio 1.1 (error de orden h); <b>Heun</b> (Euler mejorado, promedia dos pendientes) da 1.11; RK4 acierta 6 decimales (error de orden h⁴).</p>
+<p><b>EDO:</b> la incógnita depende de <b>una</b> variable. <b>EDP:</b> de <b>varias</b> (ecuación de calor, de onda, de Laplace); se resuelven con <b>diferencias finitas</b>, sustituyendo las derivadas por cocientes sobre una malla.</p>
+<p class="kw"><mark>Euler: y + h·f</mark> · <mark>problema de valor inicial</mark> · <mark>tamaño de paso h</mark> · <mark>RK4: (h/6)(k₁ + 2k₂ + 2k₃ + k₄)</mark> · <mark>EDP → diferencias finitas</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">6.4</span>Ajusta una recta por mínimos cuadrados a (1, 2), (2, 3), (3, 5), (4, 6).<span class="tag">MN</span><span class="tag">cálculo</span></summary><div class="dbody">
+<div class="scroll"><table>
+<thead><tr><th class="n">x</th><th class="n">y</th><th class="n">x·y</th><th class="n">x²</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td class="n">2</td><td class="n">2</td><td class="n">1</td></tr>
+<tr><td class="n">2</td><td class="n">3</td><td class="n">6</td><td class="n">4</td></tr>
+<tr><td class="n">3</td><td class="n">5</td><td class="n">15</td><td class="n">9</td></tr>
+<tr><td class="n">4</td><td class="n">6</td><td class="n">24</td><td class="n">16</td></tr>
+<tr><th class="n">Σ = 10</th><th class="n">16</th><th class="n">47</th><th class="n">30</th></tr>
+</tbody></table></div>
+<span class="f">m = (n·Σxy − Σx·Σy) / (n·Σx² − (Σx)²) &nbsp;&nbsp; b = (Σy − m·Σx) / n</span>
+<p>m = (4 × 47 − 10 × 16) / (4 × 30 − 10²) = 28 / 20 = <b>1.4</b></p>
+<p>b = (16 − 1.4 × 10) / 4 = 2 / 4 = <b>0.5</b></p>
+<p><b>Recta: y = 1.4x + 0.5.</b> Predicción en x = 5: y = 7.5.</p>
+<p>El método elige la recta que hace <b>mínima la suma de los cuadrados de los errores</b> (residuos). El coeficiente de determinación <b>R²</b> mide qué tan bueno es el ajuste (1 = perfecto).</p>
+<p><b>Derivación numérica</b> (por si acaso): f′(x) ≈ [f(x + h) − f(x − h)] / (2h), diferencia <b>centrada</b>; hacia adelante: [f(x + h) − f(x)] / h.</p>
+<p class="kw"><mark>tabla Σx, Σy, Σxy, Σx²</mark> · <mark>minimiza la suma de errores al cuadrado</mark> · <mark>regresión lineal</mark> · <mark>R²</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">6.5</span>Newton-Raphson con función trigonométrica: f(x) = cos x − x, x₀ = 1. Dos iteraciones.<span class="tag">MN</span><span class="tag">cálculo</span></summary><div class="dbody">
+<p><b>Calculadora en radianes.</b> f′(x) = −sen x − 1.</p>
+<div class="scroll"><table>
+<thead><tr><th class="n">n</th><th class="n">x<sub>n</sub></th><th class="n">f(x<sub>n</sub>)</th><th class="n">f′(x<sub>n</sub>)</th><th class="n">x<sub>n+1</sub></th></tr></thead>
+<tbody>
+<tr><td class="n">0</td><td class="n">1</td><td class="n">−0.459698</td><td class="n">−1.841471</td><td class="n">0.750364</td></tr>
+<tr><td class="n">1</td><td class="n">0.750364</td><td class="n">−0.018923</td><td class="n">−1.681905</td><td class="n">0.739113</td></tr>
+</tbody></table></div>
+<p><b>Raíz ≈ 0.7391</b> (la tercera iteración da 0.739085). Si te sale x₁ ≈ 0.9999, la calculadora está en grados.</p>
+<p><b>Derivadas que conviene tener a la mano:</b> (xⁿ)′ = n·xⁿ⁻¹ · (sen x)′ = cos x · (cos x)′ = −sen x · (eˣ)′ = eˣ · (ln x)′ = 1/x.</p>
+<p class="kw"><mark>radianes</mark> · <mark>x − f/f′</mark> · <mark>(cos x)′ = −sen x</mark> · <mark>(eˣ)′ = eˣ</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">6.6</span>¿Qué es un sistema de archivos? Interpreta el permiso 754 en Linux.<span class="tag">SO</span><span class="tag">cálculo</span></summary><div class="dbody">
+<p><b>Sistema de archivos:</b> parte del sistema operativo que organiza cómo se <b>guardan, nombran, localizan y protegen</b> los datos en el almacenamiento. Ejemplos: <b>FAT32, NTFS</b> (Windows), <b>ext4</b> (Linux), APFS (macOS).</p>
+<ul>
+<li><b>Archivo:</b> conjunto de datos con nombre. <b>Directorio:</b> archivo que contiene otros; forman un <b>árbol</b>. Ruta <b>absoluta</b> (desde la raíz) o <b>relativa</b>.</li>
+<li><b>Metadatos:</b> nombre, tamaño, fechas, dueño, permisos. En Linux se guardan en el <b>inodo</b>.</li>
+<li><b>Asignación de espacio:</b> contigua, enlazada (FAT) e indexada (inodos).</li>
+<li><b>Operaciones:</b> crear, abrir, leer, escribir, cerrar, borrar.</li>
+</ul>
+<p><b>Permisos:</b> r = 4 (leer), w = 2 (escribir), x = 1 (ejecutar), para <b>dueño · grupo · otros</b>.</p>
+<p>754 → 7 = 4 + 2 + 1 = <code>rwx</code> · 5 = 4 + 1 = <code>r-x</code> · 4 = <code>r--</code> → <b><code>rwxr-xr--</code></b>: el dueño todo; el grupo lee y ejecuta; los demás solo leen. Se aplica con <code>chmod 754 archivo</code>.</p>
+<p class="kw"><mark>organiza, nombra, localiza, protege</mark> · <mark>FAT, NTFS, ext4</mark> · <mark>inodo = metadatos</mark> · <mark>r4 w2 x1</mark> · <mark>dueño, grupo, otros</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">6.7</span>¿Qué es un sistema operativo y cuáles son sus funciones? ¿Cómo administra la entrada/salida?<span class="tag">SO</span></summary><div class="dbody">
+<p><b>Sistema operativo:</b> software que <b>administra los recursos</b> del hardware y sirve de <b>intermediario</b> entre el usuario (y sus programas) y la máquina.</p>
+<p><b>Funciones:</b> administración de <b>procesos</b>, de <b>memoria</b>, de <b>archivos</b>, de <b>entrada/salida</b>, y <b>protección y seguridad</b>; además da la interfaz de usuario.</p>
+<ul>
+<li><b>Núcleo (kernel):</b> parte central, siempre en memoria. <b>Modo núcleo</b> (acceso total) y <b>modo usuario</b> (restringido).</li>
+<li><b>Llamada al sistema:</b> forma en que un programa pide un servicio al núcleo (abrir un archivo, crear un proceso).</li>
+<li><b>Tipos:</b> por lotes, de tiempo compartido, de tiempo real, distribuidos; monousuario o multiusuario; monotarea o multitarea.</li>
+</ul>
+<p><b>Entrada/salida:</b></p>
+<ul>
+<li><b>Controlador (driver):</b> software que traduce las órdenes del sistema al dispositivo.</li>
+<li><b>Interrupción:</b> señal con la que el dispositivo avisa a la CPU que terminó; evita el <b>sondeo</b> (preguntar a cada rato).</li>
+<li><b>DMA:</b> el dispositivo pasa datos a la memoria sin ocupar la CPU.</li>
+<li><b>Buffer:</b> memoria temporal que compensa velocidades distintas. <b>Spooling:</b> cola de trabajos en disco (impresión).</li>
+<li>Dispositivos de <b>bloques</b> (disco) y de <b>caracteres</b> (teclado).</li>
+</ul>
+<p class="kw"><mark>administra recursos, intermediario</mark> · <mark>procesos, memoria, archivos, E/S, seguridad</mark> · <mark>kernel, modo usuario/núcleo</mark> · <mark>llamada al sistema</mark> · <mark>driver, interrupción, DMA, buffer, spooling</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">6.8</span>Diferencia entre protección y seguridad en un sistema operativo. Autenticación y autorización.<span class="tag">SO</span></summary><div class="dbody">
+<ul>
+<li><b>Protección:</b> mecanismos <b>internos</b> que controlan qué proceso o usuario accede a qué recurso (permisos, modos de ejecución).</li>
+<li><b>Seguridad:</b> defensa frente a <b>amenazas</b>, internas y externas (malware, intrusos).</li>
+<li><b>Tríada CIA:</b> <b>confidencialidad</b> (solo lo ve quien debe), <b>integridad</b> (no se altera sin permiso) y <b>disponibilidad</b> (está cuando se necesita).</li>
+<li><b>Autenticación:</b> comprobar <b>quién eres</b> (contraseña, huella, token). <b>Autorización:</b> decidir <b>qué puedes hacer</b>.</li>
+<li><b>Matriz de acceso:</b> filas = usuarios (dominios), columnas = objetos, celdas = permisos. Se implementa como <b>listas de control de acceso (ACL)</b>.</li>
+<li><b>Principio de mínimo privilegio:</b> dar solo los permisos indispensables.</li>
+<li><b>Amenazas:</b> virus, gusano, troyano, ransomware, phishing. <b>Defensas:</b> cifrado, cortafuegos, antivirus, respaldos, actualizaciones.</li>
+</ul>
+<p class="kw"><mark>protección = interna, seguridad = amenazas</mark> · <mark>confidencialidad, integridad, disponibilidad</mark> · <mark>autenticación = quién</mark> · <mark>autorización = qué</mark> · <mark>mínimo privilegio</mark> · <mark>ACL</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">6.9</span>Menciona y define los cuatro pilares de la POO con un ejemplo corto.<span class="tag">POO</span></summary><div class="dbody">
+<ol>
+<li><b>Abstracción:</b> modelar solo lo esencial. De un sensor importan su nombre y su lectura, no su circuito.</li>
+<li><b>Encapsulamiento:</b> ocultar los datos y exponer métodos. La lectura se guarda en <code>__valor</code> y se consulta con <code>obtener()</code>.</li>
+<li><b>Herencia:</b> una clase reutiliza otra. <code>SensorHumedad</code> hereda de <code>Sensor</code>.</li>
+<li><b>Polimorfismo:</b> el mismo método responde distinto. <code>leer()</code> devuelve humedad en uno y temperatura en otro.</li>
+</ol>
+<pre><code>sensores = [SensorHumedad("H1"), SensorTemperatura("T1")]
+for s in sensores:
+    print(s.leer())        # cada objeto ejecuta SU versión</code></pre>
+<p><b>Ventajas de la POO:</b> reutilización, modularidad, mantenimiento más fácil, modela el mundo real. <b>Paradigma estructurado:</b> el programa es una serie de funciones que operan sobre datos separados; en POO los datos y las funciones van juntos en objetos.</p>
+<p class="kw"><mark>abstracción</mark> · <mark>encapsulamiento</mark> · <mark>herencia</mark> · <mark>polimorfismo</mark> · <mark>reutilización y modularidad</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">6.10</span>WHERE contra HAVING y subconsultas: escribe las parcelas con más hectáreas que el promedio.<span class="tag">BD</span></summary><div class="dbody">
+<pre><code>SELECT id, hectareas
+FROM parcela
+WHERE hectareas &gt; (SELECT AVG(hectareas) FROM parcela);</code></pre>
+<p>No se puede escribir <code>WHERE hectareas &gt; AVG(hectareas)</code>: las funciones de agregado no van en WHERE; por eso se usa la <b>subconsulta</b>.</p>
+<p>Otras piezas que suelen pedirse:</p>
+<pre><code>SELECT DISTINCT id_cultivo FROM parcela;              -- sin repetidos
+SELECT * FROM cultivo WHERE nombre LIKE 'ma%';         -- empieza con "ma"
+SELECT * FROM parcela WHERE hectareas BETWEEN 5 AND 10;
+SELECT * FROM parcela WHERE id_cultivo IS NULL;        -- nunca "= NULL"
+UPDATE parcela SET hectareas = 12 WHERE id = 3;
+DELETE FROM parcela WHERE id = 3;</code></pre>
+<p>Un UPDATE o DELETE <b>sin WHERE</b> afecta a todas las filas.</p>
+<p class="kw"><mark>subconsulta = SELECT dentro de SELECT</mark> · <mark>agregados no van en WHERE</mark> · <mark>DISTINCT, LIKE, BETWEEN, IS NULL</mark> · <mark>UPDATE/DELETE siempre con WHERE</mark></p>
+</div></details>
+
+<details open><summary><span class="qn">6.11</span>¿Qué es un servicio web REST? Relaciona CRUD, HTTP y SQL, y explica MVC y cliente-servidor.<span class="tag">Práctico</span></summary><div class="dbody">
+<p><b>Servicio web:</b> programa que ofrece datos o funciones a <b>otros programas</b> a través de la red, usando HTTP. <b>REST</b> es el estilo en que cada <b>recurso</b> tiene una URL y se opera con los verbos de HTTP; normalmente responde en <b>JSON</b> y <b>no guarda estado</b> entre peticiones.</p>
+<div class="scroll"><table>
+<thead><tr><th>CRUD</th><th>HTTP</th><th>SQL</th><th>Ruta de ejemplo</th></tr></thead>
+<tbody>
+<tr><td>Create (crear)</td><td><b>POST</b></td><td>INSERT</td><td>/cultivos</td></tr>
+<tr><td>Read (leer)</td><td><b>GET</b></td><td>SELECT</td><td>/cultivos o /cultivos/3</td></tr>
+<tr><td>Update (actualizar)</td><td><b>PUT</b></td><td>UPDATE</td><td>/cultivos/3</td></tr>
+<tr><td>Delete (borrar)</td><td><b>DELETE</b></td><td>DELETE</td><td>/cultivos/3</td></tr>
+</tbody></table></div>
+<p><b>Códigos de estado:</b> 200 correcto · 201 creado · 400 petición mal hecha · 404 no encontrado · 500 error del servidor.</p>
+<p><b>MVC:</b></p>
+<ul>
+<li><b>Modelo:</b> los datos y el acceso a la base (las consultas SQL).</li>
+<li><b>Vista:</b> lo que se le presenta al usuario (HTML o JSON).</li>
+<li><b>Controlador:</b> recibe la petición, llama al modelo y devuelve la vista (las rutas de Flask).</li>
+</ul>
+<p><b>Cliente-servidor:</b> el <b>cliente</b> hace la petición (navegador o un programa con <code>requests</code>); el <b>servidor</b> la espera en un puerto, la procesa y responde. Debajo de HTTP viaja TCP, mediante <b>sockets</b> (IP + puerto).</p>
+<pre><code>@app.route("/cultivos", methods=["GET"])
+def listar():
+    return jsonify(modelo.listar())</code></pre>
+<p class="kw"><mark>POST-INSERT, GET-SELECT, PUT-UPDATE, DELETE-DELETE</mark> · <mark>JSON</mark> · <mark>sin estado</mark> · <mark>Modelo = datos, Vista = presentación, Controlador = rutas</mark> · <mark>petición y respuesta</mark></p>
+</div></details>
+
+<!-- ================================================================ FÓRMULAS -->
+<h2 id="formulas">Hoja de fórmulas</h2>
+<p class="sub">Para repasar diez minutos antes de entrar.</p>
+<div class="scroll"><table>
+<thead><tr><th>Método</th><th>Fórmula</th><th>Dato clave</th></tr></thead>
+<tbody>
+<tr><td>Bisección</td><td>c = (a + b)/2</td><td>cerrado, exige cambio de signo, lineal</td></tr>
+<tr><td>Falsa posición</td><td>c = b − f(b)(a − b)/(f(a) − f(b))</td><td>cerrado</td></tr>
+<tr><td>Newton-Raphson</td><td>x − f(x)/f′(x)</td><td>abierto, cuadrático, falla si f′ = 0</td></tr>
+<tr><td>Secante</td><td>x<sub>n</sub> − f(x<sub>n</sub>)(x<sub>n</sub> − x<sub>n−1</sub>)/(f(x<sub>n</sub>) − f(x<sub>n−1</sub>))</td><td>dos puntos, sin derivada</td></tr>
+<tr><td>Punto fijo</td><td>x<sub>n+1</sub> = g(x<sub>n</sub>)</td><td>converge si |g′| &lt; 1</td></tr>
+<tr><td>Error relativo %</td><td>|nuevo − anterior| / |nuevo| × 100</td><td>parar si &lt; tolerancia</td></tr>
+<tr><td>Trapecio</td><td>(h/2)[f₀ + 2Σ + fₙ]</td><td>h = (b − a)/n</td></tr>
+<tr><td>Simpson 1/3</td><td>(h/3)[f₀ + 4·impares + 2·pares + fₙ]</td><td>n par</td></tr>
+<tr><td>Euler</td><td>y + h·f(x, y)</td><td>error de orden h</td></tr>
+<tr><td>RK4</td><td>y + (h/6)(k₁ + 2k₂ + 2k₃ + k₄)</td><td>error de orden h⁴</td></tr>
+<tr><td>Mínimos cuadrados</td><td>m = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²); b = (Σy − mΣx)/n</td><td>recta y = mx + b</td></tr>
+<tr><td>Banquero</td><td>Necesidad = Máximo − Asignado</td><td>si Necesidad ≤ Disponible → Disponible += Asignado</td></tr>
+<tr><td>Paginación</td><td>física = marco × tamaño + desplazamiento</td><td>página = dir ÷ tamaño; desplazamiento = residuo</td></tr>
+<tr><td>Planificación</td><td>espera = fin − llegada − ráfaga</td><td>retorno = fin − llegada</td></tr>
+<tr><td>Ciclos anidados</td><td>independientes: multiplicar; dependientes: n(n + 1)/2</td><td>vueltas = (fin − inicio)/paso + 1</td></tr>
+</tbody></table></div>
+
+<div class="note ok">
+  <p><b>Si una pregunta te toma por sorpresa</b>, no la dejes en blanco. Escribe en este orden: 1) la <b>definición</b> en una línea, 2) <b>para qué sirve</b>, 3) un <b>ejemplo</b> pequeño o un dibujo, 4) una <b>ventaja y una desventaja</b>. En un examen de desarrollo eso suele alcanzar para una parte de los puntos.</p>
+</div>
+
+<footer>
+  <p>Todos los resultados numéricos de esta página se calcularon y comprobaron por programa. Las preguntas son una predicción a partir del temario oficial y de los exámenes de agosto y septiembre de 2026.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var b=document.getElementById('tg'),open=true;
+  b.addEventListener('click',function(){
+    open=!open;
+    document.querySelectorAll('details').forEach(function(d){d.open=open;});
+    b.textContent=open?'Ocultar respuestas':'Mostrar respuestas';
+  });
+})();
+</script>
+</body>
+</html>
